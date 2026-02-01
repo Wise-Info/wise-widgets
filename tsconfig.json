@@ -1,0 +1,54 @@
+{
+  "compilerOptions": {
+    // Basic Options
+    "target": "ESNext",
+    "module": "ESNext",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+
+    // Path Options
+    "rootDir": ".",
+    "baseUrl": ".",
+    "outDir": "./dist",
+    "paths": {
+      "@wise-widgets/*": ["components/*"],
+      "@/*": ["src/*"]
+    },
+    "noEmit": true,
+
+    // Source Map Options
+    "sourceMap": true,
+    "inlineSources": false,
+
+    // Declaration Options
+    "declaration": true,
+    "declarationMap": true,
+
+    // decorator Options
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    // strict Type-Checking Options
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+
+    // Module Resolution Options
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "allowArbitraryExtensions": true,
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "checkJs": false
+  },
+  "include": ["*.d.ts", "components", "src/global.d.ts", "src/components/wi-button"],
+  "exclude": ["node_modules"],
+  "extends": "@tsconfig/bun/tsconfig.json"
+}

@@ -1,0 +1,38 @@
+import { defineConfig, loadEnv } from 'vite';
+
+import packageJson from './package.json';
+
+console.info(`Building ${packageJson.name} v${packageJson.version}`);
+
+// resolve src path for aliases
+const srcDir = new URL('./src', import.meta.url).pathname;
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, './', '');
+
+  return {
+    base: mode === 'production' ? '/wise-widgets/' : './',
+    root: './docs-src',
+
+    server: {
+      open: true,
+      port: Number(env.DOCS_PORT) || 4000,
+      cors: false,
+    },
+    build: {
+      outDir: '../docs',
+      emptyOutDir: true,
+      sourcemap: true,
+      rollupOptions: {
+        input: { docs: './docs-src/index.html' },
+      },
+    },
+
+    resolve: {
+      alias: [
+        { find: '@wise-widgets', replacement: new URL('./src/index.ts', import.meta.url).pathname },
+        { find: '@', replacement: srcDir },
+      ],
+    },
+  };
+});
