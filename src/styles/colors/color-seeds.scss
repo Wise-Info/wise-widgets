@@ -1,0 +1,9 @@
+@use './flat-ui-colors-2--german-palette.scss';
+
+:root {
+  --gray: #dcdcdc;
+
+  --major: $gloomy-purple; // #8854D0
+
+  --minor: $blue-grey; // #778CA3
+}

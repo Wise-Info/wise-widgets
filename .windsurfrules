@@ -1,0 +1,8 @@
+# AI Agent Rules
+
+## HTML/Accessibility
+- **Semantic HTML**: Maintain reasonable semantic HTML tag usage. For UI elements that are clickable and perform an action, use keyboard-interactive tags like `<button>` instead of `<div>` with `@click` handlers.
+- **Accessibility**: Ensure form fields and interactive elements are accessible.
+
+## CSS Styling
+- **CSS Variables**: When writing component CSS, lift some important values (like paddings, heights, standard gaps, and standard font sizes) into CSS custom properties (variables) defined in the `:host` block. This makes it easier for these values to be adjusted later if needed.

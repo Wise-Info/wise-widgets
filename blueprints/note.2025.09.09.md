@@ -1,9 +1,9 @@
 # css variables
 
-* SCSS as foundation variables for themes
+- SCSS as foundation variables for themes
 
-* Global CSS variables for global-level theming
+- Global CSS variables for global-level theming
 
-* Component CSS variables for component-level theming
+- Component CSS variables for component-level theming
 
-* Component Customize CSS variables for customization theming
+- Component Customize CSS variables for customization theming

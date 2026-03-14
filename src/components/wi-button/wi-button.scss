@@ -1,3 +1,300 @@
+/* src/components/wi-button/wi-button.scss */
+
 :host {
+  /* Reset */
+  all: unset;
+  box-sizing: border-box;
+
+  /* Component variables */
+  --button-color: var(--color, var(--color-major));
+  --button-hover-color: var(--hover-color, var(--color-major-hover));
+  --button-label-color: var(--button-color);
+
+  --button-size: var(--size, var(--size-4));
+  --icon-size: calc(var(--button-size) * 0.55);
+  --button-font-size: var(--font-size, calc(var(--button-size) * 0.4375));
+
+  --button-text-transform: var(--text-transform, uppercase);
+
+  --button-border-width: var(--border-width, var(--border-width-base, 1px));
+  --button-border-color: transparent;
+  --button-border-radius: var(--border-radius, var(--border-radius-base, 4px));
+
+  --button-duration: var(--duration-base, 0.2s);
+
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+:host([block]) {
+  display: block;
+  width: 100%;
+}
+
+.wi-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  min-width: calc(var(--button-size) * 2);
+  max-width: 100%;
+  height: var(--button-size);
+  overflow: hidden;
+  padding: 0 calc(var(--button-size) / 2);
+  border: solid var(--button-border-width) var(--button-border-color);
+  border-radius: var(--button-border-radius);
+  margin: 0;
+
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+
+  /* Typography */
+  color: var(--button-label-color);
+  font-family: inherit;
+  font-size: var(--button-font-size);
+  line-height: calc(var(--button-size) - var(--button-border-width) * 2);
+  text-align: center;
+  text-transform: var(--button-text-transform);
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    border-color var(--button-duration) ease,
+    background-color var(--button-duration) ease,
+    color var(--button-duration) ease;
+}
+
+:host([block]) .wi-button {
+  width: 100%;
+}
+
+/* Label */
+.wi-button__label {
   display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:host([state='disabled']) .wi-button__label,
+:host([disabled]) .wi-button__label {
+  text-decoration: line-through;
+}
+
+/* Icon */
+.wi-button__icon {
+  margin-right: calc(var(--button-size) / 4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.running-icon {
+    animation: rotate 1s linear infinite;
+  }
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+:host([icon-position='end']) .wi-button__icon {
+  order: 2;
+  margin-right: 0;
+  margin-left: calc(var(--button-size) / 4);
+}
+
+:host([icon-only]) .wi-button__icon {
+  margin: 0;
+}
+
+:host([icon-only]) .wi-button {
+  width: var(--button-size);
+  overflow: hidden;
+  padding: 0;
+  text-align: center;
+  min-width: auto;
+}
+
+:host([icon-only]) .wi-button__label {
+  display: none;
+}
+
+.wi-button:hover,
+.wi-button:focus-visible {
+  --button-color: var(--button-hover-color);
+  z-index: 1;
+}
+
+@keyframes rs-button-active {
+  from {
+    opacity: 0.32;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.wi-button:active {
+  animation: rs-button-active var(--button-duration);
+}
+
+/* State Variants */
+:host([state='inactive']) {
+  --button-color: var(--color-minor-70, #999);
+}
+
+:host([state='active']) .wi-button,
+:host([state='running']) .wi-button {
+  cursor: default;
+}
+:host([state='running']) .wi-button {
+  cursor: wait;
+}
+
+:host([state='disabled']) .wi-button,
+:host([disabled]) .wi-button {
+  --button-color: var(--color-disabled, #ccc);
+  background-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+  cursor: not-allowed;
+}
+
+:host([state='active']) .wi-button:hover,
+:host([state='active']) .wi-button:focus-visible,
+:host([state='running']) .wi-button:hover,
+:host([state='running']) .wi-button:focus-visible {
+  --button-color: var(--color-major);
+}
+
+:host([state='disabled']) .wi-button:hover,
+:host([state='disabled']) .wi-button:focus-visible,
+:host([disabled]) .wi-button:hover,
+:host([disabled]) .wi-button:focus-visible {
+  --button-color: var(--color-disabled, #ccc);
+}
+
+/* Remove active animation for disabled/running states */
+:host([state='active']) .wi-button:active,
+:host([state='running']) .wi-button:active,
+:host([state='disabled']) .wi-button:active,
+:host([disabled]) .wi-button:active {
+  animation: none;
+}
+
+/* Type Variants */
+:host([type='minor']),
+:host([type='button']) {
+  --button-border-color: var(--button-color);
+}
+:host([type='minor']) .wi-button:hover,
+:host([type='button']) .wi-button:hover,
+:host([type='minor']) .wi-button:focus-visible,
+:host([type='button']) .wi-button:focus-visible {
+  background-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+}
+
+:host([type='major']),
+:host([type='submit']) {
+  --button-label-color: var(--color-white, #fff);
+  --button-border-color: var(--button-color);
+
+  .wi-button {
+    background-color: var(--button-color);
+  }
+}
+:host([type='major'][state='disabled']) .wi-button,
+:host([type='major'][disabled]) .wi-button,
+:host([type='submit'][state='disabled']) .wi-button,
+:host([type='submit'][disabled]) .wi-button {
+  background-color: color-mix(in srgb, var(--button-color) 64%, transparent);
+}
+
+/* Text Transform Variants */
+:host([text-transform='none']) {
+  --button-text-transform: none;
+}
+:host([text-transform='lowercase']) {
+  --button-text-transform: lowercase;
+}
+:host([text-transform='capitalize']) {
+  --button-text-transform: capitalize;
+}
+:host([text-transform='uppercase']) {
+  --button-text-transform: uppercase;
+}
+
+/* Shape Variants */
+:host([shape='capsule']) {
+  --button-border-radius: 9999px;
+}
+:host([shape='rectangle']) {
+  --button-border-radius: 0;
+}
+:host([shape='line']) {
+  .wi-button {
+    background-color: transparent;
+    border-top-color: transparent;
+    border-right: none;
+    border-left: none;
+    border-radius: 0;
+    color: var(--button-color);
+  }
+}
+:host([shape='line'][type='major']) .wi-button {
+  border-bottom-width: calc(var(--button-border-width) * 2);
+  line-height: calc(var(--button-size) - (var(--button-border-width) * 4));
+  background-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+}
+:host([shape='line'][state='disabled']) .wi-button,
+:host([shape='line'][disabled]) .wi-button {
+  background-color: transparent;
+}
+
+/* Size Variants */
+:host([size='micro']),
+:host([size='mini']) {
+  --button-text-transform: capitalize;
+}
+:host([size='micro']) .wi-button__icon,
+:host([size='mini']) .wi-button__icon {
+  display: none;
+}
+:host([size='micro']) .wi-button {
+  height: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--button-color);
+  line-height: 1em;
+  min-width: auto;
+}
+:host([size='mini']) .wi-button,
+:host([size='small']) .wi-button {
+  padding: 0 calc(var(--button-size) / 4);
+}
+
+/* Usage variants (color overrides) */
+:host([usage='danger']) {
+  --button-color: var(--color-danger, #dc3545);
+  --button-hover-color: var(--color-danger-hover, #bb2d3b);
+}
+:host([usage='safe']) {
+  --button-color: var(--color-safe, #198754);
+  --button-hover-color: var(--color-safe-hover, #157347);
+}
+:host([usage='notice']) {
+  --button-color: var(--color-notice, #0dcaf0);
+  --button-hover-color: var(--color-notice-hover, #31d2f2);
+}
+:host([usage='caution']) {
+  --button-color: var(--color-caution, #ffc107);
+  --button-hover-color: var(--color-caution-hover, #ffcd39);
+}
+:host([usage='muted']) {
+  --button-color: var(--color-minor-70, #6c757d);
+  --button-hover-color: var(--color-minor-90, #5c636a);
 }

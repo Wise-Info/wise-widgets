@@ -4,9 +4,6 @@ import packageJson from './package.json';
 
 console.info(`Building ${packageJson.name} v${packageJson.version}`);
 
-// resolve src path for aliases
-const srcDir = new URL('./src', import.meta.url).pathname;
-
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, './', '');
 
@@ -30,8 +27,15 @@ export default defineConfig(({ mode }) => {
 
     resolve: {
       alias: [
-        { find: '@wise-widgets', replacement: new URL('./src/index.ts', import.meta.url).pathname },
-        { find: '@', replacement: srcDir },
+        {
+          find: '@wise-widgets/styles',
+          replacement: new URL('./src/styles/index.scss', import.meta.url)
+            .pathname,
+        },
+        {
+          find: '@wise-widgets',
+          replacement: new URL('./src/index.ts', import.meta.url).pathname,
+        },
       ],
     },
   };

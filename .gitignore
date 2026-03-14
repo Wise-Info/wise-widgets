@@ -149,3 +149,10 @@ Thumbs.db
 
 # Blueprints
 .blueprints/
+
+# Local
+
+*.local
+*.local.*
+*storybook.log
+storybook-static

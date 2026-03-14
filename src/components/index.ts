@@ -1,3 +1,4 @@
+export * from './wi-aside';
 export * from './wi-breadcrumb';
 export * from './wi-button';
 export * from './wi-card';
@@ -22,9 +23,8 @@ export * from './wi-panel';
 export * from './wi-paragraph';
 export * from './wi-radio';
 export * from './wi-router';
-export * from './wi-sidebor';
 export * from './wi-switch';
-export * from './wi-tab';
 export * from './wi-table';
+export * from './wi-tabs';
 export * from './wi-tag';
 export * from './wi-textarea';

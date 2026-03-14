@@ -1,8 +1,8 @@
-import { LitElement, css, html } from 'lit';
+import { css, html, LitElement } from 'lit';
 import { customElement } from 'lit/decorators.js';
 
-@customElement('wi-tab')
-export class WiTab extends LitElement {
+@customElement('wi-tabs')
+export class WiTabs extends LitElement {
   static override styles = css`
     :host {
       display: inline-block;
@@ -16,6 +16,6 @@ export class WiTab extends LitElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    'wi-tab': WiTab;
+    'wi-tabs': WiTabs;
   }
 }

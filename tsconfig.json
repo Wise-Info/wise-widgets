@@ -1,54 +1,85 @@
 {
   "compilerOptions": {
-    // Basic Options
+    /* Language and Environment */
     "target": "ESNext",
-    "module": "ESNext",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["node"],
-    "skipLibCheck": true,
-    "skipDefaultLibCheck": true,
-
-    // Path Options
-    "rootDir": ".",
-    "baseUrl": ".",
-    "outDir": "./dist",
-    "paths": {
-      "@wise-widgets/*": ["components/*"],
-      "@/*": ["src/*"]
-    },
-    "noEmit": true,
-
-    // Source Map Options
-    "sourceMap": true,
-    "inlineSources": false,
-
-    // Declaration Options
-    "declaration": true,
-    "declarationMap": true,
-
-    // decorator Options
+    "lib": ["ESNext", "DOM"],
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
 
-    // strict Type-Checking Options
-    "strict": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-    "strictFunctionTypes": true,
-    "strictBindCallApply": true,
-    "strictPropertyInitialization": true,
-    "noImplicitThis": true,
-    "alwaysStrict": true,
-
-    // Module Resolution Options
+    /* Modules */
+    "module": "ESNext",
     "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "allowArbitraryExtensions": true,
+    "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "allowJs": false,
-    "checkJs": false
+    "verbatimModuleSyntax": false,
+    "preserveSymlinks": true,
+    "maxNodeModuleJsDepth": 0,
+
+    /* JavaScript Support */
+    "allowJs": true,
+    "checkJs": false,
+
+    /* JSX / React */
+    "jsx": "react-jsx",
+
+    /* Type Checking */
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": false,
+    // "exactOptionalPropertyTypes": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Linting */
+    "noUncheckedSideEffectImports": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+
+    /* Emit */
+    "noEmit": true,
+    "declaration": true,
+    "declarationDir": "./src/types",
+    "declarationMap": true,
+    "sourceMap": true,
+    "erasableSyntaxOnly": true,
+    "incremental": true,
+
+    /* Interop Constraints */
+    "skipLibCheck": true,
+    "isolatedModules": true,
+
+    /* Projects */
+    "rootDir": ".",
+    "outDir": "./dist",
+    "paths": {
+      "@wise-widgets": ["./src/index.ts"],
+      "@wise-widgets/styles": ["./src/styles/index.scss"],
+      "#components": ["./src/components/index.ts"],
+      "#components/*": ["./src/components/*"],
+      "#docs/*": ["./docs-src/*"],
+      "#src/*": ["./src/*"],
+      "#types": ["./src/types/index.ts"],
+      "#types/*": ["./src/types/*"],
+      "#utils": ["./src/utils/index.ts"]
+    },
+    "types": ["node", "vitest/globals", "vite/client"]
   },
-  "include": ["*.d.ts", "components", "src/global.d.ts", "src/components/wi-button"],
-  "exclude": ["node_modules"],
-  "extends": "@tsconfig/bun/tsconfig.json"
+  "include": [
+    "src/**/*",
+    "docs-src/**/*",
+    "global.d.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "stories/components"
+  ],
+  "exclude": ["node_modules", "dist"]
 }
