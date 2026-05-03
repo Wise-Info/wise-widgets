@@ -17,6 +17,13 @@ if (app) {
       <section style="background: white; padding: 24px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
         <h1>WiButton Demo</h1>
 
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="width: 100px; height: 100px; background-color: var(--color-major);"></div>
+          <div style="width: 100px; height: 100px; background-color: color-mix(in oklch, var(--color-major) 90%, var(--color-black));"></div>
+          <div style="width: 100px; height: 100px; background-color: var(--color-major-20);"></div>
+
+        </div>
+
         <section style="margin-bottom: 20px;">
           <h2>Basic Usage</h2>
           <wi-button label="Click Me"></wi-button>

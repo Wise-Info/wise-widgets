@@ -7,7 +7,12 @@
 
   /* Component variables */
   --button-color: var(--color, var(--color-major));
-  --button-hover-color: var(--hover-color, var(--color-major-hover));
+
+  --button-hover-color: var(
+    --hover-color,
+    color-mix(in oklch, var(--button-color) 80%, var(--color-blackest))
+  );
+
   --button-label-color: var(--button-color);
 
   --button-size: var(--size, var(--size-4));
@@ -280,23 +285,24 @@
 }
 
 /* Usage variants (color overrides) */
-:host([usage='danger']) {
-  --button-color: var(--color-danger, #dc3545);
-  --button-hover-color: var(--color-danger-hover, #bb2d3b);
+
+:host([usage='muted']) {
+  --button-color: var(--color-minor-70);
+  --button-hover-color: var(--color-minor-90);
 }
 :host([usage='safe']) {
-  --button-color: var(--color-safe, #198754);
-  --button-hover-color: var(--color-safe-hover, #157347);
+  --button-color: var(--color-safe);
+  --button-hover-color: var(--color-safe-highlight);
 }
 :host([usage='notice']) {
-  --button-color: var(--color-notice, #0dcaf0);
-  --button-hover-color: var(--color-notice-hover, #31d2f2);
+  --button-color: var(--color-notice);
+  --button-hover-color: var(--color-notice-highlight);
 }
 :host([usage='caution']) {
-  --button-color: var(--color-caution, #ffc107);
-  --button-hover-color: var(--color-caution-hover, #ffcd39);
+  --button-color: var(--color-caution);
+  --button-hover-color: var(--color-caution-highlight);
 }
-:host([usage='muted']) {
-  --button-color: var(--color-minor-70, #6c757d);
-  --button-hover-color: var(--color-minor-90, #5c636a);
+:host([usage='danger']) {
+  --button-color: var(--color-red);
+  --button-hover-color: var(--color-danger-highlight);
 }

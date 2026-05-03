@@ -46,6 +46,12 @@ $gray-96: oklch(98% 0 0); /* #F8F8F8 */
 
 $color-gray: $gray-40;
 
+$color-white: $gray-96;
+$color-whitest: oklch(100% 0 0);
+
+$color-black: $gray-4;
+$color-blackest: oklch(0% 0 0);
+
 // red -- fusion-red
 
 $red-4: oklch(11.5% 0.0443 20.63); /* #110001 */
@@ -113,6 +119,11 @@ $color-green: $green-50;
 @mixin light {
   color-scheme: light;
 
+  --color-white: #{$color-white};
+  --color-whitest: #{$color-whitest};
+  --color-black: #{$color-black};
+  --color-blackest: #{$color-blackest};
+
   --color-major: #{$color-major};
   --color-major-96: #{$major-96};
   --color-major-90: #{$major-90};
@@ -126,6 +137,8 @@ $color-green: $green-50;
   --color-major-10: #{$major-10};
   --color-major-4: #{$major-4};
 
+  --color-major-highlight: #{$major-20};
+
   --color-minor: #{$color-minor};
   --color-minor-96: #{$minor-96};
   --color-minor-90: #{$minor-90};
@@ -138,6 +151,8 @@ $color-green: $green-50;
   --color-minor-20: #{$minor-20};
   --color-minor-10: #{$minor-10};
   --color-minor-4: #{$minor-4};
+
+  --color-minor-highlight: #{$minor-30};
 
   --color-gray: #{$color-gray};
   --color-gray-96: #{$gray-96};
@@ -165,6 +180,9 @@ $color-green: $green-50;
   --color-red-10: #{$red-10};
   --color-red-4: #{$red-4};
 
+  --color-danger: #{$color-red};
+  --color-danger-highlight: #{$red-40};
+
   --color-yellow: #{$color-yellow};
   --color-yellow-96: #{$yellow-96};
   --color-yellow-90: #{$yellow-90};
@@ -177,6 +195,9 @@ $color-green: $green-50;
   --color-yellow-20: #{$yellow-20};
   --color-yellow-10: #{$yellow-10};
   --color-yellow-4: #{$yellow-4};
+
+  --color-caution: #{$color-yellow};
+  --color-caution-highlight: #{$yellow-60};
 
   --color-blue: #{$color-blue};
   --color-blue-96: #{$blue-96};
@@ -191,6 +212,9 @@ $color-green: $green-50;
   --color-blue-10: #{$blue-10};
   --color-blue-4: #{$blue-4};
 
+  --color-notice: #{$color-blue};
+  --color-notice-highlight: #{$blue-20};
+
   --color-green: #{$color-green};
   --color-green-96: #{$green-96};
   --color-green-90: #{$green-90};
@@ -203,10 +227,18 @@ $color-green: $green-50;
   --color-green-20: #{$green-20};
   --color-green-10: #{$green-10};
   --color-green-4: #{$green-4};
+
+  --color-safe: #{$color-green};
+  --color-safe-highlight: #{$green-40};
 }
 
 @mixin dark {
   color-scheme: dark;
+
+  --color-white: #{$color-black};
+  --color-whitest: #{$color-blackest};
+  --color-black: #{$color-white};
+  --color-blackest: #{$color-whitest};
 
   --color-major: #{$color-major};
   --color-major-96: #{$major-4};
