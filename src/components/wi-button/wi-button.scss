@@ -15,7 +15,7 @@
 
   --button-label-color: var(--button-color);
 
-  --button-size: var(--size, var(--size-4));
+  --button-size: var(--size, var(--size-middle, var(--size-4)));
   --icon-size: calc(var(--button-size) * 0.55);
   --button-font-size: var(--font-size, calc(var(--button-size) * 0.4375));
 
@@ -79,24 +79,21 @@
 /* Label */
 .wi-button__label {
   display: inline-block;
+  order: 1;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-:host([state='disabled']) .wi-button__label,
-:host([disabled]) .wi-button__label {
-  text-decoration: line-through;
 }
 
 /* Icon */
 .wi-button__icon {
   --wi-icon-size: var(--icon-size);
 
-  margin-right: calc(var(--button-size) / 4);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  order: 0;
+  margin-right: calc(var(--button-size) / 4);
 
   &.running-icon {
     animation: rotate 1s linear infinite;
@@ -109,7 +106,7 @@
   }
 }
 
-:host([icon-position='end']) .wi-button__icon {
+.wi-button.icon-at-end .wi-button__icon {
   order: 2;
   margin-right: 0;
   margin-left: calc(var(--button-size) / 4);
@@ -163,25 +160,11 @@
   cursor: wait;
 }
 
-:host([state='disabled']) .wi-button,
-:host([disabled]) .wi-button {
-  --button-color: var(--color-disabled, #ccc);
-  background-color: color-mix(in srgb, var(--button-color) 8%, transparent);
-  cursor: not-allowed;
-}
-
 :host([state='active']) .wi-button:hover,
 :host([state='active']) .wi-button:focus-visible,
 :host([state='running']) .wi-button:hover,
 :host([state='running']) .wi-button:focus-visible {
   --button-color: var(--color-major);
-}
-
-:host([state='disabled']) .wi-button:hover,
-:host([state='disabled']) .wi-button:focus-visible,
-:host([disabled]) .wi-button:hover,
-:host([disabled]) .wi-button:focus-visible {
-  --button-color: var(--color-disabled, #ccc);
 }
 
 /* Remove active animation for disabled/running states */
@@ -305,4 +288,49 @@
 :host([usage='danger']) {
   --button-color: var(--color-red);
   --button-hover-color: var(--color-danger-highlight);
+}
+
+/* Disabled must override type, usage, shape and hover variants. */
+:host([state='disabled']),
+:host([disabled]) {
+  --button-color: var(--color-disabled, var(--color-gray-80, #dcdcdc));
+  --button-hover-color: var(--color-disabled, var(--color-gray-80, #dcdcdc));
+}
+
+:host([state='disabled']) .wi-button,
+:host([disabled]) .wi-button,
+.wi-button:disabled {
+  background-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+  cursor: not-allowed;
+}
+
+:host([state='disabled'][type='major']) .wi-button,
+:host([state='disabled'][type='submit']) .wi-button,
+:host([disabled][type='major']) .wi-button,
+:host([disabled][type='submit']) .wi-button {
+  background-color: color-mix(in srgb, var(--button-color) 64%, transparent);
+}
+
+:host([state='disabled'][shape='line']) .wi-button,
+:host([disabled][shape='line']) .wi-button {
+  background-color: transparent;
+}
+
+:host([state='disabled']) .wi-button:hover,
+:host([state='disabled']) .wi-button:focus-visible,
+:host([disabled]) .wi-button:hover,
+:host([disabled]) .wi-button:focus-visible {
+  --button-color: var(--color-disabled, var(--color-gray-80, #dcdcdc));
+  background-color: color-mix(in srgb, var(--button-color) 8%, transparent);
+}
+
+:host([state='disabled'][type='major']) .wi-button:hover,
+:host([state='disabled'][type='major']) .wi-button:focus-visible,
+:host([state='disabled'][type='submit']) .wi-button:hover,
+:host([state='disabled'][type='submit']) .wi-button:focus-visible,
+:host([disabled][type='major']) .wi-button:hover,
+:host([disabled][type='major']) .wi-button:focus-visible,
+:host([disabled][type='submit']) .wi-button:hover,
+:host([disabled][type='submit']) .wi-button:focus-visible {
+  background-color: color-mix(in srgb, var(--button-color) 64%, transparent);
 }

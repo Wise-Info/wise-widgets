@@ -17,6 +17,28 @@ const preview: Preview = {
       // 'off' - skip a11y checks entirely
       test: 'todo',
     },
+
+    options: {
+      storySort: {
+        order: [
+          'Components',
+          [
+            'General',
+            ['Overview', 'wi-icon', 'wi-button', 'wi-button-group'],
+            'Layout',
+            ['Overview', 'wi-group'],
+            'Navigation',
+            ['Overview'],
+            'Data Input',
+            ['Overview', 'wi-radio', 'wi-radio-group'],
+            'Data Display',
+            ['Overview'],
+            'Feedback',
+            ['Overview'],
+          ],
+        ],
+      },
+    },
   },
 
   tags: ['autodocs'],

@@ -13,6 +13,7 @@ $size-base: 8px;
 
   --size-3over2: #{$size-base * 1.5}; // 12px
   --size-7over4: #{$size-base * 1.75}; // 14px
+  --size-7over2: #{$size-base * 3.5}; // 28px
 
   --size-2: #{$size-base * 2}; // 16px
   --size-3: #{$size-base * 3}; // 24px
@@ -40,4 +41,61 @@ $size-base: 8px;
   --size-150: #{$size-base * 150}; // 1200px
   --size-200: #{$size-base * 200}; // 1600px
   --size-240: #{$size-base * 240}; // 1920px
+
+  --size-micro: var(--size-3over2); // 12px
+  --size-mini: var(--size-2); // 16px
+  --size-small: var(--size-3); // 24px
+  --size-middle: var(--size-4); // 32px
+  --size-large: var(--size-5); // 40px
+  --size-extra: var(--size-6); // 48px
+  --size-macro: var(--size-7); // 56px
+
+  --size-xs: var(--size-mini);
+  --size-sm: var(--size-small);
+  --size-md: var(--size-middle);
+  --size-lg: var(--size-large);
+  --size-xl: var(--size-extra);
+}
+
+:where(.micro, [size='micro']) {
+  --size: var(--size-micro);
+  --border-width: 0;
+  --font-size: var(--font-size-sm, 12px);
+  --font-weight: var(--font-weight-thin, 100);
+}
+
+:where(.mini, [size='mini']) {
+  --size: var(--size-mini);
+  --border-width: var(--border-width-thin, 1px);
+  --font-size: var(--font-size-sm, 12px);
+  --font-weight: var(--font-weight-extralight, 200);
+}
+
+:where(.small, [size='small']) {
+  --size: var(--size-small);
+  --border-width: var(--border-width-thin, 1px);
+  --font-size: var(--font-size-sm, 12px);
+  --font-weight: var(--font-weight-light, 300);
+}
+
+:where(.middle, [size='middle']) {
+  --size: var(--size-middle);
+  --font-size: var(--font-size-base, 14px);
+}
+
+:where(.large, [size='large']) {
+  --size: var(--size-large);
+  --font-weight: var(--font-weight-medium, 500);
+}
+
+:where(.extra, [size='extra']) {
+  --size: var(--size-extra);
+  --border-width: var(--border-width-bold, 2px);
+  --font-weight: var(--font-weight-semibold, 600);
+}
+
+:where(.macro, [size='macro']) {
+  --size: var(--size-macro);
+  --border-width: var(--border-width-heavy, 3px);
+  --font-weight: var(--font-weight-bold, 700);
 }

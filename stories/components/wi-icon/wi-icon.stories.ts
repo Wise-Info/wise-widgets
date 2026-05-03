@@ -33,7 +33,7 @@ const weightRows = [
 ] as const;
 
 const meta: Meta = {
-  title: 'Components/wi-icon',
+  title: 'Components/General/wi-icon',
   component: 'wi-icon',
   argTypes: {
     icon: {

@@ -12,5 +12,7 @@ const config: StorybookConfig = {
     '@chromatic-com/storybook',
   ],
   framework: '@storybook/web-components-vite',
+  staticDirs: ['./public'],
+  title: 'Wise Widgets Storybook',
 };
 export default config;

@@ -1,0 +1,53 @@
+:host {
+  display: flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+:host([inline]) {
+  display: inline-flex;
+}
+
+.wi-radio-group {
+  max-width: 100%;
+}
+
+.wi-radio-group--error {
+  --wi-radio-toggle-color: var(--color-danger, var(--color-red, #d92d20));
+  --wi-group-label-color: var(--color-danger, var(--color-red, #d92d20));
+}
+
+.wi-radio-group--disabled,
+.wi-radio-group--readonly {
+  cursor: not-allowed;
+}
+
+.wi-radio-group--button::part(inner) {
+  align-items: center;
+}
+
+.wi-radio-group--whole::part(inner) {
+  gap: 0;
+}
+
+.wi-radio-group--whole wi-button {
+  --border-radius: 0;
+}
+
+.wi-radio-group--whole wi-button:first-of-type {
+  --border-radius: var(--border-radius-base, 4px) 0 0 var(--border-radius-base, 4px);
+}
+
+.wi-radio-group--whole wi-button:last-of-type {
+  --border-radius: 0 var(--border-radius-base, 4px) var(--border-radius-base, 4px) 0;
+}
+
+.wi-radio-group__prompt {
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--color-danger, var(--color-red, #d92d20));
+  font-size: var(--font-size-sm, 12px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -6,61 +6,123 @@ import '../../../src/components/wi-button/wi-button';
 import { WiButtonPropEnum } from '#components';
 
 const meta: Meta = {
-  title: 'Components/wi-button',
+  title: 'Components/General/wi-button',
   component: 'wi-button',
+  tags: ['autodocs'],
   argTypes: {
-    label: { control: 'text', description: 'Button label text' },
+    label: {
+      control: 'text',
+      description: 'Button label text',
+      table: { category: 'Props', type: { summary: 'string' } },
+    },
     element: {
       control: 'inline-radio',
       options: WiButtonPropEnum.element,
       description: 'HTML element type (button|a)',
+      table: { category: 'Props', type: { summary: "'button' | 'a'" } },
     },
     href: {
       control: 'text',
       description: 'Hyperlink (forces rendering as anchor)',
+      table: { category: 'Props', type: { summary: 'string' } },
     },
     target: {
       control: 'inline-radio',
       options: WiButtonPropEnum.target,
       description: 'Link target',
+      table: { category: 'Props', type: { summary: WiButtonPropEnum.target.join(' | ') } },
     },
     type: {
       control: 'inline-radio',
       options: WiButtonPropEnum.type,
       description: 'Button type',
+      table: { category: 'Props', type: { summary: WiButtonPropEnum.type.join(' | ') } },
     },
     shape: {
       control: 'inline-radio',
       options: WiButtonPropEnum.shape,
       description: 'Button shape',
+      table: { category: 'Props', type: { summary: WiButtonPropEnum.shape.join(' | ') } },
     },
     size: {
       control: 'inline-radio',
       options: WiButtonPropEnum.size,
       description: 'Button size',
+      table: { category: 'Props', type: { summary: WiButtonPropEnum.size.join(' | ') } },
     },
     state: {
       control: 'inline-radio',
       options: WiButtonPropEnum.state,
       description: 'Button state',
+      table: { category: 'Props', type: { summary: WiButtonPropEnum.state.join(' | ') } },
     },
     usage: {
       control: 'inline-radio',
       options: WiButtonPropEnum.usage,
       description: 'Context usage',
+      table: { category: 'Props', type: { summary: WiButtonPropEnum.usage.join(' | ') } },
     },
-    disabled: { control: 'boolean', description: 'Disable button' },
-    block: { control: 'boolean', description: 'Take full width' },
-    autoFocus: { control: 'boolean' },
-    icon: { control: 'text' },
+    disabled: {
+      control: 'boolean',
+      description: 'Disable button',
+      table: { category: 'Props', type: { summary: 'boolean' } },
+    },
+    block: {
+      control: 'boolean',
+      description: 'Take full width',
+      table: { category: 'Props', type: { summary: 'boolean' } },
+    },
+    autoFocus: {
+      control: 'boolean',
+      table: { category: 'Props', type: { summary: 'boolean' } },
+    },
+    icon: {
+      control: 'text',
+      table: { category: 'Props', type: { summary: 'string | WiIconProps' } },
+    },
     iconPosition: {
       control: 'inline-radio',
       options: WiButtonPropEnum.iconPosition,
+      table: { category: 'Props', type: { summary: "'start' | 'end'" } },
     },
-    iconOnly: { control: 'boolean' },
+    iconOnly: {
+      control: 'boolean',
+      table: { category: 'Props', type: { summary: 'boolean' } },
+    },
     textTransform: {
       control: 'inline-radio',
       options: ['none', 'capitalize', 'uppercase', 'lowercase'],
+      table: {
+        category: 'Props',
+        type: { summary: "'none' | 'capitalize' | 'uppercase' | 'lowercase'" },
+      },
+    },
+    '--size': {
+      control: 'text',
+      description: 'Shared size custom property consumed by the button height.',
+      table: {
+        category: 'CSS Variables',
+        type: { summary: '<length>' },
+        defaultValue: { summary: 'from size token' },
+      },
+    },
+    '--button-color': {
+      control: 'color',
+      description: 'Button foreground and outline color.',
+      table: {
+        category: 'CSS Variables',
+        type: { summary: '<color>' },
+        defaultValue: { summary: 'usage/type token' },
+      },
+    },
+    '--border-radius': {
+      control: 'text',
+      description: 'Shared border radius override.',
+      table: {
+        category: 'CSS Variables',
+        type: { summary: '<length>' },
+        defaultValue: { summary: 'shape token' },
+      },
     },
   },
 };

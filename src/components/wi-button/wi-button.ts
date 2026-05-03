@@ -2,14 +2,17 @@ import { css, html, LitElement, unsafeCSS } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { createRef, type Ref, ref } from 'lit/directives/ref.js';
 
 import type { TextTransform } from '#types';
 
 import '../wi-icon/wi-icon';
+
+import { normalizeWiButtonProps } from './normalize';
+
 import type {
   WiButtonElement,
   WiButtonIconPosition,
+  WiButtonProps,
   WiButtonShape,
   WiButtonSize,
   WiButtonState,
@@ -17,60 +20,51 @@ import type {
   WiButtonType,
   WiButtonUsage,
 } from './types';
+import { WiButtonDefaults } from './types';
 
 import buttonStyles from './wi-button.scss?inline';
 
-export type ButtonEventKeys = {
-  [K in keyof HTMLButtonElement]: K extends `on${string}` ? K : never;
-}[keyof HTMLButtonElement] &
-  string;
-
-export const buttonEventKeys = Object.getOwnPropertyNames(
-  HTMLButtonElement.prototype,
-).filter((name) => name.startsWith('on')) as ButtonEventKeys[];
-
-export type ButtonEvents = {
-  // biome-ignore lint/suspicious/noExplicitAny: <>
-  [K in ButtonEventKeys]?: HTMLButtonElement[K] extends (...args: any[]) => any
-    ? HTMLButtonElement[K]
-    : never;
-};
-
 @customElement('wi-button')
 export class WiButton extends LitElement {
+  // Navigation
   @property({ type: String, reflect: true }) element: WiButtonElement | string =
-    'button';
+    WiButtonDefaults.element;
   @property({ type: String, reflect: true }) href?: string;
   @property({ type: String, reflect: true }) target?: WiButtonTarget | string;
-  @property({ type: String, reflect: true }) type: WiButtonType | string =
-    'button';
-  @property({ type: String, reflect: true }) shape: WiButtonShape | string =
-    'rounded';
-  @property({ type: String, reflect: true }) size: WiButtonSize | string =
-    'middle';
-  @property({ type: String, reflect: true }) state: WiButtonState | string =
-    'default';
-  @property({ type: String, reflect: true }) usage: WiButtonUsage | string =
-    'normal';
-  @property({ type: Boolean, reflect: true }) block = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) autoFocus = false;
 
-  @property({ type: String }) label = '';
-  @property({ type: String }) icon?: string;
+  // Appearance
+  @property({ type: String, reflect: true }) type: WiButtonType | string =
+    WiButtonDefaults.type;
+  @property({ type: String, reflect: true }) shape: WiButtonShape | string =
+    WiButtonDefaults.shape;
+  @property({ type: String, reflect: true }) size: WiButtonSize | string =
+    WiButtonDefaults.size;
+  @property({ type: String, reflect: true }) state: WiButtonState | string =
+    WiButtonDefaults.state;
+  @property({ type: String, reflect: true }) usage: WiButtonUsage | string =
+    WiButtonDefaults.usage;
+  @property({ type: Boolean, reflect: true }) block: boolean =
+    WiButtonDefaults.block;
+  @property({ type: Boolean, reflect: true }) disabled: boolean =
+    WiButtonDefaults.disabled;
+  @property({ type: Boolean, reflect: true, attribute: 'autofocus' })
+  autoFocus = WiButtonDefaults.autoFocus;
+
+  // Content
+  @property({ type: String }) label: string = WiButtonDefaults.label;
+  @property({ type: String, reflect: true, attribute: 'text-transform' })
+  textTransform?: TextTransform | string;
+
+  // Form
+  @property({ type: String }) value?: string;
+
+  // Icon
+  @property() icon?: WiButtonProps['icon'];
   @property({ type: String, attribute: 'icon-position' }) iconPosition?:
     | WiButtonIconPosition
     | string;
   @property({ type: Boolean, reflect: true, attribute: 'icon-only' }) iconOnly =
-    false;
-  @property({ type: String, reflect: true, attribute: 'text-transform' })
-  textTransform?: TextTransform | string;
-
-  @property({ type: Object }) events: ButtonEvents = {};
-
-  private buttonRef: Ref<HTMLButtonElement> = createRef();
-
-  private inheritedEvents: Map<ButtonEventKeys, EventListener> = new Map();
+    WiButtonDefaults.iconOnly;
 
   static styles = css`
     ${unsafeCSS(buttonStyles)}
@@ -91,130 +85,130 @@ export class WiButton extends LitElement {
   }
 
   override render() {
-    const isAnchor = this.element === 'a' || !!this.href;
-    const tooltip = this.hasSlotContent && this.label ? this.label : undefined;
-    const accessibleLabel = this.iconOnly && this.label ? this.label : tooltip;
+    const props = normalizeWiButtonProps(
+      {
+        element: this.element,
+        href: this.href,
+        target: this.target,
+        type: this.type,
+        shape: this.shape,
+        size: this.size,
+        state: this.state,
+        usage: this.usage,
+        block: this.block,
+        disabled: this.disabled,
+        autoFocus: this.autoFocus,
+        label: this.label,
+        value: this.value,
+        icon: this.icon,
+        iconPosition: this.iconPosition,
+        iconOnly: this.iconOnly,
+        textTransform: this.textTransform,
+      },
+      { warn: false },
+    );
+    const isAnchor = props.element === 'a' || !!props.href;
+    const tooltip =
+      this.hasSlotContent && props.label ? props.label : undefined;
+    const accessibleLabel =
+      props.iconOnly && props.label ? props.label : tooltip;
 
     // Internal classes that are easier mapped (for specific internal layout state)
     const contentClasses = classMap({
       'wi-button': true,
-      'has-icon': !!this.icon || this.state === 'running',
-      'icon-at-end': this.iconPosition === 'end',
+      'has-icon': !!props.icon || props.state === 'running',
+      'icon-at-end': props.iconPosition === 'end',
     });
 
-    const iconTemplate =
-      this.icon || this.state === 'running'
-        ? html`<wi-icon
-            class="wi-button__icon ${this.state === 'running' ? 'running-icon' : ''}"
-            icon=${this.state === 'running' ? 'e863' : this.icon}
-            decorative="true"
-          ></wi-icon>`
-        : '';
+    const iconTemplate = this.renderIcon(props.icon, props.state);
+    const labelTemplate = this.renderLabel(props.label, props.iconOnly);
+    const buttonContentTemplate = html`${iconTemplate}${labelTemplate}`;
 
     if (isAnchor) {
       return html`<a
-          ${ref(this.buttonRef)}
-          class=${contentClasses}
-          href=${ifDefined(this.href)}
-          target=${ifDefined(this.target)}
-          title=${ifDefined(tooltip)}
-          aria-label=${ifDefined(accessibleLabel)}
-          part="button"
-        >
-          ${this.iconPosition !== 'end' ? iconTemplate : ''}
-          <span class="wi-button__label" ?hidden=${this.iconOnly}>
-            <slot @slotchange=${this.handleSlotChange}>${this.label}</slot>
-          </span>
-          ${this.iconPosition === 'end' ? iconTemplate : ''}
-        </a>`;
+        class=${contentClasses}
+        href=${ifDefined(props.disabled ? undefined : props.href)}
+        target=${ifDefined(props.target)}
+        title=${ifDefined(tooltip)}
+        aria-label=${ifDefined(accessibleLabel)}
+        aria-disabled=${ifDefined(props.disabled ? 'true' : undefined)}
+        part="button"
+        @click=${this.handleClick}>
+        ${buttonContentTemplate}
+      </a>`;
     }
 
     return html`
       <button
-        ${ref(this.buttonRef)}
         class=${contentClasses}
-        type=${this.type === 'submit' || this.type === 'reset' ? this.type : 'button'}
-        ?disabled=${this.disabled || this.state === 'disabled'}
-        ?autofocus=${this.autoFocus}
+        type=${props.type === 'submit' || props.type === 'reset' ? props.type : 'button'}
+        value=${ifDefined(props.value)}
+        ?disabled=${props.disabled}
+        ?autofocus=${props.autoFocus}
         title=${ifDefined(tooltip)}
         aria-label=${ifDefined(accessibleLabel)}
         part="button"
-      >
-        ${this.iconPosition !== 'end' ? iconTemplate : ''}
-        <span class="wi-button__label" ?hidden=${this.iconOnly}>
-          <slot @slotchange=${this.handleSlotChange}>${this.label}</slot>
-        </span>
-        ${this.iconPosition === 'end' ? iconTemplate : ''}
+        @click=${this.handleClick}>
+        ${buttonContentTemplate}
       </button>
     `;
   }
 
-  override connectedCallback() {
-    super.connectedCallback();
-    console.debug('WiButton Styles:', buttonStyles); // TODO
-    this.captureEventAttributes();
+  private renderLabel(label: string, iconOnly: boolean) {
+    return html`<span
+      class="wi-button__label"
+      ?hidden=${iconOnly}>
+      <slot @slotchange=${this.handleSlotChange}>${label}</slot>
+    </span>`;
   }
 
-  private captureEventAttributes() {
-    const attributes = Array.from(this.attributes);
+  private renderIcon(
+    icon: WiButtonProps['icon'],
+    state: WiButtonState | string,
+  ) {
+    if (!icon && state !== 'running') return null;
+    const iconProps = typeof icon === 'object' && icon ? icon : { icon };
+    const codePoint = state === 'running' ? 'e863' : iconProps.icon;
 
-    attributes.forEach((attr) => {
-      if (buttonEventKeys.includes(attr.name as ButtonEventKeys)) {
-        try {
-          const handler = new Function('event', attr.value) as EventListener;
-          this.inheritedEvents.set(attr.name as ButtonEventKeys, handler);
-        } catch (e) {
-          console.warn(`Failed to parse event handler for ${attr.name}:`, e);
-        }
-      }
-    });
+    return html`<wi-icon
+      class="wi-button__icon ${state === 'running' ? 'running-icon' : ''}"
+      .icon=${codePoint ?? 'e88a'}
+      .label=${iconProps.label}
+      .decorative=${true}
+      .size=${iconProps.size ?? 'inherit'}
+      .weight=${iconProps.weight ?? '200'}></wi-icon>`;
   }
 
-  override updated(changedProperties: Map<string, unknown>) {
-    super.updated(changedProperties);
+  private handleClick(event: MouseEvent) {
+    const props = normalizeWiButtonProps(
+      {
+        element: this.element,
+        href: this.href,
+        label: this.label,
+        value: this.value,
+        disabled: this.disabled,
+        state: this.state,
+      },
+      { warn: false },
+    );
 
-    if (changedProperties.has('events')) {
-      this.applyEvents();
+    if (props.disabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
     }
-  }
 
-  override firstUpdated() {
-    this.applyEvents();
-  }
-
-  private applyEvents() {
-    const button = this.buttonRef.value;
-    if (!button) return;
-
-    this.inheritedEvents.forEach((handler, eventName) => {
-      button.addEventListener(eventName, handler);
-    });
-
-    Object.entries(this.events).forEach(([eventName, handler]) => {
-      const normalizedEventName = eventName.startsWith('on')
-        ? eventName.slice(2).toLowerCase()
-        : eventName.toLowerCase();
-
-      button.addEventListener(normalizedEventName, handler);
-    });
-  }
-
-  override disconnectedCallback() {
-    super.disconnectedCallback();
-    const button = this.buttonRef.value;
-    if (!button) return;
-
-    this.inheritedEvents.forEach((handler, eventName) => {
-      button.removeEventListener(eventName, handler);
-    });
-
-    Object.entries(this.events).forEach(([eventName, handler]) => {
-      const normalizedEventName = eventName.startsWith('on')
-        ? eventName.slice(2).toLowerCase()
-        : eventName.toLowerCase();
-
-      button.removeEventListener(normalizedEventName, handler);
-    });
+    this.dispatchEvent(
+      new CustomEvent('wi-button-click', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          label: props.label,
+          value: props.value,
+          href: props.href,
+        },
+      }),
+    );
   }
 }
 

@@ -166,6 +166,7 @@ $color-green: $green-50;
   --color-gray-20: #{$gray-20};
   --color-gray-10: #{$gray-10};
   --color-gray-4: #{$gray-4};
+  --color-disabled: #{$gray-80};
 
   --color-red: #{$color-red};
   --color-red-96: #{$red-96};
@@ -278,6 +279,7 @@ $color-green: $green-50;
   --color-gray-20: #{$gray-80};
   --color-gray-10: #{$gray-90};
   --color-gray-4: #{$gray-96};
+  --color-disabled: #{$gray-20};
 
   --color-red: #{$color-red};
   --color-red-96: #{$red-4};
