@@ -86,6 +86,8 @@
 
 /* Icon */
 .wi-button__icon {
+  --wi-icon-size: var(--icon-size);
+
   margin-right: calc(var(--button-size) / 4);
   display: inline-flex;
   align-items: center;

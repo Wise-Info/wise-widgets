@@ -6,6 +6,7 @@ import { createRef, type Ref, ref } from 'lit/directives/ref.js';
 
 import type { TextTransform } from '#types';
 
+import '../wi-icon/wi-icon';
 import type {
   WiButtonElement,
   WiButtonIconPosition,
@@ -92,6 +93,7 @@ export class WiButton extends LitElement {
   override render() {
     const isAnchor = this.element === 'a' || !!this.href;
     const tooltip = this.hasSlotContent && this.label ? this.label : undefined;
+    const accessibleLabel = this.iconOnly && this.label ? this.label : tooltip;
 
     // Internal classes that are easier mapped (for specific internal layout state)
     const contentClasses = classMap({
@@ -102,9 +104,11 @@ export class WiButton extends LitElement {
 
     const iconTemplate =
       this.icon || this.state === 'running'
-        ? html`<span class="wi-button__icon ${this.state === 'running' ? 'running-icon' : ''}">
-        ${this.state === 'running' ? /* You can replace this with actual running icon component/svg */ html`&#xe863;` : this.icon}
-      </span>`
+        ? html`<wi-icon
+            class="wi-button__icon ${this.state === 'running' ? 'running-icon' : ''}"
+            icon=${this.state === 'running' ? 'e863' : this.icon}
+            decorative="true"
+          ></wi-icon>`
         : '';
 
     if (isAnchor) {
@@ -114,7 +118,7 @@ export class WiButton extends LitElement {
           href=${ifDefined(this.href)}
           target=${ifDefined(this.target)}
           title=${ifDefined(tooltip)}
-          aria-label=${ifDefined(tooltip)}
+          aria-label=${ifDefined(accessibleLabel)}
           part="button"
         >
           ${this.iconPosition !== 'end' ? iconTemplate : ''}
@@ -133,7 +137,7 @@ export class WiButton extends LitElement {
         ?disabled=${this.disabled || this.state === 'disabled'}
         ?autofocus=${this.autoFocus}
         title=${ifDefined(tooltip)}
-        aria-label=${ifDefined(tooltip)}
+        aria-label=${ifDefined(accessibleLabel)}
         part="button"
       >
         ${this.iconPosition !== 'end' ? iconTemplate : ''}
