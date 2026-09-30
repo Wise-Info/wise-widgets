@@ -3,14 +3,7 @@ import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import { WiRadioPropEnum } from '#components';
-import '../../../src/components/wi-radio/wi-radio';
-import '../../../src/components/wi-radio/wi-radio-group';
-
-const options = [
-  { label: 'Basic', value: 'basic' },
-  { label: 'Pro', value: 'pro', icon: 'e8d6' },
-  { label: 'Enterprise', value: 'enterprise', disabled: true },
-];
+import '#components/wi-radio/wi-radio';
 
 const meta: Meta = {
   title: 'Components/Data Input/wi-radio',
@@ -26,7 +19,10 @@ const meta: Meta = {
     size: { control: 'inline-radio', options: WiRadioPropEnum.size },
     usage: { control: 'inline-radio', options: WiRadioPropEnum.usage },
     icon: { control: 'text' },
-    iconPosition: { control: 'inline-radio', options: WiRadioPropEnum.iconPosition },
+    iconPosition: {
+      control: 'inline-radio',
+      options: WiRadioPropEnum.iconPosition,
+    },
     iconOnly: { control: 'boolean' },
   },
 };
@@ -77,50 +73,9 @@ export const Sizes: Story = {
   render: () => html`
     <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
       ${WiRadioPropEnum.size.map(
-        (size) => html`<wi-radio label=${size} value=${size} size=${size} checked></wi-radio>`,
+        (size) =>
+          html`<wi-radio label=${size} value=${size} size=${size} checked></wi-radio>`,
       )}
     </div>
-  `,
-};
-
-export const GroupItems: Story = {
-  render: () => html`
-    <wi-radio-group
-      label="Plan"
-      name="plan"
-      .value=${'pro'}
-      .items=${options}
-      @wi-value-change=${(event: CustomEvent) => console.debug(event.detail)}
-    ></wi-radio-group>
-  `,
-};
-
-export const ButtonMode: Story = {
-  render: () => html`
-    <wi-radio-group
-      label="Billing"
-      name="billing"
-      gap="0"
-      whole
-      .button=${{ shape: 'capsule', size: 'small' }}
-      .value=${'monthly'}
-      .items=${[
-        { label: 'Monthly', value: 'monthly' },
-        { label: 'Annual', value: 'annual', icon: 'e8d6' },
-      ]}
-    ></wi-radio-group>
-  `,
-};
-
-export const InvalidInputFallbacks: Story = {
-  render: () => html`
-    <wi-radio-group
-      label="Fallbacks"
-      .items=${[
-        { label: 'Valid', value: 'valid', size: 'middle' },
-        { label: 'Bad size', value: 'bad-size', size: 'huge' },
-        null,
-      ]}
-    ></wi-radio-group>
   `,
 };

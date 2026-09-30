@@ -1,14 +1,39 @@
 import type { Preview } from '@storybook/web-components-vite';
 import { html } from 'lit';
+import { INITIAL_VIEWPORTS } from 'storybook/viewport';
 import '../src/styles/index.scss';
+import './storybook.css';
+
+const stripStorybookPreviewWrapper = (source: string) => {
+  const trimmedSource = source.trim();
+  const wrapperMatch = trimmedSource.match(
+    /^<section\b(?=[^>]*\bclass=(["'])[^"']*\bstorybook-preview\b[^"']*\1)[^>]*>\s*([\s\S]*?)\s*<\/section>$/,
+  );
+
+  if (!wrapperMatch) {
+    return source;
+  }
+
+  return wrapperMatch[2].replace(/^ {2}/gm, '').trim();
+};
 
 const preview: Preview = {
   parameters: {
+    docs: {
+      source: {
+        transform: stripStorybookPreviewWrapper,
+      },
+    },
+
     controls: {
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
+    },
+
+    viewport: {
+      options: INITIAL_VIEWPORTS,
     },
 
     a11y: {
@@ -44,7 +69,7 @@ const preview: Preview = {
   tags: ['autodocs'],
   decorators: [
     (story) => {
-      return html`<section style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem;">${story()}</section>`;
+      return html`<section class="storybook-preview">${story()}</section>`;
     },
   ],
 };

@@ -3,12 +3,12 @@ import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 import {
-  WiButtonPropEnum,
-  WiGroupPropEnum,
   type WiButtonGroupItem,
   type WiButtonProps,
+  WiGroupPropEnum,
 } from '#components';
-import '../../../src/components/wi-button/wi-button-group';
+
+import '#components/wi-button-group';
 
 const defaultItems: WiButtonGroupItem[] = [
   { label: 'Back', icon: 'e5c4' },
@@ -46,7 +46,10 @@ const meta: Meta = {
       control: 'inline-radio',
       options: WiGroupPropEnum.gap,
       description: 'Shared group gap token.',
-      table: { category: 'Props', type: { summary: WiGroupPropEnum.gap.join(' | ') } },
+      table: {
+        category: 'Props',
+        type: { summary: WiGroupPropEnum.gap.join(' | ') },
+      },
     },
     direction: {
       control: 'inline-radio',
@@ -61,13 +64,19 @@ const meta: Meta = {
       control: 'inline-radio',
       options: WiGroupPropEnum.justify,
       description: 'Main-axis alignment.',
-      table: { category: 'Props', type: { summary: WiGroupPropEnum.justify.join(' | ') } },
+      table: {
+        category: 'Props',
+        type: { summary: WiGroupPropEnum.justify.join(' | ') },
+      },
     },
     wrap: {
       control: 'inline-radio',
       options: WiGroupPropEnum.wrap,
       description: 'Flex wrapping behavior.',
-      table: { category: 'Props', type: { summary: WiGroupPropEnum.wrap.join(' | ') } },
+      table: {
+        category: 'Props',
+        type: { summary: WiGroupPropEnum.wrap.join(' | ') },
+      },
     },
     items: {
       control: 'object',
@@ -113,6 +122,14 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
+const storySource = (code: string) => ({
+  docs: {
+    source: {
+      code,
+    },
+  },
+});
+
 // biome-ignore lint/suspicious/noExplicitAny: Story args are framework-owned.
 const Template = (args: any) => html`
   <wi-button-group
@@ -137,13 +154,40 @@ export const Default: Story = {
     direction: 'row',
     justify: 'start',
     wrap: 'wrap',
-    itemsProps: { size: 'small', type: 'minor' } satisfies Partial<WiButtonProps>,
+    itemsProps: {
+      size: 'small',
+      type: 'minor',
+    } satisfies Partial<WiButtonProps>,
     items: defaultItems,
   },
   render: Template,
+  parameters: {
+    docs: {
+      source: {
+        code: `<wi-button-group
+  label="Actions"
+  gap="2"
+  direction="row"
+  justify="start"
+  wrap="wrap"
+  .itemsProps={{ size: 'small', type: 'minor' }}
+  .items={[
+    { label: 'Back', icon: 'e5c4' },
+    { label: 'Save', value: 'save', type: 'major', usage: 'safe', icon: 'e161' },
+    { label: 'Delete', value: 'delete', usage: 'danger', icon: 'e872' },
+  ]}
+></wi-button-group>`,
+      },
+    },
+  },
 };
 
 export const Items: Story = {
+  parameters: storySource(`<wi-button-group
+  label="Actions"
+  .itemsProps=\${{ size: 'small', type: 'minor' }}
+  .items=\${defaultItems}
+></wi-button-group>`),
   render: () => html`
     <wi-button-group
       label="Actions"
@@ -154,6 +198,12 @@ export const Items: Story = {
 };
 
 export const Segmented: Story = {
+  parameters: storySource(`<wi-button-group
+  gap="0"
+  whole
+  .itemsProps=\${{ size: 'small', type: 'minor', shape: 'rounded' }}
+  .items=\${segmentedItems}
+></wi-button-group>`),
   render: () => html`
     <wi-button-group
       gap="0"
@@ -165,6 +215,21 @@ export const Segmented: Story = {
 };
 
 export const Layout: Story = {
+  parameters: storySource(`<div style="display: grid; gap: 16px;">
+  <wi-button-group
+    label="Row"
+    gap="2"
+    .itemsProps=\${{ type: 'minor', size: 'small' }}
+    .items=\${segmentedItems}
+  ></wi-button-group>
+  <wi-button-group
+    label="Column"
+    direction="column"
+    gap="1"
+    .itemsProps=\${{ type: 'minor', size: 'small' }}
+    .items=\${segmentedItems}
+  ></wi-button-group>
+</div>`),
   render: () => html`
     <div style="display: grid; gap: 16px;">
       <wi-button-group
@@ -185,6 +250,19 @@ export const Layout: Story = {
 };
 
 export const States: Story = {
+  parameters: storySource(`<div style="display: grid; gap: 16px;">
+  <wi-button-group
+    label="Enabled"
+    .itemsProps=\${{ type: 'minor', size: 'small' }}
+    .items=\${defaultItems}
+  ></wi-button-group>
+  <wi-button-group
+    label="Disabled"
+    disabled
+    .itemsProps=\${{ type: 'minor', size: 'small' }}
+    .items=\${defaultItems}
+  ></wi-button-group>
+</div>`),
   render: () => html`
     <div style="display: grid; gap: 16px;">
       <wi-button-group
@@ -203,6 +281,16 @@ export const States: Story = {
 };
 
 export const ItemOverrides: Story = {
+  parameters: storySource(`<wi-button-group
+  label="Mixed"
+  .itemsProps=\${{ type: 'minor', size: 'small', shape: 'rounded' }}
+  .items=\${[
+    { label: 'Default' },
+    { label: 'Primary', type: 'major', usage: 'safe' },
+    { label: 'Disabled', disabled: true },
+    { label: 'Icon only', icon: 'e88a', iconOnly: true },
+  ]}
+></wi-button-group>`),
   render: () => html`
     <wi-button-group
       label="Mixed"

@@ -2,13 +2,10 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import {
-  normalizeWiIconProps,
-  WiIconPropEnum,
-  wiIconSchema,
-} from '#components';
-import '../../../src/components/wi-button/wi-button';
-import '../../../src/components/wi-icon/wi-icon';
+import { normalizeWiIconProps, WiIconPropEnum } from '#components';
+import '#components/wi-button/wi-button';
+import '#components/wi-icon/wi-icon';
+import { renderDestructiveTestCases } from '../../utils/destructive-test-cases';
 
 const iconSamples = ['e88a', 'e5ca', 'e8b6', 'e87c', 'e14c', 'e863'];
 const sizeRows = [
@@ -271,12 +268,117 @@ export const ButtonComposition: Story = {
   `,
 };
 
-export const AgentSchema: Story = {
-  render: () => html`
-    <pre style="max-width: 720px; margin: 0 auto; overflow: auto; font-size: 12px;">${JSON.stringify(
-      wiIconSchema,
-      null,
-      2,
-    )}</pre>
-  `,
+export const DestructiveTesting: Story = {
+  name: 'Destructive Testing',
+  render: () =>
+    renderDestructiveTestCases(
+      [
+        {
+          name: 'Empty Icon',
+          description: 'Empty icon should fall back to the default glyph',
+          render: () => html`<wi-icon icon=""></wi-icon>`,
+        },
+        {
+          name: 'Undefined Icon',
+          description: 'Undefined icon should fall back gracefully',
+          // biome-ignore lint/suspicious/noExplicitAny: destructive test
+          render: () => html`<wi-icon .icon=${undefined as any}></wi-icon>`,
+        },
+        {
+          name: 'Invalid Icon Name',
+          description: 'Text icon names should normalize to the default glyph',
+          render: () => html`<wi-icon icon="home"></wi-icon>`,
+        },
+        {
+          name: 'Malformed Code Point',
+          description:
+            'Malformed hexadecimal values should not crash rendering',
+          render: () => html`<wi-icon icon="zzzz"></wi-icon>`,
+        },
+        {
+          name: 'Overlong Code Point',
+          description:
+            'Code points longer than four characters should be rejected',
+          render: () => html`<wi-icon icon="1f600"></wi-icon>`,
+        },
+        {
+          name: 'HTML Injection Label',
+          description: 'Label containing HTML tags should be escaped',
+          render: () =>
+            html`<wi-icon icon="e88a" decorative="false" label="<script>alert('xss')</script>"></wi-icon>`,
+        },
+        {
+          name: 'Semantic Without Label',
+          description:
+            'decorative=false without label should fall back to decorative mode',
+          render: () =>
+            html`<wi-icon icon="e88a" decorative="false"></wi-icon>`,
+        },
+        {
+          name: 'Empty Semantic Label',
+          description:
+            'Empty semantic label should not create an unnamed image',
+          render: () =>
+            html`<wi-icon icon="e88a" decorative="false" label=""></wi-icon>`,
+        },
+        {
+          name: 'Invalid Type',
+          description: 'Invalid type should fall back to font rendering',
+          render: () => html`<wi-icon type="svg" icon="e88a"></wi-icon>`,
+        },
+        {
+          name: 'Invalid Size Token',
+          description: 'Invalid size should fall back to the default token',
+          render: () => html`<wi-icon icon="e88a" size="huge"></wi-icon>`,
+        },
+        {
+          name: 'Size Below Minimum',
+          description: 'Numeric size below 8 should be rejected',
+          render: () => html`<wi-icon icon="e88a" size="7"></wi-icon>`,
+        },
+        {
+          name: 'Size Above Maximum',
+          description: 'Numeric size above 128 should be rejected',
+          render: () => html`<wi-icon icon="e88a" size="129"></wi-icon>`,
+        },
+        {
+          name: 'Non-Integer Size',
+          description: 'Fractional sizes should fall back to the default token',
+          render: () => html`<wi-icon icon="e88a" size="24.5"></wi-icon>`,
+        },
+        {
+          name: 'Invalid Weight Token',
+          description: 'Invalid weight should fall back to default weight',
+          render: () => html`<wi-icon icon="e88a" weight="heavy"></wi-icon>`,
+        },
+        {
+          name: 'Weight Below Minimum',
+          description: 'Numeric weight below 100 should be rejected',
+          render: () => html`<wi-icon icon="e88a" weight="99"></wi-icon>`,
+        },
+        {
+          name: 'Weight Above Maximum',
+          description: 'Numeric weight above 700 should be rejected',
+          render: () => html`<wi-icon icon="e88a" weight="701"></wi-icon>`,
+        },
+        {
+          name: 'Non-Integer Weight',
+          description: 'Fractional weights should fall back to default weight',
+          render: () => html`<wi-icon icon="e88a" weight="350.5"></wi-icon>`,
+        },
+        {
+          name: 'Extreme CSS Variable Size',
+          description: 'CSS variable overrides should not crash the component',
+          render: () =>
+            html`<wi-icon icon="e88a" style="--wi-icon-size: 9999px;"></wi-icon>`,
+        },
+        {
+          name: 'Invalid CSS Variable Weight',
+          description: 'Invalid CSS variable weight should not break rendering',
+          render: () =>
+            html`<wi-icon icon="e88a" style="--wi-icon-weight: banana;"></wi-icon>`,
+        },
+      ],
+      'Tests invalid props, malformed code points, accessibility edge cases, and boundary inputs to verify robust fallback behavior.',
+    ),
 };

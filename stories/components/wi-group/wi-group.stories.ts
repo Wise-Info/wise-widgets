@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 
 import { WiGroupPropEnum } from '#components';
-import '../../../src/components/wi-group/wi-group';
+import '#components/wi-group/wi-group';
 
 const meta: Meta = {
   title: 'Components/Layout/wi-group',
