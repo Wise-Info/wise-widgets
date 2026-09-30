@@ -95,6 +95,27 @@ describe('wi-radio', () => {
       'rgb(51, 92, 255)',
     );
   });
+
+  test('keeps reflecting an externally set checked after a user click (P0 #1)', async () => {
+    const radio = document.createElement('wi-radio') as WiRadio;
+    document.body.append(radio);
+    await radio.updateComplete;
+
+    const input = radio.shadowRoot?.querySelector<HTMLInputElement>('input');
+    input?.click();
+    await radio.updateComplete;
+    expect(input?.checked).toBe(true);
+
+    // Setting `checked` from outside, after the user's own click, must still
+    // change the rendered radio (a `?checked` attribute binding would not).
+    radio.checked = false;
+    await radio.updateComplete;
+    expect(input?.checked).toBe(false);
+
+    radio.checked = true;
+    await radio.updateComplete;
+    expect(input?.checked).toBe(true);
+  });
 });
 
 describe('normalizeWiRadioProps', () => {
@@ -152,6 +173,36 @@ describe('wi-radio-group', () => {
         detail: { name: 'plan', value: 'pro', label: 'Pro' },
       }),
     );
+  });
+
+  test('does not push required onto every item; the group carries aria-required instead (P0 #3)', async () => {
+    const group = document.createElement('wi-radio-group') as WiRadioGroup;
+    group.required = true;
+    group.items = [
+      { label: 'A', value: 'a' },
+      { label: 'B', value: 'b' },
+    ];
+
+    document.body.append(group);
+    await group.updateComplete;
+
+    const radios = group.shadowRoot?.querySelectorAll<WiRadio>('wi-radio');
+    expect(radios?.[0]?.required).not.toBe(true);
+    expect(radios?.[1]?.required).not.toBe(true);
+
+    const wiGroup = group.shadowRoot?.querySelector('wi-group');
+    expect(wiGroup?.getAttribute('aria-required')).toBe('true');
+  });
+
+  test('lays the prompt out below the group, not beside it (P0 #4)', async () => {
+    const group = document.createElement('wi-radio-group') as WiRadioGroup;
+    group.items = [{ label: 'A', value: 'a' }];
+    group.prompt = 'Helper text';
+
+    document.body.append(group);
+    await group.updateComplete;
+
+    expect(getComputedStyle(group).flexDirection).toBe('column');
   });
 
   test('renders button mode as wi-button items', async () => {

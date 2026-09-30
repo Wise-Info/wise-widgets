@@ -24,13 +24,18 @@ export class WiRadio extends LitElement {
   @property({ type: String, reflect: true }) name?: string;
   @property({ attribute: false }) label?: string | number;
   @property({ attribute: false }) value?: WiRadioValue;
-  @property({ type: Boolean, reflect: true }) checked: boolean = WiRadioDefaults.checked;
-  @property({ type: Boolean, reflect: true }) required: boolean = WiRadioDefaults.required;
+  @property({ type: Boolean, reflect: true }) checked: boolean =
+    WiRadioDefaults.checked;
+  @property({ type: Boolean, reflect: true }) required: boolean =
+    WiRadioDefaults.required;
   @property({ type: Boolean, reflect: true, attribute: 'readonly' })
   readOnly: boolean = WiRadioDefaults.readOnly;
-  @property({ type: Boolean, reflect: true }) disabled: boolean = WiRadioDefaults.disabled;
-  @property({ type: String, reflect: true }) size: WiRadioSize | string = WiRadioDefaults.size;
-  @property({ type: String, reflect: true }) usage: WiRadioUsage | string = WiRadioDefaults.usage;
+  @property({ type: Boolean, reflect: true }) disabled: boolean =
+    WiRadioDefaults.disabled;
+  @property({ type: String, reflect: true }) size: WiRadioSize | string =
+    WiRadioDefaults.size;
+  @property({ type: String, reflect: true }) usage: WiRadioUsage | string =
+    WiRadioDefaults.usage;
   @property() icon?: WiRadioProps['icon'];
   @property({ type: String, attribute: 'icon-position' }) iconPosition?:
     | WiRadioIconPosition
@@ -72,7 +77,7 @@ export class WiRadio extends LitElement {
         type="radio"
         name=${ifDefined(props.name)}
         value=${String(props.value ?? '')}
-        ?checked=${props.checked}
+        .checked=${props.checked}
         ?required=${props.required}
         ?disabled=${props.disabled}
         aria-disabled=${ifDefined(props.disabled ? 'true' : undefined)}

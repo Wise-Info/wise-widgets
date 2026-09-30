@@ -6,6 +6,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import '../wi-button/wi-button';
 import '../wi-group/wi-group';
 import '../wi-radio/wi-radio';
+import type { WiRadioProps, WiRadioValue } from '../wi-radio';
 import { normalizeWiRadioGroupProps } from './normalize';
 import type {
   WiRadioGroupButton,
@@ -13,7 +14,6 @@ import type {
   WiRadioGroupProps,
 } from './types';
 import { WiRadioGroupDefaults } from './types';
-import type { WiRadioProps, WiRadioValue } from '../wi-radio';
 import styles from './wi-radio-group.scss?inline';
 
 let radioGroupId = 0;
@@ -49,7 +49,8 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
   > = WiRadioGroupDefaults.wrap;
   @property({ attribute: false }) items: WiRadioGroupItem[] = [];
   @property({ attribute: false }) itemsProps: Partial<WiRadioProps> = {};
-  @property({ attribute: false }) button: WiRadioGroupButton = WiRadioGroupDefaults.button;
+  @property({ attribute: false }) button: WiRadioGroupButton =
+    WiRadioGroupDefaults.button;
   @property({ type: Boolean, reflect: true }) whole: boolean =
     WiRadioGroupDefaults.whole;
   @property({ type: Boolean, reflect: true }) error: boolean =
@@ -108,9 +109,11 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
       >
         <slot>${props.items.map((item, index) => this.renderItem(item, index, name, props))}</slot>
       </wi-group>
-      ${props.prompt
-        ? html`<div part="prompt" class="wi-radio-group__prompt">${props.prompt}</div>`
-        : null}
+      ${
+        props.prompt
+          ? html`<div part="prompt" class="wi-radio-group__prompt">${props.prompt}</div>`
+          : null
+      }
     `;
   }
 
@@ -124,12 +127,14 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
       ...group.itemsProps,
       ...item,
       name,
-      required: group.required,
+      // Group `required` is surfaced via aria-required on the group itself
+      // (see render()), not pushed onto every item.
       readOnly: group.readOnly || group.itemsProps.readOnly || item.readOnly,
       disabled: group.disabled || group.itemsProps.disabled || item.disabled,
     };
     const optionValue = merged.value ?? merged.label ?? index;
-    const checked = group.value !== undefined ? group.value === optionValue : merged.checked;
+    const checked =
+      group.value !== undefined ? group.value === optionValue : merged.checked;
 
     if (group.button) {
       const buttonConfig = typeof group.button === 'object' ? group.button : {};
