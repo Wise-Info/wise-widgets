@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { plexFontsPlugin } from './scripts/vite-plex-fonts';
 
 // Simple plugin to copy specific files (like AI.md)
 function copyAiDocs() {
@@ -43,8 +44,8 @@ function copyAiDocs() {
 }
 
 export default defineConfig({
-  plugins: [copyAiDocs()],
-  publicDir: 'node_modules/@ibm',
+  plugins: [plexFontsPlugin(), copyAiDocs()],
+  publicDir: false,
   build: {
     minify: false, // Optional: usually we don't minify individual modules heavily, or let consumers do it? But for library it's good to keep it readable or use basic minification. Let's keep it default or simple.
     lib: {

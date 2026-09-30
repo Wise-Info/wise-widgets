@@ -1,9 +1,11 @@
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
+import { plexFontsPlugin } from './scripts/vite-plex-fonts';
 
 export default defineConfig({
-  publicDir: 'node_modules/@ibm',
+  plugins: [plexFontsPlugin()],
+  publicDir: false,
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),

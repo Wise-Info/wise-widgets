@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 
 import packageJson from './package.json';
+import { plexFontsPlugin } from './scripts/vite-plex-fonts';
 
 console.info(`Building ${packageJson.name} v${packageJson.version}`);
 
@@ -8,9 +9,10 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, './', '');
 
   return {
+    plugins: [plexFontsPlugin()],
     base: mode === 'production' ? '/wise-widgets/' : './',
     root: './docs-src',
-    publicDir: '../node_modules/@ibm',
+    publicDir: './public',
 
     server: {
       open: true,
