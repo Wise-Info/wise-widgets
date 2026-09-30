@@ -1,32 +1,18 @@
-import { defineWi, prop, type WiPropsInput, z } from '#core';
-import { type CommonSizeEnums, CommonUsageEnums } from '#types';
 import {
-  WI_ICON_MAX_SIZE,
-  WI_ICON_MAX_WEIGHT,
-  WI_ICON_MIN_SIZE,
-  WI_ICON_MIN_WEIGHT,
-  WiIconPropEnum,
-} from '../wi-icon/types';
+  defineWi,
+  iconPropsSchema,
+  nonEmptyString,
+  promptProps,
+  prop,
+  type WiPropsInput,
+  z,
+} from '#core';
+import { CommonUsageEnums, FormSizeEnums } from '#types';
 
-/** Ported size scale: `CommonSizeEnums` without `mini` (see porting notes). */
-export const WI_SWITCH_SIZES = [
-  'small',
-  'middle',
-  'large',
-  'extra',
-] as const satisfies readonly (typeof CommonSizeEnums)[number][];
+/** Ported size scale: `CommonSizeEnums` without `mini`/`micro`/`macro` (see porting notes). */
+export const WI_SWITCH_SIZES = FormSizeEnums;
 
 export const WI_SWITCH_LABEL_POSITIONS = ['start', 'end'] as const;
-
-/** Prompt levels: the usage enum without `normal`. */
-export const WI_SWITCH_PROMPT_LEVELS = [
-  'safe',
-  'notice',
-  'caution',
-  'danger',
-] as const;
-
-const nonEmpty = () => z.string().check(z.trim(), z.minLength(1));
 
 /** The typed value a switch holds or emits. */
 export const wiSwitchValueSchema = z.union([
@@ -35,41 +21,10 @@ export const wiSwitchValueSchema = z.union([
   z.number(),
 ]);
 
-// TODO(S4): replace with the wi-icon spec's props once wi-icon is migrated
-// (same shape as wi-button's iconObject).
-const iconObject = z.partial(
-  z.strictObject({
-    type: z.enum(WiIconPropEnum.type),
-    icon: z.string(),
-    label: z.string(),
-    decorative: z.boolean(),
-    size: z.union([
-      z.enum(WiIconPropEnum.size),
-      z
-        .number()
-        .check(
-          z.int(),
-          z.minimum(WI_ICON_MIN_SIZE),
-          z.maximum(WI_ICON_MAX_SIZE),
-        ),
-    ]),
-    weight: z.union([
-      z.enum(WiIconPropEnum.weight),
-      z
-        .number()
-        .check(
-          z.int(),
-          z.minimum(WI_ICON_MIN_WEIGHT),
-          z.maximum(WI_ICON_MAX_WEIGHT),
-        ),
-    ]),
-  }),
-);
-
 /** One face of the two-option track. `value` falls back to `label`. */
 const switchOption = z.strictObject({
   label: z.optional(z.union([z.string(), z.number()])),
-  icon: z.optional(z.union([nonEmpty(), iconObject])),
+  icon: z.optional(z.union([nonEmptyString(), iconPropsSchema])),
   value: z.optional(wiSwitchValueSchema),
 });
 
@@ -81,7 +36,7 @@ export const wiSwitchSpec = defineWi('wi-switch', {
     'Do not use for three or more choices; use wi-radio-group instead. ' +
     'Do not use for "agree" style form confirmation with submission; use wi-checkbox instead.',
   props: {
-    label: prop(z.union([nonEmpty(), z.number()]), {
+    label: prop(z.union([nonEmptyString(), z.number()]), {
       description:
         'Text label rendered beside the track (accessible name of the switch). Default slot content overrides it.',
     }),
@@ -89,7 +44,7 @@ export const wiSwitchSpec = defineWi('wi-switch', {
       default: 'start',
       description: 'Render the label before (start) or after (end) the track.',
     }),
-    name: prop(nonEmpty(), {
+    name: prop(nonEmptyString(), {
       description:
         'Name of the hidden native input; also sent in the wi-value-change detail.',
     }),
@@ -130,18 +85,7 @@ export const wiSwitchSpec = defineWi('wi-switch', {
       default: false,
       description: 'Disable interaction and gray the switch out.',
     }),
-    error: prop(z.boolean(), {
-      default: false,
-      description:
-        'Invalid state: colors the track, label and prompt with the danger color.',
-    }),
-    prompt: prop(nonEmpty(), {
-      description: 'Helper or validation message rendered below the switch.',
-    }),
-    promptLevel: prop(z.enum(WI_SWITCH_PROMPT_LEVELS), {
-      description:
-        'Prompt color. Defaults to the danger color when error is set, muted otherwise.',
-    }),
+    ...promptProps(),
   },
   events: {
     'wi-value-change': z.object({

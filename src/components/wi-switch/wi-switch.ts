@@ -3,7 +3,7 @@ import { customElement } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { WiElement, type WiPropsResolved } from '#core';
+import { renderPrompt, WiElement, type WiPropsResolved } from '#core';
 
 import '../wi-icon/wi-icon';
 import type { WiIconProps } from '../wi-icon/types';
@@ -23,6 +23,8 @@ function toChecked(value: SwitchValue | undefined): boolean {
   return Boolean(value);
 }
 
+let wiSwitchSequence = 0;
+
 @customElement('wi-switch')
 export class WiSwitch extends WiElement(wiSwitchSpec) {
   static override styles = css`
@@ -30,6 +32,8 @@ export class WiSwitch extends WiElement(wiSwitchSpec) {
   `;
 
   private hasSlotContent = false;
+
+  private readonly promptId = `wi-switch-prompt-${++wiSwitchSequence}`;
 
   private handleSlotChange(e: Event) {
     const slot = e.target as HTMLSlotElement;
@@ -87,6 +91,8 @@ export class WiSwitch extends WiElement(wiSwitchSpec) {
           ?disabled=${props.disabled}
           aria-checked=${checked ? 'true' : 'false'}
           aria-readonly=${ifDefined(props.readOnly ? 'true' : undefined)}
+          aria-invalid=${ifDefined(props.error ? 'true' : undefined)}
+          aria-describedby=${ifDefined(props.prompt ? this.promptId : undefined)}
           @click=${this.handleClick}
           @change=${this.handleChange}
           @keydown=${this.handleKeydown} />
@@ -101,16 +107,7 @@ export class WiSwitch extends WiElement(wiSwitchSpec) {
           <slot @slotchange=${this.handleSlotChange}>${props.label ?? ''}</slot>
         </span>
       </label>
-      ${
-        props.prompt
-          ? html`<div
-            part="prompt"
-            class="wi-switch__prompt"
-            title=${props.prompt}>
-            ${props.prompt}
-          </div>`
-          : null
-      }
+      ${renderPrompt(props, this.promptId)}
     `;
   }
 

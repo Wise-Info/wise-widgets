@@ -187,7 +187,7 @@ describe('wi-switch', () => {
     expect(input.getAttribute('aria-checked')).toBe('false'); // "false" means off
     expect(input.getAttribute('aria-readonly')).toBe('true');
     expect(
-      el.shadowRoot?.querySelector('.wi-switch__prompt')?.textContent,
+      el.shadowRoot?.querySelector('[part=prompt]')?.textContent,
     ).toContain('Managed by admin');
 
     // Shared size custom property mapping (as in the wi-button test).
@@ -206,7 +206,7 @@ describe('wi-switch', () => {
     // slotchange fires after the first render
     await el.updateComplete;
 
-    expect(el.shadowRoot?.querySelector('.wi-switch__prompt')).toBeNull();
+    expect(el.shadowRoot?.querySelector('[part=prompt]')).toBeNull();
     const label = el.shadowRoot?.querySelector(
       '.wi-switch__label',
     ) as HTMLElement;
@@ -215,7 +215,7 @@ describe('wi-switch', () => {
     el.prompt = 'Saved automatically';
     await el.updateComplete;
     expect(
-      el.shadowRoot?.querySelector('.wi-switch__prompt')?.textContent,
+      el.shadowRoot?.querySelector('[part=prompt]')?.textContent,
     ).toContain('Saved automatically');
   });
 });

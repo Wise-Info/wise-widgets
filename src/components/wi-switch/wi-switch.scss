@@ -1,6 +1,10 @@
 /* src/components/wi-switch/wi-switch.scss */
 
+@use '../../styles/components/prompt';
+
 :host {
+  --wi-prompt-color: var(--wi-switch-prompt-color);
+
   --wi-switch-size: var(--size, var(--size-middle, var(--size-4, 32px)));
   --wi-switch-thumb-size: calc(var(--wi-switch-size) * 0.75);
   --wi-switch-thumb-margin: calc(var(--wi-switch-size) / 8);
@@ -243,12 +247,5 @@
   color: var(--color-danger, var(--color-red, #d92d20));
 }
 
-.wi-switch__prompt {
-  max-width: 100%;
-  overflow: hidden;
-  margin-top: var(--size-1over2, 4px);
-  color: var(--wi-switch-prompt-color);
-  font-size: var(--font-size-sm, 12px);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+// .wi-prompt geometry comes from the shared partial (imported above);
+// --wi-prompt-color is mapped to --wi-switch-prompt-color at the top of :host.
