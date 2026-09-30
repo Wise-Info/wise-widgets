@@ -1,10 +1,11 @@
 import { defineWi, prop, type WiPropsInput, z } from '#core';
-import { CommonUsageEnums } from '#types';
+import { CommonGapEnums, CommonUsageEnums } from '#types';
 
 export const WI_DIVIDER_DIRECTIONS = ['horizontal', 'vertical'] as const;
 export const WI_DIVIDER_LABEL_POSITIONS = ['start', 'center', 'end'] as const;
 export const WI_DIVIDER_LINE_STYLES = ['solid', 'dashed', 'dotted'] as const;
-export const WI_DIVIDER_SPACINGS = ['0', '1', '2', '3', '4'] as const;
+/** Numeric gap token scale, shared with wi-group/wi-flex (`--gap-N`). */
+export const WI_DIVIDER_SPACINGS = CommonGapEnums;
 
 export const wiDividerSpec = defineWi('wi-divider', {
   description:
@@ -34,17 +35,12 @@ export const wiDividerSpec = defineWi('wi-divider', {
       default: '2',
       description: 'Margin around the divider line, using --gap-N tokens.',
     }),
-    usage: prop(z.enum([...CommonUsageEnums, 'muted']), {
+    usage: prop(z.enum(CommonUsageEnums), {
       default: 'normal',
-      description:
-        'Semantic intent. muted uses a weaker line color for secondary dividers.',
+      description: 'Semantic intent. Tints the line color.',
     }),
   },
   events: {},
-  slots: {
-    default:
-      'Content that the divider separates (not used by the divider itself).',
-  },
   cssParts: { root: 'The inner separator element.' },
   cssVars: {
     '--wi-divider-color': {
@@ -62,11 +58,6 @@ export const wiDividerSpec = defineWi('wi-divider', {
       syntax: '<color>',
       default: 'color-minor',
     },
-  },
-  derive(props, _report) {
-    // If label is empty, labelPosition is irrelevant — keep defaults.
-    // All invalid values already handled by per-prop normalization.
-    return props;
   },
 });
 

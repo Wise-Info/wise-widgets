@@ -33,10 +33,6 @@
 
 /* ─── Usage ───────────────────────────────────────────────────────────────── */
 
-:host([usage='muted']) {
-  --wi-divider-color: var(--divider-color, var(--color-gray-80, #DCDCDC));
-}
-
 :host([usage='safe']) {
   --wi-divider-color: var(--divider-color, var(--color-safe, #20BF6B));
 }

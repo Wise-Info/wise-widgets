@@ -25,6 +25,7 @@ export class WiDivider extends WiElement(wiDividerSpec) {
           class="wi-divider wi-divider--with-label wi-divider--label-${p.labelPosition}"
           role="separator"
           aria-orientation=${ariaOrientation}
+          aria-label=${p.label}
           part="root"
         >
           <span class="wi-divider__line"></span>

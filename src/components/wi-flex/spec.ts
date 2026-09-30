@@ -17,7 +17,8 @@ export const wiFlexSpec = defineWi('wi-flex', {
   props: {
     direction: prop(z.enum(WiGroupPropEnum.direction), {
       default: 'row',
-      description: 'Flex direction: row or column.',
+      description:
+        'Flex direction: row, row-reverse, column or column-reverse.',
     }),
     gap: prop(z.enum(WiGroupPropEnum.gap), {
       default: '2',
@@ -50,7 +51,6 @@ export const wiFlexSpec = defineWi('wi-flex', {
     default:
       'Flex children. Any HTML elements or components placed here become flex items.',
   },
-  cssParts: { root: 'The flex container element itself (the host).' },
   cssVars: {
     '--wi-flex-gap': {
       description: 'Gap between flex items.',

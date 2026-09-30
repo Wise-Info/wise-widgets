@@ -93,7 +93,6 @@ export const Usage: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap: 8px;">
       <wi-divider usage="normal" label="normal"></wi-divider>
-      <wi-divider usage="muted" label="muted"></wi-divider>
       <wi-divider usage="safe" label="safe"></wi-divider>
       <wi-divider usage="notice" label="notice"></wi-divider>
       <wi-divider usage="caution" label="caution"></wi-divider>
