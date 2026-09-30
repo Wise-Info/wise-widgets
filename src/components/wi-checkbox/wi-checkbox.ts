@@ -41,8 +41,8 @@ export class WiCheckbox extends WiElement(wiCheckboxSpec) {
         class="wi-checkbox__input"
         type="checkbox"
         name=${ifDefined(props.name)}
-        value=${props.value !== undefined ? String(props.value) : ''}
-        ?checked=${props.checked}
+        value=${ifDefined(props.value !== undefined ? String(props.value) : undefined)}
+        .checked=${props.checked}
         ?required=${props.required}
         ?disabled=${props.disabled}
         aria-disabled=${ifDefined(props.disabled ? 'true' : undefined)}
@@ -92,6 +92,10 @@ export class WiCheckbox extends WiElement(wiCheckboxSpec) {
     const props = this.props;
     const input = event.target as HTMLInputElement;
     this.checked = input.checked;
+    // The user just made an explicit choice; a stale indeterminate flag from
+    // the caller no longer applies (indeterminate would otherwise be
+    // re-applied to the native input in updated()).
+    this.indeterminate = false;
     this.emit('wi-value-change', {
       name: props.name,
       value: props.value ?? (props.label || undefined),

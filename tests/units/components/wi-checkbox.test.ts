@@ -89,6 +89,43 @@ describe('wi-checkbox', () => {
     expect(input?.getAttribute('aria-readonly')).toBe('true');
   });
 
+  test('keeps reflecting an externally set checked after a user click (P0 #1)', async () => {
+    const checkbox = document.createElement('wi-checkbox') as WiCheckbox;
+    document.body.append(checkbox);
+    await checkbox.updateComplete;
+
+    const input = checkbox.shadowRoot?.querySelector<HTMLInputElement>('input');
+    input?.click();
+    await checkbox.updateComplete;
+    expect(input?.checked).toBe(true);
+
+    // Setting `checked` from outside, after the user's own click, must still
+    // change the rendered box (a `?checked` attribute binding would not).
+    checkbox.checked = false;
+    await checkbox.updateComplete;
+    expect(input?.checked).toBe(false);
+
+    checkbox.checked = true;
+    await checkbox.updateComplete;
+    expect(input?.checked).toBe(true);
+  });
+
+  test('clears indeterminate once the user toggles the checkbox (P0 #2)', async () => {
+    const checkbox = document.createElement('wi-checkbox') as WiCheckbox;
+    checkbox.indeterminate = true;
+    document.body.append(checkbox);
+    await checkbox.updateComplete;
+
+    const input = checkbox.shadowRoot?.querySelector<HTMLInputElement>('input');
+    expect(input?.indeterminate).toBe(true);
+
+    input?.click();
+    await checkbox.updateComplete;
+
+    expect(checkbox.indeterminate).toBe(false);
+    expect(input?.indeterminate).toBe(false);
+  });
+
   test('accepts the icon attribute for direct markup usage', async () => {
     const checkbox = document.createElement('wi-checkbox') as WiCheckbox;
     checkbox.setAttribute('icon', 'e88a');
@@ -201,6 +238,41 @@ describe('wi-checkbox-group', () => {
     await group.updateComplete;
 
     expect(group.value).toEqual(['a', 'b']);
+  });
+
+  test('does not push required onto every option; the group carries aria-required instead (P0 #3)', async () => {
+    const group = document.createElement(
+      'wi-checkbox-group',
+    ) as WiCheckboxGroup;
+    group.required = true;
+    group.options = [
+      { label: 'A', value: 'a' },
+      { label: 'B', value: 'b' },
+    ];
+
+    document.body.append(group);
+    await group.updateComplete;
+
+    const checkboxes =
+      group.shadowRoot?.querySelectorAll<WiCheckbox>('wi-checkbox');
+    expect(checkboxes?.[0]?.required).not.toBe(true);
+    expect(checkboxes?.[1]?.required).not.toBe(true);
+
+    const wiGroup = group.shadowRoot?.querySelector('wi-group');
+    expect(wiGroup?.getAttribute('aria-required')).toBe('true');
+  });
+
+  test('lays the prompt out below the group, not beside it (P0 #4)', async () => {
+    const group = document.createElement(
+      'wi-checkbox-group',
+    ) as WiCheckboxGroup;
+    group.options = [{ label: 'A', value: 'a' }];
+    group.prompt = 'Helper text';
+
+    document.body.append(group);
+    await group.updateComplete;
+
+    expect(getComputedStyle(group).flexDirection).toBe('column');
   });
 
   test('setAttribute usage reflects readonly and disabled', async () => {

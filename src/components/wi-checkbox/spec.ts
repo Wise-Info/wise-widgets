@@ -1,48 +1,16 @@
-import { defineWi, prop, type WiPropsInput, z } from '#core';
-import { CommonUsageEnums } from '#types';
 import {
-  WI_ICON_MAX_SIZE,
-  WI_ICON_MAX_WEIGHT,
-  WI_ICON_MIN_SIZE,
-  WI_ICON_MIN_WEIGHT,
-  WiIconPropEnum,
-} from '../wi-icon/types';
-
-const nonEmpty = () => z.string().check(z.trim(), z.minLength(1));
+  defineWi,
+  iconPropsSchema,
+  nonEmptyString,
+  prop,
+  type WiPropsInput,
+  z,
+} from '#core';
+import { CommonUsageEnums, FormSizeEnums } from '#types';
 
 /** rs-fe-common's Checkbox drops `micro`/`mini` from the common size scale. */
-export const WI_CHECKBOX_SIZES = ['small', 'middle', 'large', 'extra'] as const;
+export const WI_CHECKBOX_SIZES = FormSizeEnums;
 export const WI_CHECKBOX_ICON_POSITIONS = ['start', 'end'] as const;
-
-// TODO(S4): replace with the wi-icon spec's props once wi-icon is migrated.
-const iconObject = z.partial(
-  z.strictObject({
-    type: z.enum(WiIconPropEnum.type),
-    icon: z.string(),
-    label: z.string(),
-    decorative: z.boolean(),
-    size: z.union([
-      z.enum(WiIconPropEnum.size),
-      z
-        .number()
-        .check(
-          z.int(),
-          z.minimum(WI_ICON_MIN_SIZE),
-          z.maximum(WI_ICON_MAX_SIZE),
-        ),
-    ]),
-    weight: z.union([
-      z.enum(WiIconPropEnum.weight),
-      z
-        .number()
-        .check(
-          z.int(),
-          z.minimum(WI_ICON_MIN_WEIGHT),
-          z.maximum(WI_ICON_MAX_WEIGHT),
-        ),
-    ]),
-  }),
-);
 
 export const wiCheckboxSpec = defineWi('wi-checkbox', {
   description:
@@ -54,11 +22,11 @@ export const wiCheckboxSpec = defineWi('wi-checkbox', {
       description:
         'Visible label. Rendering priority is: default slot content, then label, then value.',
     }),
-    value: prop(z.union([nonEmpty(), z.number()]), {
+    value: prop(z.union([nonEmptyString(), z.number()]), {
       description:
         'Stable option identity, used by wi-checkbox-group and included in wi-value-change detail. Falls back to label when absent.',
     }),
-    name: prop(nonEmpty(), {
+    name: prop(nonEmptyString(), {
       description: 'Form field name. Shared across a wi-checkbox-group.',
     }),
     checked: prop(z.boolean(), {
@@ -93,7 +61,7 @@ export const wiCheckboxSpec = defineWi('wi-checkbox', {
       default: 'normal',
       description: 'Semantic intent for the checked/indeterminate color.',
     }),
-    icon: prop(z.union([nonEmpty(), iconObject]), {
+    icon: prop(z.union([nonEmptyString(), iconPropsSchema]), {
       attribute: 'icon',
       description:
         'Material Symbols code point (e.g. "e88a") or a wi-icon props object, shown next to the label.',

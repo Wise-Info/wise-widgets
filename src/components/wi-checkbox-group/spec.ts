@@ -1,15 +1,13 @@
-import { defineWi, prop, type WiPropsInput, z } from '#core';
+import {
+  defineWi,
+  nonEmptyString,
+  promptProps,
+  prop,
+  type WiPropsInput,
+  z,
+} from '#core';
 import { wiCheckboxSpec } from '../wi-checkbox/spec';
 import { WiGroupPropEnum } from '../wi-group/types';
-
-const nonEmpty = () => z.string().check(z.trim(), z.minLength(1));
-
-export const WI_CHECKBOX_GROUP_PROMPT_LEVELS = [
-  'safe',
-  'notice',
-  'caution',
-  'danger',
-] as const;
 
 const optionValue = z.union([z.string(), z.number()]);
 
@@ -22,10 +20,10 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
     'A multi-choice option set rendered from options, each a wi-checkbox. Use for choosing zero or more ' +
     'values from a known list. Do not use for a single boolean; use wi-checkbox instead.',
   props: {
-    label: prop(nonEmpty(), {
+    label: prop(nonEmptyString(), {
       description: 'Group label, rendered above the options.',
     }),
-    name: prop(nonEmpty(), {
+    name: prop(nonEmptyString(), {
       description:
         'Form field name shared by every option. Auto-generated per instance when absent.',
     }),
@@ -100,17 +98,7 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
       default: 'Select All',
       description: 'Label for the select-all checkbox.',
     }),
-    error: prop(z.boolean(), {
-      default: false,
-      description: 'Error styling for the group and its prompt.',
-    }),
-    prompt: prop(nonEmpty(), {
-      description: 'Helper/error text rendered below the options.',
-    }),
-    promptLevel: prop(z.enum(WI_CHECKBOX_GROUP_PROMPT_LEVELS), {
-      description:
-        'Prompt color. Defaults to danger when error is set, notice otherwise.',
-    }),
+    ...promptProps(),
   },
   events: {
     'wi-value-change': z.object({

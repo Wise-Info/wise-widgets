@@ -3,7 +3,7 @@ import { customElement, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { WiElement, type WiPropsResolved } from '#core';
+import { renderPrompt, WiElement, type WiPropsResolved } from '#core';
 
 import '../wi-button/wi-button';
 import '../wi-checkbox/wi-checkbox';
@@ -26,6 +26,8 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
   `;
 
   @state() private generatedName = `wi-checkbox-group-${++checkboxGroupId}`;
+
+  private readonly promptId = `wi-checkbox-group-prompt-${checkboxGroupId}`;
 
   override render() {
     const props = this.props;
@@ -53,31 +55,20 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
         .direction=${props.direction}
         .justify=${props.justify}
         .wrap=${props.wrap}
-        role="group"
-        aria-label=${ifDefined(props.label)}
         aria-required=${ifDefined(props.required ? 'true' : undefined)}
+        aria-invalid=${ifDefined(props.error ? 'true' : undefined)}
+        aria-describedby=${ifDefined(props.prompt ? this.promptId : undefined)}
       >
+        ${
+          props.selectAll && props.options.length
+            ? this.renderSelectAll(props, selectAll)
+            : null
+        }
         <slot>
-          ${
-            props.selectAll && props.options.length
-              ? this.renderSelectAll(props, name, selectAll)
-              : null
-          }
           ${props.options.map((option, index) => this.renderOption(option, index, name, props))}
         </slot>
       </wi-group>
-      ${
-        props.prompt
-          ? html`<div
-            part="prompt"
-            class=${classMap({
-              'wi-checkbox-group__prompt': true,
-              [`wi-checkbox-group__prompt--${props.promptLevel ?? (props.error ? 'danger' : 'notice')}`]: true,
-            })}>
-            ${props.prompt}
-          </div>`
-          : null
-      }
+      ${renderPrompt(props, this.promptId)}
     `;
   }
 
@@ -109,13 +100,13 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
 
   private renderSelectAll(
     props: Props,
-    name: string,
     allState: { checked: boolean; indeterminate: boolean },
   ) {
+    // Deliberately not given the group's `name`: it's a bulk-action control,
+    // not one of the group's own options, and must not submit alongside them.
     return html`<wi-checkbox
       part="select-all"
       class="wi-checkbox-group__select-all"
-      .name=${name}
       .label=${props.selectAllLabel}
       .readOnly=${props.readOnly || props.optionsProps.readOnly === true}
       .disabled=${props.disabled || props.optionsProps.disabled === true}
@@ -138,7 +129,10 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
       ...props.optionsProps,
       ...option,
       name,
-      required: props.required,
+      // Group `required` is surfaced via aria-required on the group itself
+      // (see render()), not pushed onto every option: forcing it onto each
+      // option would require every box to be ticked instead of at least one
+      // value being selected.
       readOnly:
         props.readOnly || props.optionsProps.readOnly || option.readOnly,
       disabled:
@@ -210,12 +204,21 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
     const props = this.props;
     if (props.disabled || props.readOnly) return;
 
-    const next = checked
-      ? (props.options
-          .filter((option) => !option.disabled)
-          .map((option) => this.identityOf(option))
-          .filter((v): v is OptionValue => v !== undefined) as OptionValue[])
-      : [];
+    const isOptionDisabled = (option: Option) =>
+      props.optionsProps.disabled === true || option.disabled === true;
+
+    // Disabled options (whether disabled individually or via optionsProps)
+    // can't be toggled by select-all in either direction: keep whatever they
+    // already are instead of dropping or force-checking them.
+    const next = props.options.reduce<OptionValue[]>((acc, option) => {
+      const id = this.identityOf(option);
+      if (id === undefined) return acc;
+      const include = isOptionDisabled(option)
+        ? this.isChecked(option, props.value)
+        : checked;
+      if (include) acc.push(id);
+      return acc;
+    }, []);
 
     this.value = next;
     this.emit('wi-value-change', {
