@@ -65,6 +65,8 @@
       "@wise-widgets/styles": ["./src/styles/index.scss"],
       "#components": ["./src/components/index.ts"],
       "#components/*": ["./src/components/*"],
+      "#core": ["./src/core/index.ts"],
+      "#core/*": ["./src/core/*"],
       "#docs/*": ["./docs-src/*"],
       "#src/*": ["./src/*"],
       "#types": ["./src/types/index.ts"],
