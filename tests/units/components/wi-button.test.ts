@@ -173,3 +173,34 @@ describe('wi-button-group', () => {
     expect(wiButtonGroupSchema.properties.items.type).toBe('array');
   });
 });
+
+describe('wi-button href safety', () => {
+  test.each([
+    'javascript:alert(1)',
+    'JavaScript:alert(1)',
+    ' java\tscript:alert(1)',
+    'data:text/html,<script>alert(1)</script>',
+    'vbscript:msgbox(1)',
+  ])('rejects %j and does not render it', async (href) => {
+    const { wiButtonSpec } = await import('#components/wi-button/spec.ts');
+    const { props, issues } = wiButtonSpec.resolve({ href });
+    expect(props.href).toBeUndefined();
+    expect(issues.map((i) => i.prop)).toContain('href');
+
+    const el = document.createElement('wi-button');
+    el.setAttribute('href', href);
+    el.label = 'x';
+    document.body.append(el);
+    await el.updateComplete;
+    expect(el.shadowRoot?.querySelector('a')?.getAttribute('href') ?? null).toBeNull();
+    el.remove();
+  });
+
+  test.each(['/docs', 'https://example.com', 'mailto:a@b.c', 'tel:+1', '#top'])(
+    'accepts %j',
+    async (href) => {
+      const { wiButtonSpec } = await import('#components/wi-button/spec.ts');
+      expect(wiButtonSpec.resolve({ href }).props.href).toBe(href);
+    },
+  );
+});

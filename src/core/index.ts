@@ -12,5 +12,5 @@ export {
   type WiNormalizeOptions,
 } from './normalize';
 export { type PromptLike, promptProps, renderPrompt } from './prompt';
-export { iconPropsSchema, nonEmptyString } from './schemas';
+export { iconPropsSchema, isSafeUrl, nonEmptyString, safeUrl } from './schemas';
 export * from './spec';

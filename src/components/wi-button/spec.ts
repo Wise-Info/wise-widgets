@@ -1,4 +1,4 @@
-import { defineWi, iconPropsSchema, nonEmptyString, prop, z } from '#core';
+import { defineWi, iconPropsSchema, nonEmptyString, prop, safeUrl, z } from '#core';
 import { CommonSizeEnums, CommonUsageEnums, textTransformEnums } from '#types';
 
 export const WI_BUTTON_TARGETS = [
@@ -26,9 +26,10 @@ export const wiButtonSpec = defineWi('wi-button', {
       description:
         'Render as a native button or anchor. href also forces anchor rendering.',
     }),
-    href: prop(nonEmptyString(), {
+    href: prop(safeUrl(), {
       reflect: true,
-      description: 'Anchor href. When provided, wi-button renders an <a>.',
+      description:
+        'Anchor href. When provided, wi-button renders an <a>. Relative, http(s), mailto and tel URLs only; other schemes (javascript:, data:) are rejected.',
     }),
     target: prop(z.union([z.enum(WI_BUTTON_TARGETS), z.string()]), {
       default: '_self',
