@@ -5,6 +5,7 @@
  * here and push it into `docPages`. Order inside a category = order in the
  * sidebar. See `docs-src/README.md`.
  */
+import { agentEvalPage } from './agent-eval.js';
 import { colorsPage } from './colors.js';
 import { plannedPages } from './planned.js';
 import { DOC_CATEGORIES, type DocCategory, type DocPage } from './types.js';
@@ -31,6 +32,7 @@ export const DEFAULT_ROUTE = 'colors';
 /** Pages with real content, in sidebar order. */
 export const docPages: DocPage[] = [
   colorsPage,
+  agentEvalPage,
   themingPage,
   wiDividerPage,
   wiFlexPage,

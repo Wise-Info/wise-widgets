@@ -2,7 +2,8 @@
 import '@wise-widgets/styles';
 import '@wise-widgets';
 
-// Docs-only custom elements used by the `#/colors` and `#/theming` pages.
+// Docs-only custom elements used by the `#/colors`, `#/theming`, and `#/agent-eval` pages.
+import './guides/agent-eval';
 import './guides/colors';
 import './guides/theming';
 
