@@ -34,7 +34,7 @@
     "./wi-button-group": "./dist/components/wi-button-group/wi-button-group.js",
     "./wi-card": "./dist/components/wi-card/wi-card.js",
     "./wi-checkbox": "./dist/components/wi-checkbox/wi-checkbox.js",
-    "./wi-checkbox-group": "./dist/components/wi-checkbox/wi-checkbox-group.js",
+    "./wi-checkbox-group": "./dist/components/wi-checkbox-group/wi-checkbox-group.js",
     "./wi-code": "./dist/components/wi-code/wi-code.js",
     "./wi-column": "./dist/components/wi-column/wi-column.js",
     "./wi-dialog": "./dist/components/wi-dialog/wi-dialog.js",

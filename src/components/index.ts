@@ -4,6 +4,7 @@ export * from './wi-button';
 export * from './wi-button-group';
 export * from './wi-card';
 export * from './wi-checkbox';
+export * from './wi-checkbox-group';
 export * from './wi-code';
 export * from './wi-column';
 export * from './wi-dialog';

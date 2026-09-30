@@ -1,3 +1,2 @@
+export * from './spec';
 export * from './wi-checkbox';
-
-export * from './wi-checkbox-group';
