@@ -1,13 +1,13 @@
 @use '@ibm/plex-sans/scss' as PlexSans with (
-  $font-prefix: 'font-path'
+  $font-prefix: '/plex-sans'
 );
 
 @use '@ibm/plex-serif/scss' as PlexSerif with (
-  $font-prefix: 'font-path'
+  $font-prefix: '/plex-serif'
 );
 
 @use '@ibm/plex-mono/scss' as PlexMono with (
-  $font-prefix: 'font-path'
+  $font-prefix: '/plex-mono'
 );
 
 @include PlexSans.all();

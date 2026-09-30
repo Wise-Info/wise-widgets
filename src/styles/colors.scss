@@ -353,3 +353,7 @@ $color-green: $green-50;
     @include dark;
   }
 }
+
+:root {
+  --color-background: var(--color-white);
+}
