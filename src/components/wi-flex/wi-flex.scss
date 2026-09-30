@@ -1,0 +1,131 @@
+:host {
+  --wi-flex-gap: var(--gap, var(--gap-2, 16px));
+  --wi-flex-direction: row;
+  --wi-flex-align: stretch;
+  --wi-flex-justify: flex-start;
+  --wi-flex-wrap: nowrap;
+
+  display: flex;
+  flex-direction: var(--wi-flex-direction);
+  gap: var(--wi-flex-gap);
+  align-items: var(--wi-flex-align);
+  justify-content: var(--wi-flex-justify);
+  flex-wrap: var(--wi-flex-wrap);
+  max-width: 100%;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* ─── inline ──────────────────────────────────────────────────────────────── */
+
+:host([inline]) {
+  display: inline-flex;
+}
+
+/* ─── block ───────────────────────────────────────────────────────────────── */
+
+:host([block]) {
+  width: 100%;
+}
+
+/* ─── gap tokens ──────────────────────────────────────────────────────────── */
+
+:host([gap='0']) {
+  --wi-flex-gap: 0;
+}
+
+:host([gap='1']) {
+  --wi-flex-gap: var(--gap-1, 8px);
+}
+
+:host([gap='2']) {
+  --wi-flex-gap: var(--gap-2, 16px);
+}
+
+:host([gap='3']) {
+  --wi-flex-gap: var(--gap-3, 24px);
+}
+
+:host([gap='4']) {
+  --wi-flex-gap: var(--gap-4, 32px);
+}
+
+/* ─── direction ───────────────────────────────────────────────────────────── */
+
+:host([direction='row']) {
+  --wi-flex-direction: row;
+}
+
+:host([direction='row-reverse']) {
+  --wi-flex-direction: row-reverse;
+}
+
+:host([direction='column']) {
+  --wi-flex-direction: column;
+}
+
+:host([direction='column-reverse']) {
+  --wi-flex-direction: column-reverse;
+}
+
+/* ─── align ───────────────────────────────────────────────────────────────── */
+
+:host([align='start']) {
+  --wi-flex-align: flex-start;
+}
+
+:host([align='end']) {
+  --wi-flex-align: flex-end;
+}
+
+:host([align='center']) {
+  --wi-flex-align: center;
+}
+
+:host([align='stretch']) {
+  --wi-flex-align: stretch;
+}
+
+:host([align='baseline']) {
+  --wi-flex-align: baseline;
+}
+
+/* ─── justify ─────────────────────────────────────────────────────────────── */
+
+:host([justify='start']) {
+  --wi-flex-justify: flex-start;
+}
+
+:host([justify='end']) {
+  --wi-flex-justify: flex-end;
+}
+
+:host([justify='center']) {
+  --wi-flex-justify: center;
+}
+
+:host([justify='space-between']) {
+  --wi-flex-justify: space-between;
+}
+
+:host([justify='space-around']) {
+  --wi-flex-justify: space-around;
+}
+
+:host([justify='space-evenly']) {
+  --wi-flex-justify: space-evenly;
+}
+
+/* ─── wrap ────────────────────────────────────────────────────────────────── */
+
+:host([wrap='nowrap']) {
+  --wi-flex-wrap: nowrap;
+}
+
+:host([wrap='wrap']) {
+  --wi-flex-wrap: wrap;
+}
+
+:host([wrap='wrap-reverse']) {
+  --wi-flex-wrap: wrap-reverse;
+}

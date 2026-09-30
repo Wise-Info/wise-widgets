@@ -55,6 +55,13 @@ $size-base: 8px;
   --size-md: var(--size-middle);
   --size-lg: var(--size-large);
   --size-xl: var(--size-extra);
+
+  // Spacing scale used by layout props (gap / spacing tokens '0'..'4')
+  --gap-0: var(--size-0); // 0px
+  --gap-1: var(--size-1); // 8px
+  --gap-2: var(--size-2); // 16px
+  --gap-3: var(--size-3); // 24px
+  --gap-4: var(--size-4); // 32px
 }
 
 :where(.micro, [size='micro']) {
