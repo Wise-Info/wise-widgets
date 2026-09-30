@@ -10,10 +10,16 @@ import { plannedPages } from './planned.js';
 import { DOC_CATEGORIES, type DocCategory, type DocPage } from './types.js';
 import { wiButtonPage } from './wi-button.js';
 import { wiButtonGroupPage } from './wi-button-group.js';
+import { wiCheckboxGroupPage } from './wi-checkbox-group.js';
+import { wiCheckboxPage } from './wi-checkbox.js';
+import { wiDividerPage } from './wi-divider.js';
+import { wiFlexPage } from './wi-flex.js';
 import { wiGroupPage } from './wi-group.js';
 import { wiIconPage } from './wi-icon.js';
+import { wiInputPage } from './wi-input.js';
 import { wiRadioPage } from './wi-radio.js';
 import { wiRadioGroupPage } from './wi-radio-group.js';
+import { wiSwitchPage } from './wi-switch.js';
 
 export * from './types.js';
 export { plannedPages };
@@ -24,12 +30,18 @@ export const DEFAULT_ROUTE = 'colors';
 /** Pages with real content, in sidebar order. */
 export const docPages: DocPage[] = [
   colorsPage,
+  wiDividerPage,
+  wiFlexPage,
   wiGroupPage,
   wiButtonPage,
   wiButtonGroupPage,
   wiIconPage,
   wiRadioPage,
   wiRadioGroupPage,
+  wiCheckboxPage,
+  wiCheckboxGroupPage,
+  wiInputPage,
+  wiSwitchPage,
 ];
 
 function sortByCategory(list: DocPage[]): DocPage[] {

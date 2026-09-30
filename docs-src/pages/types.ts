@@ -71,11 +71,5 @@ export type DocCategory = (typeof DOC_CATEGORIES)[number];
 
 /** Planned (not yet implemented) components that still get a sidebar entry. */
 export const PLANNED_COMPONENTS = [
-  { id: 'wi-divider', category: 'Layout' },
-  { id: 'wi-flex', category: 'Layout' },
   { id: 'wi-grid', category: 'Layout' },
-  { id: 'wi-input', category: 'Data Input' },
-  { id: 'wi-checkbox', category: 'Data Input' },
-  { id: 'wi-checkbox-group', category: 'Data Input' },
-  { id: 'wi-switch', category: 'Data Input' },
 ] as const satisfies readonly { id: string; category: DocCategory }[];

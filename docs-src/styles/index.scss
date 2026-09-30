@@ -229,6 +229,11 @@ body {
   line-height: 1.2;
   letter-spacing: -0.01em;
   font-family: var(--font-mono, monospace);
+
+  // Focused programmatically on route change (tabindex=-1); no visible ring.
+  &:focus {
+    outline: none;
+  }
 }
 
 .docs-page__summary {
