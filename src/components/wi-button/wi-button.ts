@@ -1,73 +1,22 @@
-import { css, html, LitElement, unsafeCSS } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { css, html, unsafeCSS } from 'lit';
+import { customElement } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import type { TextTransform } from '#types';
+import { WiElement, type WiPropsResolved } from '#core';
 
 import '../wi-icon/wi-icon';
 import type { WiIconProps } from '../wi-icon/types';
 
-import { normalizeWiButtonProps } from './normalize';
-
-import type {
-  WiButtonElement,
-  WiButtonIconPosition,
-  WiButtonProps,
-  WiButtonShape,
-  WiButtonSize,
-  WiButtonState,
-  WiButtonTarget,
-  WiButtonType,
-  WiButtonUsage,
-} from './types';
-import { WiButtonDefaults } from './types';
+import { wiButtonSpec } from './spec';
 
 import buttonStyles from './wi-button.scss?inline';
 
+type Props = WiPropsResolved<typeof wiButtonSpec>;
+
 @customElement('wi-button')
-export class WiButton extends LitElement {
-  // Navigation
-  @property({ type: String, reflect: true }) element: WiButtonElement | string =
-    WiButtonDefaults.element;
-  @property({ type: String, reflect: true }) href?: string;
-  @property({ type: String, reflect: true }) target?: WiButtonTarget | string;
-
-  // Appearance
-  @property({ type: String, reflect: true }) type: WiButtonType | string =
-    WiButtonDefaults.type;
-  @property({ type: String, reflect: true }) shape: WiButtonShape | string =
-    WiButtonDefaults.shape;
-  @property({ type: String, reflect: true }) size: WiButtonSize | string =
-    WiButtonDefaults.size;
-  @property({ type: String, reflect: true }) state: WiButtonState | string =
-    WiButtonDefaults.state;
-  @property({ type: String, reflect: true }) usage: WiButtonUsage | string =
-    WiButtonDefaults.usage;
-  @property({ type: Boolean, reflect: true }) block: boolean =
-    WiButtonDefaults.block;
-  @property({ type: Boolean, reflect: true }) disabled: boolean =
-    WiButtonDefaults.disabled;
-  @property({ type: Boolean, reflect: true, attribute: 'autofocus' })
-  autoFocus: boolean = WiButtonDefaults.autoFocus;
-
-  // Content
-  @property({ type: String }) label: string = WiButtonDefaults.label;
-  @property({ type: String, reflect: true, attribute: 'text-transform' })
-  textTransform?: TextTransform | string;
-
-  // Form
-  @property({ type: String }) value?: string;
-
-  // Icon
-  @property() icon?: WiButtonProps['icon'];
-  @property({ type: String, attribute: 'icon-position' }) iconPosition?:
-    | WiButtonIconPosition
-    | string;
-  @property({ type: Boolean, reflect: true, attribute: 'icon-only' })
-  iconOnly: boolean = WiButtonDefaults.iconOnly;
-
-  static styles = css`
+export class WiButton extends WiElement(wiButtonSpec) {
+  static override styles = css`
     ${unsafeCSS(buttonStyles)}
   `;
 
@@ -86,28 +35,7 @@ export class WiButton extends LitElement {
   }
 
   override render() {
-    const props = normalizeWiButtonProps(
-      {
-        element: this.element,
-        href: this.href,
-        target: this.target,
-        type: this.type,
-        shape: this.shape,
-        size: this.size,
-        state: this.state,
-        usage: this.usage,
-        block: this.block,
-        disabled: this.disabled,
-        autoFocus: this.autoFocus,
-        label: this.label,
-        value: this.value,
-        icon: this.icon,
-        iconPosition: this.iconPosition,
-        iconOnly: this.iconOnly,
-        textTransform: this.textTransform,
-      },
-      { warn: false },
-    );
+    const props = this.props;
     const isAnchor = props.element === 'a' || !!props.href;
     const tooltip =
       this.hasSlotContent && props.label ? props.label : undefined;
@@ -163,10 +91,7 @@ export class WiButton extends LitElement {
     </span>`;
   }
 
-  private renderIcon(
-    icon: WiButtonProps['icon'],
-    state: WiButtonState | string,
-  ) {
+  private renderIcon(icon: Props['icon'], state: Props['state']) {
     if (!icon && state !== 'running') return null;
     const iconProps: Partial<WiIconProps> =
       typeof icon === 'object' && icon
@@ -184,17 +109,7 @@ export class WiButton extends LitElement {
   }
 
   private handleClick(event: MouseEvent) {
-    const props = normalizeWiButtonProps(
-      {
-        element: this.element,
-        href: this.href,
-        label: this.label,
-        value: this.value,
-        disabled: this.disabled,
-        state: this.state,
-      },
-      { warn: false },
-    );
+    const props = this.props;
 
     if (props.disabled) {
       event.preventDefault();
@@ -202,17 +117,11 @@ export class WiButton extends LitElement {
       return;
     }
 
-    this.dispatchEvent(
-      new CustomEvent('wi-button-click', {
-        bubbles: true,
-        composed: true,
-        detail: {
-          label: props.label,
-          value: props.value,
-          href: props.href,
-        },
-      }),
-    );
+    this.emit('wi-button-click', {
+      label: props.label,
+      value: props.value,
+      href: props.href,
+    });
   }
 }
 

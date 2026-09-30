@@ -1,4 +1,3 @@
-export * from './normalize';
-export * from './schema';
-export * from './types';
+export * from './compat';
+export * from './spec';
 export * from './wi-button';

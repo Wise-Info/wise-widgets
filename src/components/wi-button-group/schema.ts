@@ -1,5 +1,5 @@
 import { wiGroupSchema } from '../wi-group';
-import { wiButtonSchema } from '../wi-button/schema';
+import { wiButtonSchema } from '../wi-button/compat';
 import { WiButtonGroupDefaults } from './types';
 
 export const wiButtonGroupSchema = {
