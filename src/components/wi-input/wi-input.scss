@@ -1,3 +1,5 @@
+@use '../../styles/components/prompt';
+
 :host {
   --wi-input-color: var(--color, var(--color-minor, #666));
   --wi-input-size: var(--size, var(--size-middle, var(--size-4, 32px)));
@@ -7,8 +9,10 @@
   --wi-input-background: var(--background-color, var(--color-background, #fff));
   --wi-input-adornment-background: var(--color-gray-90, #eee);
   --wi-input-duration: var(--duration-base, 150ms);
+  --wi-prompt-color: var(--color-text-muted, #999);
 
   display: inline-flex;
+  flex-direction: column;
   max-width: 100%;
   vertical-align: middle;
 }
@@ -37,6 +41,7 @@
 :host([error]) {
   --wi-input-color: var(--color-danger, var(--color-red, #d92d20));
   --wi-input-label-color: var(--wi-input-color);
+  --wi-prompt-color: var(--wi-input-color);
 }
 
 :host([disabled]) {
@@ -192,32 +197,22 @@
   order: 6;
 }
 
-.wi-input__prompt {
-  display: block;
-  margin: calc(var(--wi-input-size) / 8) 0 0;
-  color: var(--color-text-muted, #999);
-  font-size: calc(var(--wi-input-size) * 0.35);
-  line-height: 1.4;
+// .wi-prompt geometry comes from the shared partial (imported above).
+
+:host([prompt-level='safe']) {
+  --wi-prompt-color: var(--color-safe, #12a150);
 }
 
-:host([prompt-level='safe']) .wi-input__prompt {
-  color: var(--color-safe, #12a150);
+:host([prompt-level='notice']) {
+  --wi-prompt-color: var(--color-notice, #2f80ed);
 }
 
-:host([prompt-level='notice']) .wi-input__prompt {
-  color: var(--color-notice, #2f80ed);
+:host([prompt-level='caution']) {
+  --wi-prompt-color: var(--color-caution, #b7791f);
 }
 
-:host([prompt-level='caution']) .wi-input__prompt {
-  color: var(--color-caution, #b7791f);
-}
-
-:host([prompt-level='danger']) .wi-input__prompt {
-  color: var(--color-danger, var(--color-red, #d92d20));
-}
-
-:host([error]) .wi-input__prompt {
-  color: var(--wi-input-color);
+:host([prompt-level='danger']) {
+  --wi-prompt-color: var(--color-danger, var(--color-red, #d92d20));
 }
 
 // ─── Shape ───────────────────────────────────────────────────────────────────

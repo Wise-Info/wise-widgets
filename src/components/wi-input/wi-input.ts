@@ -3,7 +3,7 @@ import { customElement, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-import { WiElement, type WiPropsResolved } from '#core';
+import { renderPrompt, WiElement, type WiPropsResolved } from '#core';
 
 import '../wi-icon/wi-icon';
 
@@ -25,7 +25,9 @@ export class WiInput extends WiElement(wiInputSpec) {
   /** Local: whether a password field currently reveals its value. Not a spec prop (no agent API). */
   @state() private showPassword = false;
 
-  private readonly promptId = `wi-input-prompt-${++wiInputSequence}`;
+  private readonly instanceId = ++wiInputSequence;
+  private readonly inputId = `wi-input-control-${this.instanceId}`;
+  private readonly promptId = `wi-input-prompt-${this.instanceId}`;
 
   override render() {
     const props = this.props;
@@ -41,10 +43,11 @@ export class WiInput extends WiElement(wiInputSpec) {
     });
 
     return html`
-      <label
+      <div
         class=${classes}
         part="root">
         <input
+          id=${this.inputId}
           class="wi-input__control"
           part="input"
           type=${nativeType}
@@ -63,10 +66,11 @@ export class WiInput extends WiElement(wiInputSpec) {
           @change=${this.handleChange} />
         ${
           props.label
-            ? html`<span
+            ? html`<label
+              for=${this.inputId}
               class="wi-input__label"
               part="label"
-              >${props.label}</span
+              >${props.label}</label
             >`
             : null
         }
@@ -74,17 +78,8 @@ export class WiInput extends WiElement(wiInputSpec) {
         ${this.renderAdornment('suffix', props.suffix)}
         ${showClear ? this.renderClear() : null}
         ${isPassword ? this.renderVisibilityToggle() : null}
-      </label>
-      ${
-        props.prompt
-          ? html`<span
-            id=${this.promptId}
-            part="prompt"
-            class="wi-input__prompt">
-            ${props.prompt}
-          </span>`
-          : null
-      }
+      </div>
+      ${renderPrompt(props, this.promptId)}
     `;
   }
 

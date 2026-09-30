@@ -157,6 +157,32 @@ describe('wi-input', () => {
     expect(native?.disabled).toBe(false);
   });
 
+  test('associates the label explicitly via for/id instead of wrapping the control (a11y)', async () => {
+    const input = document.createElement('wi-input') as WiInput;
+    input.label = 'Email';
+    input.clearable = true;
+    input.value = 'x';
+    document.body.append(input);
+    await input.updateComplete;
+
+    const label = input.shadowRoot?.querySelector('label');
+    const control =
+      input.shadowRoot?.querySelector<HTMLInputElement>('.wi-input__control');
+    expect(label?.getAttribute('for')).toBe(control?.id);
+    // The label must not wrap the clear button, or the button's content
+    // would leak into the input's implicit accessible name.
+    expect(label?.querySelector('.wi-input__clear')).toBeNull();
+  });
+
+  test('lays the prompt out below the field, not beside it (P0 #4)', async () => {
+    const input = document.createElement('wi-input') as WiInput;
+    input.prompt = 'Helper text';
+    document.body.append(input);
+    await input.updateComplete;
+
+    expect(getComputedStyle(input).flexDirection).toBe('column');
+  });
+
   test('applies the HTML attribute form for enum props', async () => {
     const input = document.createElement('wi-input');
     input.setAttribute('shape', 'line');

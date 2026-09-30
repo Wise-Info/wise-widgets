@@ -1,7 +1,12 @@
-import { defineWi, prop, type WiPropsInput, z } from '#core';
-import { CommonUsageEnums } from '#types';
-
-const nonEmpty = () => z.string().check(z.trim(), z.minLength(1));
+import {
+  defineWi,
+  nonEmptyString,
+  promptProps,
+  prop,
+  type WiPropsInput,
+  z,
+} from '#core';
+import { CommonUsageEnums, FormSizeEnums } from '#types';
 
 // Simplified from rs-fe-common's InputAdornment: no styles/events/iconPosition
 // (agents don't get function props; position is fixed: prefix starts, suffix ends).
@@ -11,13 +16,6 @@ const adornment = z.partial(
     content: z.string(),
   }),
 );
-
-export const WI_INPUT_PROMPT_LEVELS = [
-  'safe',
-  'notice',
-  'caution',
-  'danger',
-] as const;
 
 export const wiInputSpec = defineWi('wi-input', {
   description:
@@ -64,7 +62,8 @@ export const wiInputSpec = defineWi('wi-input', {
       default: false,
       attribute: 'readonly',
       description:
-        'Native readonly (value still submits, still focusable/selectable). Not the same as disabled.',
+        'Native readonly: the value stays focusable/selectable but cannot be edited. Not the same as disabled. ' +
+        'wi-input is not form-associated, so its value is never submitted by an enclosing <form> either way.',
     }),
     disabled: prop(z.boolean(), {
       default: false,
@@ -75,7 +74,7 @@ export const wiInputSpec = defineWi('wi-input', {
       default: 'rounded',
       description: 'Tokenized corner/border style.',
     }),
-    size: prop(z.enum(['small', 'middle', 'large', 'extra']), {
+    size: prop(z.enum(FormSizeEnums), {
       default: 'middle',
       description: 'Tokenized field height.',
     }),
@@ -87,24 +86,13 @@ export const wiInputSpec = defineWi('wi-input', {
       default: 'normal',
       description: 'Semantic intent, tints border/label color.',
     }),
-    error: prop(z.boolean(), {
-      default: false,
-      description:
-        'Marks the field invalid (sets aria-invalid, error styling).',
-    }),
-    prompt: prop(z.string(), {
-      description:
-        'Helper/validation text shown under the field, linked via aria-describedby.',
-    }),
-    promptLevel: prop(z.enum(WI_INPUT_PROMPT_LEVELS), {
-      description: 'Tints the prompt text. Independent of error/usage.',
-    }),
-    prefix: prop(z.union([nonEmpty(), adornment]), {
+    ...promptProps(),
+    prefix: prop(z.union([nonEmptyString(), adornment]), {
       attribute: 'prefix',
       description:
         'Leading adornment: a plain string, or { icon?, content? } for an icon + text.',
     }),
-    suffix: prop(z.union([nonEmpty(), adornment]), {
+    suffix: prop(z.union([nonEmptyString(), adornment]), {
       attribute: 'suffix',
       description:
         'Trailing adornment: a plain string, or { icon?, content? } for an icon + text.',
@@ -140,14 +128,14 @@ export const wiInputSpec = defineWi('wi-input', {
     }),
   },
   cssParts: {
-    root: 'The wrapping <label>.',
-    label: 'The label <span>.',
+    root: 'The wrapping <div>.',
+    label: 'The label <label>, associated with the input via for/id.',
     input: 'The native <input>.',
     prefix: 'The prefix adornment <span>.',
     suffix: 'The suffix adornment <span>.',
     clear: 'The clear <button>.',
     visibility: 'The password visibility toggle <button>.',
-    prompt: 'The prompt/helper text <span>.',
+    prompt: 'The prompt/helper text element.',
   },
   cssVars: {
     '--size': {

@@ -18,11 +18,13 @@ toggle. Use it for a single line of text, numbers, email, url, tel or search inp
 
 ## Structure & accessibility
 
-The native `<input>` lives in shadow DOM, wrapped by its own `<label>` element, so it is labelled
-without needing `for`/`id` matching. `prompt` text is linked to the input via `aria-describedby`;
-`error` sets `aria-invalid="true"` on the input. `readOnly` sets the native `readonly` attribute
-(the value still submits and the field stays focusable/selectable) — it does **not** disable the
-field the way `disabled` does.
+The native `<input>` lives in shadow DOM, explicitly associated with its `<label>` element via
+`for`/`id` (adornments and buttons sit outside the `<label>`, so they never leak into the input's
+accessible name). `prompt` text is linked to the input via `aria-describedby`; `error` sets
+`aria-invalid="true"` on the input. `readOnly` sets the native `readonly` attribute (the value
+stays focusable/selectable but cannot be edited) — it does **not** disable the field the way
+`disabled` does. `wi-input` is not form-associated, so its value is never submitted by an
+enclosing `<form>` either way.
 
 ## Events
 
