@@ -1,5 +1,7 @@
+import { CommonGapEnums } from '#types';
+
 export const WiGroupPropEnum = {
-  gap: ['0', '1', '2', '3', '4'] as const,
+  gap: CommonGapEnums,
   direction: ['row', 'row-reverse', 'column', 'column-reverse'] as const,
   justify: [
     'start',

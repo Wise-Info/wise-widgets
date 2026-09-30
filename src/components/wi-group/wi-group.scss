@@ -1,5 +1,10 @@
 :host {
+  /* Gap between grouped items (`.wi-group__inner`), driven by the `gap` prop. */
   --wi-group-gap: var(--gap, var(--gap-1, 8px));
+  /* Gap between the label and the items, independent of --wi-group-gap so that
+     e.g. gap="0" (or button-mode "whole") only fuses the items together and
+     does not also collapse the label. */
+  --wi-group-label-gap: var(--label-gap, var(--gap-1, 8px));
   --wi-group-label-color: var(--label-color, var(--color-minor, #666));
   --wi-group-label-width: var(--label-min-width);
 
@@ -86,7 +91,7 @@
 
 .wi-group {
   display: flex;
-  gap: var(--wi-group-gap);
+  gap: var(--wi-group-label-gap);
   max-width: 100%;
 }
 
