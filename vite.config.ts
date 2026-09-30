@@ -1,7 +1,9 @@
 import { resolve } from 'node:path';
+import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  publicDir: 'node_modules/@ibm',
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
@@ -15,5 +17,15 @@ export default defineConfig({
     cssCodeSplit: false,
     outDir: 'dist',
     emptyOutDir: true,
+  },
+  resolve: {
+    alias: {
+      '#components': fileURLToPath(
+        new URL('./src/components', import.meta.url),
+      ),
+      '#styles': fileURLToPath(new URL('./src/styles', import.meta.url)),
+      '#types': fileURLToPath(new URL('./src/types', import.meta.url)),
+      '#utils': fileURLToPath(new URL('./src/utils', import.meta.url)),
+    },
   },
 });

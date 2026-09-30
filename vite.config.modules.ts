@@ -44,6 +44,7 @@ function copyAiDocs() {
 
 export default defineConfig({
   plugins: [copyAiDocs()],
+  publicDir: 'node_modules/@ibm',
   build: {
     minify: false, // Optional: usually we don't minify individual modules heavily, or let consumers do it? But for library it's good to keep it readable or use basic minification. Let's keep it default or simple.
     lib: {

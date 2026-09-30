@@ -69,14 +69,14 @@
       "#src/*": ["./src/*"],
       "#types": ["./src/types/index.ts"],
       "#types/*": ["./src/types/*"],
-      "#utils": ["./src/utils/index.ts"]
+      "#utils": ["./src/utils/index.ts"],
+      "#stories/utils": ["./stories/utils/index.ts"]
     },
     "types": ["node", "vitest/globals", "vite/client"]
   },
   "include": [
     "src/**/*",
     "docs-src/**/*",
-    "global.d.ts",
     "vite.config.ts",
     "vitest.config.ts",
     "stories/components"

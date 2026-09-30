@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: mode === 'production' ? '/wise-widgets/' : './',
     root: './docs-src',
+    publicDir: '../node_modules/@ibm',
 
     server: {
       open: true,

@@ -140,8 +140,12 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
 
+# Vitest browser failure screenshots
+__screenshots__/
+
 # System
 .DS_Store
+._*
 Thumbs.db
 
 # VS Code
