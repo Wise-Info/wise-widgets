@@ -1,12 +1,5 @@
-import { defineWi, prop, z } from '#core';
+import { defineWi, iconPropsSchema, nonEmptyString, prop, z } from '#core';
 import { CommonSizeEnums, CommonUsageEnums, textTransformEnums } from '#types';
-import {
-  WI_ICON_MAX_SIZE,
-  WI_ICON_MAX_WEIGHT,
-  WI_ICON_MIN_SIZE,
-  WI_ICON_MIN_WEIGHT,
-  WiIconPropEnum,
-} from '../wi-icon/types';
 
 export const WI_BUTTON_TARGETS = [
   '_self',
@@ -14,38 +7,6 @@ export const WI_BUTTON_TARGETS = [
   '_parent',
   '_top',
 ] as const;
-
-const nonEmpty = () => z.string().check(z.trim(), z.minLength(1));
-
-// TODO(S4): replace with the wi-icon spec's props once wi-icon is migrated.
-const iconObject = z.partial(
-  z.strictObject({
-    type: z.enum(WiIconPropEnum.type),
-    icon: z.string(),
-    label: z.string(),
-    decorative: z.boolean(),
-    size: z.union([
-      z.enum(WiIconPropEnum.size),
-      z
-        .number()
-        .check(
-          z.int(),
-          z.minimum(WI_ICON_MIN_SIZE),
-          z.maximum(WI_ICON_MAX_SIZE),
-        ),
-    ]),
-    weight: z.union([
-      z.enum(WiIconPropEnum.weight),
-      z
-        .number()
-        .check(
-          z.int(),
-          z.minimum(WI_ICON_MIN_WEIGHT),
-          z.maximum(WI_ICON_MAX_WEIGHT),
-        ),
-    ]),
-  }),
-);
 
 export const wiButtonSpec = defineWi('wi-button', {
   description:
@@ -57,7 +18,7 @@ export const wiButtonSpec = defineWi('wi-button', {
       description:
         'Primary text label. Required when iconOnly (used as aria-label); becomes the tooltip when slot content is provided.',
     }),
-    value: prop(nonEmpty(), {
+    value: prop(nonEmptyString(), {
       description: 'Optional stable value included in wi-button-click detail.',
     }),
     element: prop(z.enum(['button', 'a']), {
@@ -65,7 +26,7 @@ export const wiButtonSpec = defineWi('wi-button', {
       description:
         'Render as a native button or anchor. href also forces anchor rendering.',
     }),
-    href: prop(nonEmpty(), {
+    href: prop(nonEmptyString(), {
       reflect: true,
       description: 'Anchor href. When provided, wi-button renders an <a>.',
     }),
@@ -117,7 +78,7 @@ export const wiButtonSpec = defineWi('wi-button', {
       attribute: 'autofocus',
       description: 'Focus the native button on first render.',
     }),
-    icon: prop(z.union([nonEmpty(), iconObject]), {
+    icon: prop(z.union([nonEmptyString(), iconPropsSchema]), {
       attribute: 'icon',
       description:
         'Material Symbols code point (e.g. "e88a") or a wi-icon props object.',
