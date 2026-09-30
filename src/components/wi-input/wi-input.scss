@@ -69,7 +69,7 @@
 
 .wi-input__label {
   order: 1;
-  flex: 1 0 auto;
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   margin: 0 var(--gap-1, 8px) 0 0;
@@ -179,7 +179,8 @@
   box-sizing: border-box;
   width: calc(var(--wi-input-size) * 0.667);
   height: var(--wi-input-size);
-  margin-left: calc(var(--wi-input-size) / -3);
+  // Overlay the trailing edge of the control (which reserves padding for it).
+  margin-left: calc(var(--wi-input-size) * -0.667);
   padding: 0;
   border: none;
   background: none;
@@ -195,6 +196,19 @@
 
 .wi-input__visibility {
   order: 6;
+}
+
+// Both buttons present: shift the clear button left of the visibility toggle.
+.wi-input__clear:has(~ .wi-input__visibility) {
+  margin-left: calc(var(--wi-input-size) * -1.333);
+}
+
+.wi-input:has(.wi-input__clear, .wi-input__visibility) .wi-input__control {
+  padding-right: calc(var(--wi-input-size) * 0.667);
+}
+
+.wi-input:has(.wi-input__clear):has(.wi-input__visibility) .wi-input__control {
+  padding-right: calc(var(--wi-input-size) * 1.333);
 }
 
 // .wi-prompt geometry comes from the shared partial (imported above).
