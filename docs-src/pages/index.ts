@@ -20,6 +20,7 @@ import { wiInputPage } from './wi-input.js';
 import { wiRadioPage } from './wi-radio.js';
 import { wiRadioGroupPage } from './wi-radio-group.js';
 import { wiSwitchPage } from './wi-switch.js';
+import { themingPage } from './theming.js';
 
 export * from './types.js';
 export { plannedPages };
@@ -30,6 +31,7 @@ export const DEFAULT_ROUTE = 'colors';
 /** Pages with real content, in sidebar order. */
 export const docPages: DocPage[] = [
   colorsPage,
+  themingPage,
   wiDividerPage,
   wiFlexPage,
   wiGroupPage,

@@ -2,8 +2,9 @@
 import '@wise-widgets/styles';
 import '@wise-widgets';
 
-// Docs-only custom element used by the `#/colors` page.
+// Docs-only custom elements used by the `#/colors` and `#/theming` pages.
 import './guides/colors';
+import './guides/theming';
 
 // Docs shell: global light-DOM styles + <docs-app>.
 import './styles/index.scss';
