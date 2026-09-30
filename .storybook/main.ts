@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook/web-components-vite';
+import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
   stories: [
@@ -17,5 +18,21 @@ const config: StorybookConfig = {
     './public',
     { from: '../node_modules/@ibm', to: '/' },
   ],
+  viteFinal: (config) =>
+    mergeConfig(config, {
+      optimizeDeps: {
+        include: [
+          ...(config.optimizeDeps?.include || []),
+          'lit',
+          'lit/decorators.js',
+          'lit/directive.js',
+          'lit/directive-helpers.js',
+          'lit/directives/class-map.js',
+          'lit/directives/if-defined.js',
+          'lit/directives/unsafe-html.js',
+          'lit/directives/style-map.js',
+        ],
+      },
+    }),
 };
 export default config;
