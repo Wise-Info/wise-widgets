@@ -1,0 +1,289 @@
+:host {
+  --wi-input-color: var(--color, var(--color-minor, #666));
+  --wi-input-size: var(--size, var(--size-middle, var(--size-4, 32px)));
+  --wi-input-border-width: var(--border-width, var(--border-width-thin, 1px));
+  --wi-input-border-radius: var(--border-radius, var(--radius, 6px));
+  --wi-input-label-color: var(--color-text, var(--color-black, #333));
+  --wi-input-background: var(--background-color, var(--color-background, #fff));
+  --wi-input-adornment-background: var(--color-gray-90, #eee);
+  --wi-input-duration: var(--duration-base, 150ms);
+
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+:host([block]) {
+  display: flex;
+  width: 100%;
+}
+
+:host([usage='safe']) {
+  --wi-input-color: var(--color-safe, #12a150);
+}
+
+:host([usage='notice']) {
+  --wi-input-color: var(--color-notice, #2f80ed);
+}
+
+:host([usage='caution']) {
+  --wi-input-color: var(--color-caution, #b7791f);
+}
+
+:host([usage='danger']) {
+  --wi-input-color: var(--color-danger, var(--color-red, #d92d20));
+}
+
+:host([error]) {
+  --wi-input-color: var(--color-danger, var(--color-red, #d92d20));
+  --wi-input-label-color: var(--wi-input-color);
+}
+
+:host([disabled]) {
+  --wi-input-color: var(--color-disabled, #aaa);
+  --wi-input-label-color: var(--wi-input-color);
+}
+
+.wi-input {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+}
+
+:host([block]) .wi-input {
+  display: flex;
+  width: 100%;
+}
+
+:host([disabled]) .wi-input,
+:host([readonly]) .wi-input {
+  cursor: not-allowed;
+}
+
+.wi-input__label {
+  order: 1;
+  flex: 1 0 auto;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0 var(--gap-1, 8px) 0 0;
+  color: var(--wi-input-label-color);
+  font-size: calc(var(--wi-input-size) * 0.4375);
+  line-height: var(--wi-input-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:host([required]) .wi-input__label::after {
+  content: '*';
+  margin-left: calc(var(--wi-input-size) / 8);
+  color: var(--color-danger, #d92d20);
+}
+
+.wi-input__prefix,
+.wi-input__suffix {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--wi-input-size);
+  padding: 0 calc(var(--wi-input-size) / 4);
+  border: solid var(--wi-input-border-width) var(--wi-input-color);
+  background-color: var(--wi-input-adornment-background);
+  line-height: calc(var(--wi-input-size) - (var(--wi-input-border-width) * 2));
+}
+
+.wi-input__prefix {
+  order: 2;
+  border-right: none;
+  border-radius: var(--wi-input-border-radius) 0 0 var(--wi-input-border-radius);
+}
+
+.wi-input__suffix {
+  order: 4;
+  border-left: none;
+  border-radius: 0 var(--wi-input-border-radius) var(--wi-input-border-radius) 0;
+}
+
+.wi-input__prefix-icon,
+.wi-input__suffix-icon {
+  --wi-icon-size: calc(var(--wi-input-size) * 0.5);
+
+  &:has(+ .wi-input__prefix-content, + .wi-input__suffix-content) {
+    margin-right: calc(var(--wi-input-size) / 8);
+  }
+}
+
+.wi-input__control {
+  order: 3;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 4em;
+  height: var(--wi-input-size);
+  padding: 0 calc(var(--wi-input-size) / 4);
+  border: solid var(--wi-input-border-width) var(--wi-input-color);
+  border-radius: var(--wi-input-border-radius);
+  outline: none;
+  color: var(--wi-input-label-color);
+  font: inherit;
+  font-size: calc(var(--wi-input-size) * 0.4375);
+  line-height: calc(var(--wi-input-size) - (var(--wi-input-border-width) * 2));
+  background-color: var(--wi-input-background);
+
+  &:hover,
+  &:focus {
+    --wi-input-color: var(--color-major, #335cff);
+  }
+
+  &::placeholder {
+    color: var(--color-text-muted, #999);
+  }
+
+  &:read-only {
+    cursor: not-allowed;
+
+    &:hover,
+    &:focus {
+      --wi-input-color: var(--color, var(--color-minor, #666));
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  &:has(~ .wi-input__prefix) {
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  &:has(~ .wi-input__suffix) {
+    border-right: none;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.wi-input__clear,
+.wi-input__visibility {
+  order: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--wi-input-size) * 0.667);
+  height: var(--wi-input-size);
+  margin-left: calc(var(--wi-input-size) / -3);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--wi-input-color);
+  cursor: pointer;
+
+  --wi-icon-size: calc(var(--wi-input-size) * 0.5);
+
+  &:hover {
+    color: var(--color-major, #335cff);
+  }
+}
+
+.wi-input__visibility {
+  order: 6;
+}
+
+.wi-input__prompt {
+  display: block;
+  margin: calc(var(--wi-input-size) / 8) 0 0;
+  color: var(--color-text-muted, #999);
+  font-size: calc(var(--wi-input-size) * 0.35);
+  line-height: 1.4;
+}
+
+:host([prompt-level='safe']) .wi-input__prompt {
+  color: var(--color-safe, #12a150);
+}
+
+:host([prompt-level='notice']) .wi-input__prompt {
+  color: var(--color-notice, #2f80ed);
+}
+
+:host([prompt-level='caution']) .wi-input__prompt {
+  color: var(--color-caution, #b7791f);
+}
+
+:host([prompt-level='danger']) .wi-input__prompt {
+  color: var(--color-danger, var(--color-red, #d92d20));
+}
+
+:host([error]) .wi-input__prompt {
+  color: var(--wi-input-color);
+}
+
+// ─── Shape ───────────────────────────────────────────────────────────────────
+
+:host([shape='rectangle']) {
+  --wi-input-border-radius: 0;
+}
+
+:host([shape='line']) {
+  --wi-input-border-radius: 0;
+}
+
+:host([shape='line']) .wi-input__control {
+  border-color: transparent transparent var(--wi-input-color) transparent;
+  border-radius: 0;
+}
+
+:host([shape='line']) .wi-input__prefix,
+:host([shape='line']) .wi-input__suffix {
+  border-color: transparent transparent var(--wi-input-color) transparent;
+}
+
+// ─── labelInside (floating label) ───────────────────────────────────────────
+
+:host([label-inside]) .wi-input__control {
+  padding: 0 calc(var(--wi-input-size) / 3.2);
+}
+
+:host([label-inside]) .wi-input__control::placeholder {
+  opacity: 0;
+  transition: opacity var(--wi-input-duration);
+}
+
+:host([label-inside]) .wi-input__control:focus::placeholder {
+  opacity: 1;
+}
+
+:host([label-inside]) .wi-input__label {
+  position: absolute;
+  top: calc(var(--wi-input-size) / 8);
+  left: calc(var(--wi-input-size) / 4);
+  overflow: visible;
+  margin: 0;
+  padding: 0 calc(var(--wi-input-size) / 8);
+  background-color: var(--wi-input-background);
+  font-size: calc(var(--wi-input-size) * 0.4375);
+  line-height: calc(var(--wi-input-size) * 0.75);
+  pointer-events: none;
+  transition:
+    top var(--wi-input-duration),
+    transform var(--wi-input-duration),
+    font-size var(--wi-input-duration),
+    color var(--wi-input-duration);
+}
+
+:host([label-inside]) .wi-input__control:focus + .wi-input__label,
+:host([label-inside]) .wi-input__control:not(:placeholder-shown) + .wi-input__label {
+  top: 0;
+  transform: translateY(-50%);
+  font-size: calc(var(--wi-input-size) * 0.3);
+}
+
+:host([label-inside]) .wi-input__control:focus + .wi-input__label {
+  color: var(--wi-input-color);
+}
+
+:host([label-inside][shape='line']) .wi-input__label {
+  left: 0;
+}
