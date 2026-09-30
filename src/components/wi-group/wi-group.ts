@@ -25,8 +25,10 @@ export class WiGroup extends LitElement implements WiGroupProps {
   `;
 
   @property({ type: String }) label?: string;
-  @property({ type: Boolean, reflect: true }) required = WiGroupDefaults.required;
-  @property({ type: Boolean, reflect: true }) inline = WiGroupDefaults.inline;
+  @property({ type: Boolean, reflect: true }) required: boolean =
+    WiGroupDefaults.required;
+  @property({ type: Boolean, reflect: true }) inline: boolean =
+    WiGroupDefaults.inline;
   @property({ type: String, reflect: true }) gap: WiGroupGap = WiGroupDefaults.gap;
   @property({ type: String, reflect: true }) direction: WiGroupDirection =
     WiGroupDefaults.direction;
@@ -77,9 +79,11 @@ export class WiGroup extends LitElement implements WiGroupProps {
   private renderItem(item: WiGroupItem, index: number) {
     const key = item.id ?? `item-${index}`;
 
-    if (!item.kind || item.kind === 'text') {
+    if (item.kind === undefined || item.kind === 'text') {
+      const textItem = item as Extract<WiGroupItem, { kind?: 'text' }>;
+
       return html`<span part="item text" class="wi-group__item" data-key=${key}>
-        ${item.label}
+        ${textItem.label}
       </span>`;
     }
 

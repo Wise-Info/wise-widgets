@@ -3,9 +3,14 @@ import { customElement, property } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
 
 import '../wi-group/wi-group';
-import { normalizeWiButtonGroupProps } from './normalize-group';
-import type { WiButtonGroupItem, WiButtonGroupProps, WiButtonProps } from './types';
+import '../wi-button/wi-button';
+import { normalizeWiButtonGroupProps } from './normalize';
+import type {
+  WiButtonGroupItem,
+  WiButtonGroupProps,
+} from './types';
 import { WiButtonGroupDefaults } from './types';
+import type { WiButtonProps } from '../wi-button';
 import styles from './wi-button-group.scss?inline';
 
 @customElement('wi-button-group')
@@ -15,16 +20,28 @@ export class WiButtonGroup extends LitElement implements WiButtonGroupProps {
   `;
 
   @property({ type: String }) label?: string;
-  @property({ type: Boolean, reflect: true }) required = WiButtonGroupDefaults.required;
-  @property({ type: Boolean, reflect: true }) inline = WiButtonGroupDefaults.inline;
-  @property({ type: String, reflect: true }) gap = WiButtonGroupDefaults.gap;
-  @property({ type: String, reflect: true }) direction = WiButtonGroupDefaults.direction;
-  @property({ type: String, reflect: true }) justify = WiButtonGroupDefaults.justify;
-  @property({ type: String, reflect: true }) wrap = WiButtonGroupDefaults.wrap;
+  @property({ type: Boolean, reflect: true }) required: boolean =
+    WiButtonGroupDefaults.required;
+  @property({ type: Boolean, reflect: true }) inline: boolean =
+    WiButtonGroupDefaults.inline;
+  @property({ type: String, reflect: true }) gap: NonNullable<
+    WiButtonGroupProps['gap']
+  > = WiButtonGroupDefaults.gap;
+  @property({ type: String, reflect: true }) direction: NonNullable<
+    WiButtonGroupProps['direction']
+  > = WiButtonGroupDefaults.direction;
+  @property({ type: String, reflect: true }) justify: NonNullable<
+    WiButtonGroupProps['justify']
+  > = WiButtonGroupDefaults.justify;
+  @property({ type: String, reflect: true }) wrap: NonNullable<
+    WiButtonGroupProps['wrap']
+  > = WiButtonGroupDefaults.wrap;
   @property({ attribute: false }) items: WiButtonGroupItem[] = [];
   @property({ attribute: false }) itemsProps: Partial<WiButtonProps> = {};
-  @property({ type: Boolean, reflect: true }) whole = WiButtonGroupDefaults.whole;
-  @property({ type: Boolean, reflect: true }) disabled = WiButtonGroupDefaults.disabled;
+  @property({ type: Boolean, reflect: true }) whole: boolean =
+    WiButtonGroupDefaults.whole;
+  @property({ type: Boolean, reflect: true }) disabled: boolean =
+    WiButtonGroupDefaults.disabled;
 
   override render() {
     const props = normalizeWiButtonGroupProps(
@@ -46,7 +63,7 @@ export class WiButtonGroup extends LitElement implements WiButtonGroupProps {
 
     const groupClasses = classMap({
       'wi-button-group': true,
-      'wi-button-group--whole': props.whole || props.gap === '0' || props.gap === 'no',
+      'wi-button-group--whole': props.whole || props.gap === '0',
       'wi-button-group--disabled': props.disabled,
     });
 

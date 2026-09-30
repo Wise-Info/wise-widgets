@@ -1,18 +1,19 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import {
-  WiButtonDefaults,
   normalizeWiButtonGroupProps,
   normalizeWiButtonProps,
+  type WiButton,
+  WiButtonDefaults,
+  type WiButtonGroup,
+  WiButtonGroupDefaults,
   wiButtonGroupSchema,
   wiButtonSchema,
-  type WiButton,
-  type WiButtonGroup,
 } from '#components';
 
-import '../../../src/components/wi-button/wi-button';
-import '../../../src/components/wi-button/wi-button-group';
-import '../../../src/styles/index.scss';
+import '#src/styles/index.scss';
+import '#components/wi-button/wi-button.ts';
+import '#components/wi-button-group/wi-button-group.ts';
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -31,7 +32,9 @@ describe('wi-button', () => {
 
     button.shadowRoot?.querySelector('button')?.click();
 
-    expect(button.shadowRoot?.querySelector('button')?.textContent).toContain('Save');
+    expect(button.shadowRoot?.querySelector('button')?.textContent).toContain(
+      'Save',
+    );
     expect(click).toHaveBeenCalledWith(
       expect.objectContaining({
         detail: { label: 'Save', value: 'save', href: undefined },
@@ -46,7 +49,9 @@ describe('wi-button', () => {
     document.body.append(button);
     await button.updateComplete;
 
-    expect(button.shadowRoot?.querySelector('a')?.getAttribute('href')).toBe('/docs');
+    expect(button.shadowRoot?.querySelector('a')?.getAttribute('href')).toBe(
+      '/docs',
+    );
   });
 
   test('uses the shared size custom property mapping', async () => {
@@ -75,11 +80,17 @@ describe('wi-button', () => {
     document.body.append(button);
     await button.updateComplete;
 
-    const native = button.shadowRoot?.querySelector('button') as HTMLButtonElement;
-    const label = button.shadowRoot?.querySelector('.wi-button__label') as HTMLElement;
+    const native = button.shadowRoot?.querySelector(
+      'button',
+    ) as HTMLButtonElement;
+    const label = button.shadowRoot?.querySelector(
+      '.wi-button__label',
+    ) as HTMLElement;
 
     expect(native.disabled).toBe(true);
-    expect(getComputedStyle(button).getPropertyValue('--button-color').trim()).toBe(
+    expect(
+      getComputedStyle(button).getPropertyValue('--button-color').trim(),
+    ).toBe(
       getComputedStyle(button).getPropertyValue('--color-disabled').trim(),
     );
     expect(getComputedStyle(label).textDecorationLine).toBe('none');
@@ -146,13 +157,18 @@ describe('wi-button-group', () => {
   });
 
   test('normalizes group items and schema documents items', () => {
-    expect(
-      normalizeWiButtonGroupProps({
+    const props = normalizeWiButtonGroupProps(
+      {
+        gap: 'no',
         itemsProps: { type: 'minor' },
         items: [{ label: 'A' }, null],
         whole: 'true',
-      }, { warn: false }).items,
-    ).toHaveLength(1);
+      },
+      { warn: false },
+    );
+
+    expect(props.items).toHaveLength(1);
+    expect(props.gap).toBe(WiButtonGroupDefaults.gap);
     expect(wiButtonSchema.additionalProperties).toBe(false);
     expect(wiButtonGroupSchema.properties.items.type).toBe('array');
   });

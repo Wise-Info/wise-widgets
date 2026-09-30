@@ -4,7 +4,6 @@ import {
   type WiButtonGroupItem,
   type WiButtonGroupProps,
 } from './types';
-import { normalizeWiButtonProps } from './normalize';
 
 export interface NormalizeWiButtonGroupOptions {
   warn?: boolean;
@@ -24,7 +23,9 @@ function enumValue<T extends readonly string[]>(
   allowed: T,
   fallback: T[number],
 ): T[number] {
-  return typeof value === 'string' && allowed.includes(value) ? value : fallback;
+  return typeof value === 'string' && allowed.includes(value)
+    ? value
+    : fallback;
 }
 
 function booleanValue(value: unknown, fallback: boolean): boolean {
@@ -40,7 +41,10 @@ function optionalString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }
 
-function normalizeItems(value: unknown, options: NormalizeWiButtonGroupOptions): WiButtonGroupItem[] {
+function normalizeItems(
+  value: unknown,
+  options: NormalizeWiButtonGroupOptions,
+): WiButtonGroupItem[] {
   if (value === undefined) return [];
   if (!Array.isArray(value)) {
     warnInvalid('items must be an array of button prop objects.', options);
@@ -67,7 +71,8 @@ function normalizeItems(value: unknown, options: NormalizeWiButtonGroupOptions):
 export function normalizeWiButtonGroupProps(
   input: unknown,
   options: NormalizeWiButtonGroupOptions = {},
-): Required<Omit<WiButtonGroupProps, 'label'>> & Pick<WiButtonGroupProps, 'label'> {
+): Required<Omit<WiButtonGroupProps, 'label'>> &
+  Pick<WiButtonGroupProps, 'label'> {
   const value = isRecord(input) ? input : {};
   const disabled = booleanValue(value.disabled, WiButtonGroupDefaults.disabled);
   const itemsProps = isRecord(value.itemsProps)
@@ -79,9 +84,21 @@ export function normalizeWiButtonGroupProps(
     required: booleanValue(value.required, WiButtonGroupDefaults.required),
     inline: booleanValue(value.inline, WiButtonGroupDefaults.inline),
     gap: enumValue(value.gap, WiGroupPropEnum.gap, WiButtonGroupDefaults.gap),
-    direction: enumValue(value.direction, WiGroupPropEnum.direction, WiButtonGroupDefaults.direction),
-    justify: enumValue(value.justify, WiGroupPropEnum.justify, WiButtonGroupDefaults.justify),
-    wrap: enumValue(value.wrap, WiGroupPropEnum.wrap, WiButtonGroupDefaults.wrap),
+    direction: enumValue(
+      value.direction,
+      WiGroupPropEnum.direction,
+      WiButtonGroupDefaults.direction,
+    ),
+    justify: enumValue(
+      value.justify,
+      WiGroupPropEnum.justify,
+      WiButtonGroupDefaults.justify,
+    ),
+    wrap: enumValue(
+      value.wrap,
+      WiGroupPropEnum.wrap,
+      WiButtonGroupDefaults.wrap,
+    ),
     items: normalizeItems(value.items, options),
     itemsProps: itemsProps ?? {},
     whole: booleanValue(value.whole, WiButtonGroupDefaults.whole),

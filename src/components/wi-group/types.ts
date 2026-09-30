@@ -1,17 +1,5 @@
 export const WiGroupPropEnum = {
-  gap: [
-    '0',
-    '1',
-    '2',
-    '3',
-    '4',
-    'no',
-    'xs',
-    'sm',
-    'md',
-    'lg',
-    'xl',
-  ] as const,
+  gap: ['0', '1', '2', '3', '4'] as const,
   direction: ['row', 'row-reverse', 'column', 'column-reverse'] as const,
   justify: [
     'start',

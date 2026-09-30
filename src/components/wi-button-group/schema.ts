@@ -1,5 +1,5 @@
 import { wiGroupSchema } from '../wi-group';
-import { wiButtonSchema } from './schema';
+import { wiButtonSchema } from '../wi-button/schema';
 import { WiButtonGroupDefaults } from './types';
 
 export const wiButtonGroupSchema = {
@@ -32,7 +32,7 @@ export const wiButtonGroupSchema = {
     },
     whole: {
       type: 'boolean',
-      description: 'Fuse adjacent buttons into a segmented control when gap is 0/no.',
+      description: 'Fuse adjacent buttons into a segmented control when gap is 0.',
       default: WiButtonGroupDefaults.whole,
     },
     disabled: {

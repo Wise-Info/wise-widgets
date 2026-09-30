@@ -1,10 +1,8 @@
 # wi-radio
 
-`wi-radio` renders one native radio input wrapped in a label. `wi-radio-group` renders a single-choice option set from `items`.
+`wi-radio` renders one native radio input wrapped in a label.
 
-Use `wi-radio-group` for generated forms and settings. Use `button` mode when the selection should look like segmented buttons.
-
-## wi-radio Props
+## Props
 
 | Prop | Type | Default |
 | --- | --- | --- |
@@ -19,19 +17,6 @@ Use `wi-radio-group` for generated forms and settings. Use `button` mode when th
 | `usage` | `normal \| safe \| notice \| caution \| danger` | `normal` |
 | `icon` | `string \| WiIconProps` | - |
 
-## wi-radio-group Props
-
-| Prop | Type | Default |
-| --- | --- | --- |
-| `label` / `name` | `string` | - |
-| `value` | `string \| number \| boolean` | - |
-| `items` | `WiRadioGroupItem[]` | `[]` |
-| `itemsProps` | `Partial<WiRadioProps>` | `{}` |
-| `button` | `boolean \| { shape?, size? }` | `false` |
-| `whole` | `boolean` | `false` |
-| `required` / `readOnly` / `disabled` | `boolean` | `false` |
-| `error` / `prompt` | `boolean` / `string` | `false` / - |
-
 ## Events
 
 | Event | Detail |
@@ -42,15 +27,9 @@ Use `wi-radio-group` for generated forms and settings. Use `button` mode when th
 
 ```json
 {
-  "component": "wi-radio-group",
-  "label": "Plan",
+  "component": "wi-radio",
   "name": "plan",
-  "value": "pro",
-  "items": [
-    { "label": "Basic", "value": "basic" },
-    { "label": "Pro", "value": "pro" }
-  ]
+  "label": "Pro",
+  "value": "pro"
 }
 ```
-
-Invalid enum values fall back to defaults. Duplicate option values warn in development but still render deterministically.

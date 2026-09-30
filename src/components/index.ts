@@ -1,6 +1,7 @@
 export * from './wi-aside';
 export * from './wi-breadcrumb';
 export * from './wi-button';
+export * from './wi-button-group';
 export * from './wi-card';
 export * from './wi-checkbox';
 export * from './wi-code';
@@ -22,6 +23,7 @@ export * from './wi-pagination';
 export * from './wi-panel';
 export * from './wi-paragraph';
 export * from './wi-radio';
+export * from './wi-radio-group';
 export * from './wi-router';
 export * from './wi-switch';
 export * from './wi-table';

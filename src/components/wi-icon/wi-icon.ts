@@ -86,7 +86,7 @@ export class WiIcon extends LitElement implements WiIconProps {
   @property({ type: String, reflect: true }) type: WiIconType =
     WiIconDefaults.type;
 
-  @property({ type: String, reflect: true }) icon = WiIconDefaults.icon;
+  @property({ type: String, reflect: true }) icon: string = WiIconDefaults.icon;
 
   @property({ type: String }) label?: string;
 
@@ -94,7 +94,7 @@ export class WiIcon extends LitElement implements WiIconProps {
     reflect: true,
     converter: decorativeConverter,
   })
-  decorative = WiIconDefaults.decorative;
+  decorative: boolean = WiIconDefaults.decorative;
 
   @property({ reflect: true, converter: sizeConverter }) size: WiIconSize =
     WiIconDefaults.size;

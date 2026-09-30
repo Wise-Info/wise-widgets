@@ -12,33 +12,24 @@
   display: inline-flex;
 }
 
-:host([gap='0']),
-:host([gap='no']) {
+:host([gap='0']) {
   --wi-group-gap: 0;
 }
 
-:host([gap='1']),
-:host([gap='xs']) {
+:host([gap='1']) {
   --wi-group-gap: var(--gap-1, 8px);
 }
 
-:host([gap='2']),
-:host([gap='sm']) {
+:host([gap='2']) {
   --wi-group-gap: var(--gap-2, 16px);
 }
 
-:host([gap='3']),
-:host([gap='md']) {
+:host([gap='3']) {
   --wi-group-gap: var(--gap-3, 24px);
 }
 
-:host([gap='4']),
-:host([gap='lg']) {
+:host([gap='4']) {
   --wi-group-gap: var(--gap-4, 32px);
-}
-
-:host([gap='xl']) {
-  --wi-group-gap: var(--gap-6, 48px);
 }
 
 :host([direction='row']) {

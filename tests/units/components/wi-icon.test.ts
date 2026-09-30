@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import {
-  WiIconDefaults,
   normalizeWiIconProps,
-  wiIconSchema,
   type WiIcon,
+  WiIconDefaults,
+  wiIconSchema,
 } from '#components';
 
-import '../../../src/styles/index.scss';
-import '../../../src/components/wi-icon/wi-icon';
+import '#src/styles/index.scss';
+import '#components/wi-icon/wi-icon.ts';
 
 async function renderIcon(
   attributes: Record<string, string | number | boolean> = {},
@@ -92,17 +92,17 @@ describe('wi-icon', () => {
 
     expect(icon.weight).toBe('semi-bold');
     expect(icon.getAttribute('weight')).toBe('semi-bold');
-    expect(getComputedStyle(icon).getPropertyValue('--wi-icon-weight').trim()).toBe(
-      '600',
-    );
+    expect(
+      getComputedStyle(icon).getPropertyValue('--wi-icon-weight').trim(),
+    ).toBe('600');
 
     icon.setAttribute('weight', 'hairline');
     await icon.updateComplete;
 
     expect(icon.weight).toBe('hairline');
-    expect(getComputedStyle(icon).getPropertyValue('--wi-icon-weight').trim()).toBe(
-      '100',
-    );
+    expect(
+      getComputedStyle(icon).getPropertyValue('--wi-icon-weight').trim(),
+    ).toBe('100');
   });
 
   test('accepts integer font-weight values in range', async () => {

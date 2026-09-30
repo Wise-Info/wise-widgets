@@ -26,18 +26,17 @@ export class WiRadio extends LitElement {
   @property({ attribute: false }) value?: WiRadioValue;
   @property({ type: Boolean, reflect: true }) checked: boolean = WiRadioDefaults.checked;
   @property({ type: Boolean, reflect: true }) required: boolean = WiRadioDefaults.required;
-  @property({ type: Boolean, reflect: true, attribute: 'readonly' }) readOnly =
-    WiRadioDefaults.readOnly;
+  @property({ type: Boolean, reflect: true, attribute: 'readonly' })
+  readOnly: boolean = WiRadioDefaults.readOnly;
   @property({ type: Boolean, reflect: true }) disabled: boolean = WiRadioDefaults.disabled;
   @property({ type: String, reflect: true }) size: WiRadioSize | string = WiRadioDefaults.size;
-  @property({ type: String, reflect: true }) usage: WiRadioUsage | string =
-    WiRadioDefaults.usage;
+  @property({ type: String, reflect: true }) usage: WiRadioUsage | string = WiRadioDefaults.usage;
   @property() icon?: WiRadioProps['icon'];
   @property({ type: String, attribute: 'icon-position' }) iconPosition?:
     | WiRadioIconPosition
     | string;
-  @property({ type: Boolean, reflect: true, attribute: 'icon-only' }) iconOnly =
-    WiRadioDefaults.iconOnly;
+  @property({ type: Boolean, reflect: true, attribute: 'icon-only' })
+  iconOnly: boolean = WiRadioDefaults.iconOnly;
 
   override render() {
     const props = normalizeWiRadioProps(
@@ -64,7 +63,9 @@ export class WiRadio extends LitElement {
       'icon-only': props.iconOnly,
     });
 
-    return html`<label class=${classes} part="radio">
+    return html`<label
+      class=${classes}
+      part="radio">
       <input
         part="input"
         class="wi-radio__input"
@@ -75,12 +76,17 @@ export class WiRadio extends LitElement {
         ?required=${props.required}
         ?disabled=${props.disabled}
         aria-disabled=${ifDefined(props.disabled ? 'true' : undefined)}
-        @change=${this.handleChange}
-      />
-      <span part="control" class="wi-radio__control">
-        <span part="symbol" class="wi-radio__symbol"></span>
+        @change=${this.handleChange} />
+      <span
+        part="control"
+        class="wi-radio__control">
+        <span
+          part="symbol"
+          class="wi-radio__symbol"></span>
         ${this.renderIcon(props.icon)}
-        <span part="label" class="wi-radio__label">
+        <span
+          part="label"
+          class="wi-radio__label">
           <slot>${label}</slot>
         </span>
       </span>
@@ -95,8 +101,7 @@ export class WiRadio extends LitElement {
       .icon=${props.icon ?? 'e88a'}
       .decorative=${true}
       .size=${props.size ?? 'inherit'}
-      .weight=${props.weight ?? '200'}
-    ></wi-icon>`;
+      .weight=${props.weight ?? '100'}></wi-icon>`;
   }
 
   private handleChange(event: Event) {

@@ -5,15 +5,15 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 import '../wi-button/wi-button';
 import '../wi-group/wi-group';
+import '../wi-radio/wi-radio';
 import { normalizeWiRadioGroupProps } from './normalize';
 import type {
   WiRadioGroupButton,
   WiRadioGroupItem,
   WiRadioGroupProps,
-  WiRadioProps,
-  WiRadioValue,
 } from './types';
 import { WiRadioGroupDefaults } from './types';
+import type { WiRadioProps, WiRadioValue } from '../wi-radio';
 import styles from './wi-radio-group.scss?inline';
 
 let radioGroupId = 0;
@@ -27,20 +27,33 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
   @property({ type: String }) label?: string;
   @property({ type: String }) name?: string;
   @property({ attribute: false }) value?: WiRadioValue;
-  @property({ type: Boolean, reflect: true }) required = WiRadioGroupDefaults.required;
-  @property({ type: Boolean, reflect: true, attribute: 'readonly' }) readOnly =
-    WiRadioGroupDefaults.readOnly;
-  @property({ type: Boolean, reflect: true }) disabled = WiRadioGroupDefaults.disabled;
-  @property({ type: Boolean, reflect: true }) inline = WiRadioGroupDefaults.inline;
-  @property({ type: String, reflect: true }) gap = WiRadioGroupDefaults.gap;
-  @property({ type: String, reflect: true }) direction = WiRadioGroupDefaults.direction;
-  @property({ type: String, reflect: true }) justify = WiRadioGroupDefaults.justify;
-  @property({ type: String, reflect: true }) wrap = WiRadioGroupDefaults.wrap;
+  @property({ type: Boolean, reflect: true }) required: boolean =
+    WiRadioGroupDefaults.required;
+  @property({ type: Boolean, reflect: true, attribute: 'readonly' })
+  readOnly: boolean = WiRadioGroupDefaults.readOnly;
+  @property({ type: Boolean, reflect: true }) disabled: boolean =
+    WiRadioGroupDefaults.disabled;
+  @property({ type: Boolean, reflect: true }) inline: boolean =
+    WiRadioGroupDefaults.inline;
+  @property({ type: String, reflect: true }) gap: NonNullable<
+    WiRadioGroupProps['gap']
+  > = WiRadioGroupDefaults.gap;
+  @property({ type: String, reflect: true }) direction: NonNullable<
+    WiRadioGroupProps['direction']
+  > = WiRadioGroupDefaults.direction;
+  @property({ type: String, reflect: true }) justify: NonNullable<
+    WiRadioGroupProps['justify']
+  > = WiRadioGroupDefaults.justify;
+  @property({ type: String, reflect: true }) wrap: NonNullable<
+    WiRadioGroupProps['wrap']
+  > = WiRadioGroupDefaults.wrap;
   @property({ attribute: false }) items: WiRadioGroupItem[] = [];
   @property({ attribute: false }) itemsProps: Partial<WiRadioProps> = {};
   @property({ attribute: false }) button: WiRadioGroupButton = WiRadioGroupDefaults.button;
-  @property({ type: Boolean, reflect: true }) whole = WiRadioGroupDefaults.whole;
-  @property({ type: Boolean, reflect: true }) error = WiRadioGroupDefaults.error;
+  @property({ type: Boolean, reflect: true }) whole: boolean =
+    WiRadioGroupDefaults.whole;
+  @property({ type: Boolean, reflect: true }) error: boolean =
+    WiRadioGroupDefaults.error;
   @property({ type: String }) prompt?: string;
 
   @state() private generatedName = `wi-radio-group-${++radioGroupId}`;
@@ -73,7 +86,7 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
     const classes = classMap({
       'wi-radio-group': true,
       'wi-radio-group--button': buttonMode,
-      'wi-radio-group--whole': props.whole || props.gap === '0' || props.gap === 'no',
+      'wi-radio-group--whole': props.whole || props.gap === '0',
       'wi-radio-group--error': props.error,
       'wi-radio-group--disabled': props.disabled,
       'wi-radio-group--readonly': props.readOnly,

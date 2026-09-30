@@ -1,18 +1,17 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
 import {
-  WiRadioDefaults,
   normalizeWiRadioGroupProps,
   normalizeWiRadioProps,
+  type WiRadio,
+  WiRadioDefaults,
+  type WiRadioGroup,
   wiRadioGroupSchema,
   wiRadioSchema,
-  type WiRadio,
-  type WiRadioGroup,
 } from '#components';
 
-import '../../../src/components/wi-radio/wi-radio';
-import '../../../src/components/wi-radio/wi-radio-group';
-import '../../../src/styles/index.scss';
+import '#components/wi-radio/wi-radio.ts';
+import '#components/wi-radio-group/wi-radio-group.ts';
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -36,6 +35,64 @@ describe('wi-radio', () => {
       expect.objectContaining({
         detail: { name: 'choice', value: 'a', label: 'Alpha' },
       }),
+    );
+  });
+
+  test('uses rs-fe-common radio symbol sizing and color states', async () => {
+    const radio = document.createElement('wi-radio') as WiRadio;
+    radio.label = 'Alpha';
+
+    document.body.append(radio);
+    await radio.updateComplete;
+
+    const control =
+      radio.shadowRoot?.querySelector<HTMLElement>('.wi-radio__control');
+    const symbol =
+      radio.shadowRoot?.querySelector<HTMLElement>('.wi-radio__symbol');
+
+    expect(control).not.toBeNull();
+    expect(symbol).not.toBeNull();
+    expect(getComputedStyle(symbol!).width).toBe('18px');
+    expect(
+      Number.parseFloat(getComputedStyle(symbol!, '::before').width),
+    ).toBeCloseTo(8.1, 1);
+    expect(getComputedStyle(control!).color).toBe('rgb(51, 51, 51)');
+    expect(getComputedStyle(symbol!).borderColor).toBe('rgb(102, 102, 102)');
+    expect(getComputedStyle(symbol!, '::before').backgroundColor).toBe(
+      'rgb(102, 102, 102)',
+    );
+
+    radio.checked = true;
+    await radio.updateComplete;
+
+    expect(getComputedStyle(control!).color).toBe('rgb(51, 92, 255)');
+    expect(getComputedStyle(symbol!).borderColor).toBe('rgb(51, 92, 255)');
+    expect(getComputedStyle(symbol!, '::before').backgroundColor).toBe(
+      'rgb(51, 92, 255)',
+    );
+    expect(getComputedStyle(symbol!, '::before').opacity).toBe('1');
+  });
+
+  test('keeps readonly checked radios visibly selected', async () => {
+    const radio = document.createElement('wi-radio') as WiRadio;
+    radio.label = 'Alpha';
+    radio.checked = true;
+    radio.readOnly = true;
+
+    document.body.append(radio);
+    await radio.updateComplete;
+
+    const input = radio.shadowRoot?.querySelector<HTMLInputElement>('input');
+    const control =
+      radio.shadowRoot?.querySelector<HTMLElement>('.wi-radio__control');
+    const symbol =
+      radio.shadowRoot?.querySelector<HTMLElement>('.wi-radio__symbol');
+
+    expect(input?.disabled).toBe(true);
+    expect(getComputedStyle(control!).color).toBe('rgb(102, 102, 102)');
+    expect(getComputedStyle(symbol!).borderColor).toBe('rgb(51, 92, 255)');
+    expect(getComputedStyle(symbol!, '::before').backgroundColor).toBe(
+      'rgb(51, 92, 255)',
     );
   });
 });
@@ -110,10 +167,13 @@ describe('wi-radio-group', () => {
 
   test('normalizes group contract and schema', () => {
     expect(
-      normalizeWiRadioGroupProps({
-        items: [{ label: 'A' }, { label: 'A' }],
-        button: { shape: 'capsule' },
-      }, { warn: false }).items,
+      normalizeWiRadioGroupProps(
+        {
+          items: [{ label: 'A' }, { label: 'A' }],
+          button: { shape: 'capsule' },
+        },
+        { warn: false },
+      ).items,
     ).toHaveLength(2);
     expect(wiRadioSchema.additionalProperties).toBe(false);
     expect(wiRadioGroupSchema.properties.items.type).toBe('array');

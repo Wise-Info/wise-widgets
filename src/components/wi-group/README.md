@@ -11,7 +11,7 @@ It owns label and flex layout props (`gap`, `direction`, `justify`, `wrap`) and 
 | `label` | `string` | - |
 | `required` | `boolean` | `false` |
 | `inline` | `boolean` | `false` |
-| `gap` | `0 \| 1 \| 2 \| 3 \| 4 \| no \| xs \| sm \| md \| lg \| xl` | `1` |
+| `gap` | `0 \| 1 \| 2 \| 3 \| 4` | `1` |
 | `direction` | `row \| row-reverse \| column \| column-reverse` | `row` |
 | `justify` | `start \| end \| center \| space-between \| space-around \| space-evenly` | `start` |
 | `wrap` | `nowrap \| wrap \| wrap-reverse` | `wrap` |

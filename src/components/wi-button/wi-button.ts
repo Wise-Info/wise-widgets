@@ -6,6 +6,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import type { TextTransform } from '#types';
 
 import '../wi-icon/wi-icon';
+import type { WiIconProps } from '../wi-icon/types';
 
 import { normalizeWiButtonProps } from './normalize';
 
@@ -48,7 +49,7 @@ export class WiButton extends LitElement {
   @property({ type: Boolean, reflect: true }) disabled: boolean =
     WiButtonDefaults.disabled;
   @property({ type: Boolean, reflect: true, attribute: 'autofocus' })
-  autoFocus = WiButtonDefaults.autoFocus;
+  autoFocus: boolean = WiButtonDefaults.autoFocus;
 
   // Content
   @property({ type: String }) label: string = WiButtonDefaults.label;
@@ -63,8 +64,8 @@ export class WiButton extends LitElement {
   @property({ type: String, attribute: 'icon-position' }) iconPosition?:
     | WiButtonIconPosition
     | string;
-  @property({ type: Boolean, reflect: true, attribute: 'icon-only' }) iconOnly =
-    WiButtonDefaults.iconOnly;
+  @property({ type: Boolean, reflect: true, attribute: 'icon-only' })
+  iconOnly: boolean = WiButtonDefaults.iconOnly;
 
   static styles = css`
     ${unsafeCSS(buttonStyles)}
@@ -167,7 +168,10 @@ export class WiButton extends LitElement {
     state: WiButtonState | string,
   ) {
     if (!icon && state !== 'running') return null;
-    const iconProps = typeof icon === 'object' && icon ? icon : { icon };
+    const iconProps: Partial<WiIconProps> =
+      typeof icon === 'object' && icon
+        ? icon
+        : { icon: typeof icon === 'string' ? icon : undefined };
     const codePoint = state === 'running' ? 'e863' : iconProps.icon;
 
     return html`<wi-icon
