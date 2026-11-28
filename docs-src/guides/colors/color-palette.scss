@@ -1,0 +1,82 @@
+:host {
+  display: block;
+  flex: 1;
+  min-width: var(--color-palette-min-width, 80px);
+  --color-palette-height: 120px;
+  --color-palette-padding: 16px;
+  --color-palette-gap: 4px;
+
+  --color-palette-oklch-font-size: 11px;
+}
+.swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: var(--color-palette-height);
+  padding: var(--color-palette-padding);
+  gap: var(--color-palette-gap);
+  font-family: var(--font-mono);
+  text-align: center;
+  transition: transform 0.2s;
+}
+.swatch.is-seed {
+  outline: 4px solid rgba(255, 255, 255, 0.4);
+  outline-offset: -12px;
+  z-index: 1;
+}
+.token,
+.oklch,
+.hex {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  outline: none;
+
+  // opacity: 0.8;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 0.8;
+    // text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  &:active {
+    opacity: 0.4;
+    text-decoration: none;
+  }
+}
+.token {
+  max-width: 100%;
+  overflow: hidden;
+  margin-bottom: 8px;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oklch {
+  font-size: 11px;
+  line-height: 15px;
+
+  margin-bottom: 8px;
+  // word-break: break-all;
+}
+.hex {
+  font-size: 12px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

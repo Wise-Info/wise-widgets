@@ -1,0 +1,153 @@
+:host {
+  --wi-divider-color: var(--divider-color, var(--color-border, var(--color-minor-60, #A7B6C5)));
+  --wi-divider-thickness: var(--divider-width, var(--border-width-thin, 1px));
+  --wi-divider-label-color: var(--label-color, var(--color-minor, #778CA3));
+  --wi-divider-label-font-size: var(--label-font-size, var(--font-size-sm, 12px));
+
+  display: block;
+  max-width: 100%;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* ─── Spacing (margin) ───────────────────────────────────────────────────── */
+
+:host([spacing='0']) {
+  --wi-divider-spacing: 0;
+}
+
+:host([spacing='1']) {
+  --wi-divider-spacing: var(--gap-1, 8px);
+}
+
+:host([spacing='2']) {
+  --wi-divider-spacing: var(--gap-2, 16px);
+}
+
+:host([spacing='3']) {
+  --wi-divider-spacing: var(--gap-3, 24px);
+}
+
+:host([spacing='4']) {
+  --wi-divider-spacing: var(--gap-4, 32px);
+}
+
+/* ─── Usage ───────────────────────────────────────────────────────────────── */
+
+:host([usage='muted']) {
+  --wi-divider-color: var(--divider-color, var(--color-border-muted, var(--color-minor-80, #D6DDE4)));
+}
+
+:host([usage='safe']) {
+  --wi-divider-color: var(--divider-color, var(--color-safe, #20BF6B));
+}
+
+:host([usage='notice']) {
+  --wi-divider-color: var(--divider-color, var(--color-notice, #3867D6));
+}
+
+:host([usage='caution']) {
+  --wi-divider-color: var(--divider-color, var(--color-caution, #C39024));
+}
+
+:host([usage='danger']) {
+  --wi-divider-color: var(--divider-color, var(--color-danger, #FC5C65));
+}
+
+:host([thickness='bold']) {
+  --wi-divider-thickness: var(--divider-width, var(--border-width-bold, 2px));
+}
+
+:host([thickness='heavy']) {
+  --wi-divider-thickness: var(--divider-width, var(--border-width-heavy, 3px));
+}
+
+/* ─── Direction ───────────────────────────────────────────────────────────── */
+
+:host([direction='vertical']) {
+  display: inline-flex;
+  height: 100%;
+  min-height: 1em;
+}
+
+/* ─── Inner separator element ─────────────────────────────────────────────── */
+
+.wi-divider {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+:host(:not([direction='vertical'])) .wi-divider {
+  margin: var(--wi-divider-spacing, 16px) 0;
+  width: 100%;
+}
+
+:host([direction='vertical']) .wi-divider {
+  margin: 0 var(--wi-divider-spacing, 16px);
+  flex-direction: column;
+  height: 100%;
+  min-height: 1em;
+  width: auto;
+}
+
+/* ─── Line ────────────────────────────────────────────────────────────────── */
+
+.wi-divider__line {
+  flex: 1;
+  box-sizing: border-box;
+  border: none;
+}
+
+:host(:not([direction='vertical'])) .wi-divider__line {
+  border-top: var(--wi-divider-thickness) var(--line-style, solid) var(--wi-divider-color);
+}
+
+:host([direction='vertical']) .wi-divider__line {
+  border-left: var(--wi-divider-thickness) var(--line-style, solid) var(--wi-divider-color);
+  min-height: 0.5em;
+  width: 0;
+}
+
+/* ─── Line style ──────────────────────────────────────────────────────────── */
+
+:host([line-style='solid']) {
+  --line-style: solid;
+}
+
+:host([line-style='dashed']) {
+  --line-style: dashed;
+}
+
+:host([line-style='dotted']) {
+  --line-style: dotted;
+}
+
+/* ─── Label ───────────────────────────────────────────────────────────────── */
+
+.wi-divider__label {
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--wi-divider-label-color);
+  font-size: var(--wi-divider-label-font-size);
+  padding: 0 8px;
+  line-height: 1;
+}
+
+/* ─── Label position ──────────────────────────────────────────────────────── */
+
+.wi-divider--label-start {
+  .wi-divider__line:first-child {
+    flex: 0 0 16px;
+  }
+}
+
+.wi-divider--label-end {
+  .wi-divider__line:last-child {
+    flex: 0 0 16px;
+  }
+}

@@ -1,0 +1,75 @@
+@use '../../styles/components/prompt';
+
+:host {
+  --wi-prompt-color: var(--color-text-muted, #999);
+
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+:host([full-width]) {
+  width: 100%;
+}
+
+:host([inline]) {
+  display: inline-flex;
+}
+
+.wi-checkbox-group {
+  max-width: 100%;
+}
+
+:host([prompt-level='safe']) {
+  --wi-prompt-color: var(--color-safe, #12a150);
+}
+
+:host([prompt-level='notice']) {
+  --wi-prompt-color: var(--color-notice, #2f80ed);
+}
+
+:host([prompt-level='caution']) {
+  --wi-prompt-color: var(--color-caution, #b7791f);
+}
+
+:host([prompt-level='danger']) {
+  --wi-prompt-color: var(--color-danger, var(--color-red, #d92d20));
+}
+
+:host([error]) {
+  --wi-prompt-color: var(--color-danger, var(--color-red, #d92d20));
+}
+
+.wi-checkbox-group--error {
+  --wi-checkbox-toggle-color: var(--color-danger, var(--color-red, #d92d20));
+  --wi-group-label-color: var(--color-danger, var(--color-red, #d92d20));
+}
+
+.wi-checkbox-group--disabled,
+.wi-checkbox-group--readonly {
+  cursor: not-allowed;
+}
+
+.wi-checkbox-group--whole::part(inner) {
+  gap: 0;
+}
+
+.wi-checkbox-group--whole wi-button {
+  --border-radius: 0;
+}
+
+.wi-checkbox-group--whole wi-button:first-of-type {
+  --border-radius: var(--border-radius-base, 4px) 0 0 var(--border-radius-base, 4px);
+}
+
+.wi-checkbox-group--whole wi-button:last-of-type {
+  --border-radius: 0 var(--border-radius-base, 4px) var(--border-radius-base, 4px) 0;
+}
+
+.wi-checkbox-group__select-all {
+  margin-right: var(--gap-2, 16px);
+}
+
+// .wi-prompt geometry comes from the shared partial (imported above);
+// --wi-prompt-color is set by :host([error]) / :host([prompt-level='...']).

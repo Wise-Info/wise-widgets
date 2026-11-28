@@ -1,0 +1,24 @@
+@use '../../styles/layouts/shared' as layout;
+
+:host {
+  --wi-grid-columns: 1;
+  --wi-grid-gap: var(--gap, var(--gap-2, 16px));
+  --wi-grid-align: stretch;
+  --wi-grid-justify: start;
+  --wi-grid-justify-items: stretch;
+  display: grid;
+  align-items: var(--wi-grid-align);
+  justify-content: var(--wi-grid-justify);
+  justify-items: var(--wi-grid-justify-items);
+  gap: var(--wi-grid-gap);
+  grid-template-columns: repeat(var(--wi-grid-columns, 1), minmax(0, 1fr));
+  max-width: 100%;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+:host([inline]) { display: inline-grid; }
+:host([full-width]) { width: 100%; }
+@include layout.flex-mappings('wi-grid');
+@include layout.columns('wi-grid');
+
+@include layout.grid-items('wi-grid');

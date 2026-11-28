@@ -1,0 +1,277 @@
+{
+ "surfaces": {
+  "account-settings": {
+   "type": "wi-flex",
+   "props": {
+    "direction": "column",
+    "gap": "3",
+    "align": "stretch",
+    "block": true
+   },
+   "children": [
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Display name",
+      "type": "text",
+      "name": "displayName",
+      "autoComplete": "name",
+      "block": true
+     }
+    },
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Email",
+      "type": "email",
+      "name": "email",
+      "required": true,
+      "autoComplete": "email",
+      "block": true
+     }
+    },
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Password",
+      "type": "password",
+      "name": "password",
+      "autoComplete": "new-password",
+      "block": true
+     }
+    },
+    {
+     "type": "wi-switch",
+     "props": {
+      "label": "Email notifications",
+      "name": "emailNotifications",
+      "value": true,
+      "labelPosition": "start",
+      "size": "middle",
+      "usage": "safe"
+     }
+    },
+    {
+     "type": "wi-checkbox-group",
+     "props": {
+      "label": "Interests",
+      "name": "interests",
+      "selectAll": true,
+      "selectAllLabel": "Select all",
+      "direction": "column",
+      "gap": "2",
+      "options": [
+       {
+        "label": "Design",
+        "value": "design"
+       },
+       {
+        "label": "Engineering",
+        "value": "engineering"
+       },
+       {
+        "label": "Marketing",
+        "value": "marketing"
+       },
+       {
+        "label": "Sales",
+        "value": "sales"
+       }
+      ]
+     }
+    },
+    {
+     "type": "wi-flex",
+     "props": {
+      "direction": "row",
+      "gap": "2",
+      "justify": "end",
+      "align": "center",
+      "block": true
+     },
+     "children": [
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Cancel",
+        "type": "minor",
+        "shape": "rounded",
+        "size": "middle",
+        "usage": "normal"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Save",
+        "type": "major",
+        "shape": "rounded",
+        "size": "middle",
+        "usage": "safe"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "editor-toolbar": {
+   "type": "wi-flex",
+   "props": {
+    "direction": "row",
+    "gap": "2",
+    "align": "center",
+    "justify": "space-between",
+    "block": true
+   },
+   "children": [
+    {
+     "type": "wi-flex",
+     "props": {
+      "direction": "row",
+      "gap": "2",
+      "align": "center",
+      "justify": "start"
+     },
+     "children": [
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Undo",
+        "icon": "e166",
+        "iconOnly": true,
+        "type": "text",
+        "shape": "rounded",
+        "size": "middle",
+        "usage": "normal"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Redo",
+        "icon": "e15a",
+        "iconOnly": true,
+        "type": "text",
+        "shape": "rounded",
+        "size": "middle",
+        "usage": "normal"
+       }
+      },
+      {
+       "type": "wi-divider",
+       "props": {
+        "direction": "vertical",
+        "spacing": "2",
+        "lineStyle": "solid",
+        "usage": "normal"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Bold",
+        "icon": "e238",
+        "iconOnly": true,
+        "type": "text",
+        "shape": "rounded",
+        "size": "middle",
+        "usage": "normal"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Italic",
+        "icon": "e23f",
+        "iconOnly": true,
+        "type": "text",
+        "shape": "rounded",
+        "size": "middle",
+        "usage": "normal"
+       }
+      }
+     ]
+    },
+    {
+     "type": "wi-button",
+     "props": {
+      "label": "Delete",
+      "icon": "e872",
+      "iconPosition": "start",
+      "type": "major",
+      "shape": "rounded",
+      "size": "middle",
+      "usage": "danger"
+     }
+    }
+   ]
+  },
+  "newsletter": {
+   "type": "wi-flex",
+   "props": {
+    "direction": "row",
+    "gap": "2",
+    "align": "center",
+    "justify": "start",
+    "wrap": "wrap",
+    "inline": true
+   },
+   "children": [
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Email",
+      "type": "email",
+      "name": "newsletterEmail",
+      "value": "not-an-email",
+      "clearable": true,
+      "error": true,
+      "prompt": "Enter a valid email address",
+      "promptLevel": "danger",
+      "autoComplete": "email",
+      "block": true
+     }
+    },
+    {
+     "type": "wi-checkbox",
+     "props": {
+      "label": "I agree to the terms",
+      "value": "agree",
+      "name": "terms",
+      "required": true,
+      "size": "middle",
+      "usage": "normal"
+     }
+    },
+    {
+     "type": "wi-button",
+     "props": {
+      "label": "Subscribe",
+      "type": "major",
+      "shape": "rounded",
+      "size": "middle",
+      "usage": "safe"
+     }
+    }
+   ]
+  }
+ },
+ "friction": [
+  "wi-button: the request asked for a 'secondary' button, but the props expose only `type` (text|minor|major|reset|button|submit) and `usage` (normal|safe|notice|caution|danger|muted) with no `variant`/`appearance` prop \u2014 I guessed `type: \"minor\"` means secondary.",
+  "wi-button: the request asked for a 'primary, constructive' Save button; there is no 'primary' or 'constructive' token anywhere, so I guessed `type: \"major\"` plus `usage: \"safe\"`. Nothing in the schema states that 'safe' is the constructive intent versus e.g. 'normal', so this mapping is an inference.",
+  "wi-button: for the icon-only toolbar buttons the schema requires `label` for accessibility and accepts a Material Symbols 'code point', but gives no code-point table; I guessed e166 (undo), e15a (redo), e238 (bold), e23f (italic), e872 (delete) and cannot verify them against the library.",
+  "'Interests' multi-select: the catalog has no wi-select/wi-combobox/dropdown component at all, so the only multi-choice primitive is wi-checkbox-group; I treated the requested 'multi-select' as a checkbox group, which changes the interaction model from a dropdown to always-visible checkboxes.",
+  "wi-checkbox-group select-all: `selectAll`/`selectAllLabel` exist, but the default label is 'Select All'; the request said 'a select-all', so I supplied `selectAllLabel: \"Select all\"` \u2014 the casing/exact string was unspecified.",
+  "wi-switch: the request said the switch is 'on'; `value` is typed boolean|string|number and the description says truthiness decides, but it also mentions a two-option mode, so it is ambiguous whether the canonical 'on' is `true` or the string `\"on\"`. I used `value: true`.",
+  "account-settings action bar: there is no dedicated action-bar/toolbar component, so I built it from wi-flex with `justify: \"end\"`; no schema statement confirms that wi-flex is the intended vehicle for a right-aligned form action row.",
+  "wi-input sizing: there is no width/flex-grow/span prop; I used `block: true` to try to fill the column, but with several fields inside a wi-flex the actual per-field width is unknown and not controllable.",
+  "editor-toolbar 'far right': wi-flex has no spacer element or child `grow`/`flex` prop, so I could not push Delete right with a spacer; I had to wrap the left-hand controls in a nested wi-flex and use `justify: \"space-between\"` on the outer row, which is a structural guess about how the component handles a two-child layout.",
+  "wi-divider vertical: the schema says vertical 'works inline inside a flex row', but gives no height/stretch control; in a `align: \"center\"` row the divider's rendered height is undefined, and I could not specify it.",
+  "newsletter 'inline': the request said inline signup; `wi-flex` has an `inline` prop (inline-flex) but it is unclear whether that only affects the wrapper's display model or makes the fields themselves share one line. I set `inline: true` plus `wrap: \"wrap\"` and also set the email input `block: true`, and these two may conflict (a full-width input cannot sit on one line with the checkbox and button).",
+  "newsletter validation error state: the request said the input is 'currently showing the validation error', but the only way to render it is `error: true` + `prompt`; to make that state plausible I had to invent an invalid `value` ('not-an-email') since the prompt said the error is currently showing and `clearable` only appears when the value is non-empty. The catalog does not define any validation object/message prop that carries the current invalid value.",
+  "wi-checkbox 'I agree to the terms' required: the schema has `required` (marks the native input required) but no `prompt`/`error`/helper-text props like wi-input and wi-checkbox-group have, so a required-agreement validation message cannot be displayed on the checkbox itself.",
+  "Submit semantics: the docs explicitly state wi-input 'is not form-associated, so its value is never submitted by an enclosing <form>', and there is no form component in the catalog; Save and Subscribe therefore cannot actually submit anything, and no prop indicates how they should collect the field values.",
+  "password field: `type: \"password\"` gets a built-in visibility toggle, which is fine, but there is no prop to suppress it if a plain obscured field is desired.",
+  "wi-button `usage` vs `type` for Cancel/Save/Delete: nothing states whether `type: \"major\"` overrides `usage`, so the exact rendering of 'Delete' (type major + usage danger) is a guess; the schema only says 'Use danger only for destructive or risky actions.'"
+ ]
+}

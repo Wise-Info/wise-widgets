@@ -1,0 +1,33 @@
+@use '../../styles/layouts/shared' as layout;
+
+:host {
+  --wi-flex-gap: var(--gap, var(--gap-2, 16px));
+  --wi-flex-direction: row;
+  --wi-flex-align: stretch;
+  --wi-flex-justify: start;
+  --wi-flex-wrap: nowrap;
+
+  display: flex;
+  flex-direction: var(--wi-flex-direction);
+  gap: var(--wi-flex-gap);
+  align-items: var(--wi-flex-align);
+  justify-content: var(--wi-flex-justify);
+  flex-wrap: var(--wi-flex-wrap);
+  max-width: 100%;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* ─── inline ──────────────────────────────────────────────────────────────── */
+
+:host([inline]) {
+  display: inline-flex;
+}
+
+/* ─── block ───────────────────────────────────────────────────────────────── */
+
+:host([full-width]) {
+  width: 100%;
+}
+
+@include layout.flex-mappings('wi-flex');

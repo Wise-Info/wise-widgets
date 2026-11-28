@@ -1,0 +1,115 @@
+@mixin flex-mappings($prefix) {
+/* ─── gap tokens ──────────────────────────────────────────────────────────── */
+
+:host([gap='0']) {
+  --#{$prefix}-gap: 0;
+}
+
+:host([gap='1']) {
+  --#{$prefix}-gap: var(--gap-1, 8px);
+}
+
+:host([gap='2']) {
+  --#{$prefix}-gap: var(--gap-2, 16px);
+}
+
+:host([gap='3']) {
+  --#{$prefix}-gap: var(--gap-3, 24px);
+}
+
+:host([gap='4']) {
+  --#{$prefix}-gap: var(--gap-4, 32px);
+}
+
+/* ─── direction ───────────────────────────────────────────────────────────── */
+
+:host([direction='row']) {
+  --#{$prefix}-direction: row;
+}
+
+:host([direction='row-reverse']) {
+  --#{$prefix}-direction: row-reverse;
+}
+
+:host([direction='column']) {
+  --#{$prefix}-direction: column;
+}
+
+:host([direction='column-reverse']) {
+  --#{$prefix}-direction: column-reverse;
+}
+
+/* ─── align ───────────────────────────────────────────────────────────────── */
+
+:host([align-items='start']) {
+  --#{$prefix}-align: start;
+}
+
+:host([align-items='end']) {
+  --#{$prefix}-align: end;
+}
+
+:host([align-items='center']) {
+  --#{$prefix}-align: center;
+}
+
+:host([align-items='stretch']) {
+  --#{$prefix}-align: stretch;
+}
+
+:host([align-items='baseline']) {
+  --#{$prefix}-align: baseline;
+}
+
+/* ─── justify ─────────────────────────────────────────────────────────────── */
+
+:host([justify-content='start']) {
+  --#{$prefix}-justify: start;
+}
+
+:host([justify-content='end']) {
+  --#{$prefix}-justify: end;
+}
+
+:host([justify-content='center']) {
+  --#{$prefix}-justify: center;
+}
+
+:host([justify-content='space-between']) {
+  --#{$prefix}-justify: space-between;
+}
+
+:host([justify-content='space-around']) {
+  --#{$prefix}-justify: space-around;
+}
+
+:host([justify-content='space-evenly']) {
+  --#{$prefix}-justify: space-evenly;
+}
+
+/* ─── wrap ────────────────────────────────────────────────────────────────── */
+
+:host([wrap='nowrap']) {
+  --#{$prefix}-wrap: nowrap;
+}
+
+:host([wrap='wrap']) {
+  --#{$prefix}-wrap: wrap;
+}
+
+:host([wrap='wrap-reverse']) {
+  --#{$prefix}-wrap: wrap-reverse;
+}
+}
+
+@mixin columns($prefix) {
+  @for $i from 1 through 12 {
+    :host([columns="#{$i}"]) { --#{$prefix}-columns: #{$i}; }
+  }
+}
+
+@mixin grid-items($prefix) {
+  @each $value in start, center, end, stretch {
+    :host([justify-items='#{$value}']) { --#{$prefix}-justify-items: #{$value}; }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "color": {
+    "sys": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.ref.gray.96}",
+        "$description": "Page background"
+      },
+      "surface": {
+        "$value": "{color.ref.gray.90}",
+        "$description": "Raised surface (cards, panels)"
+      },
+      "border": {
+        "$value": "{color.ref.minor.60}",
+        "$description": "Default border"
+      },
+      "border-muted": {
+        "$value": "{color.ref.minor.80}",
+        "$description": "Subtle border"
+      },
+      "text": {
+        "$value": "{color.ref.gray.10}",
+        "$description": "Primary text"
+      },
+      "text-muted": {
+        "$value": "{color.ref.gray.40}",
+        "$description": "Secondary text"
+      },
+      "disabled": { "$value": "{color.ref.gray.80}" },
+      "major": {
+        "$value": "{color.ref.major.30}",
+        "$description": "Primary brand color"
+      },
+      "major-hover": {
+        "$value": "{color.ref.major.20}",
+        "$description": "Primary brand hover"
+      },
+      "minor": {
+        "$value": "{color.ref.minor.40}",
+        "$description": "Secondary brand color"
+      },
+      "danger": { "$value": "{color.ref.red.50}" },
+      "danger-highlight": { "$value": "{color.ref.red.40}" },
+      "caution": { "$value": "{color.ref.yellow.70}" },
+      "caution-highlight": { "$value": "{color.ref.yellow.60}" },
+      "notice": { "$value": "{color.ref.blue.30}" },
+      "notice-highlight": { "$value": "{color.ref.blue.20}" },
+      "safe": { "$value": "{color.ref.green.50}" },
+      "safe-highlight": { "$value": "{color.ref.green.40}" }
+    }
+  }
+}

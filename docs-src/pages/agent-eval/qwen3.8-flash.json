@@ -1,0 +1,276 @@
+{
+ "surfaces": {
+  "account-settings": {
+   "type": "wi-flex",
+   "props": {
+    "direction": "column",
+    "gap": "3",
+    "align": "stretch",
+    "block": true
+   },
+   "children": [
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Display name",
+      "type": "text",
+      "name": "displayName",
+      "value": "Jane Doe",
+      "placeholder": "How your name appears to others",
+      "autoComplete": "name",
+      "block": true
+     }
+    },
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Email",
+      "type": "email",
+      "name": "email",
+      "value": "jane@example.com",
+      "required": true,
+      "autoComplete": "email",
+      "prompt": "We send account receipts to this address.",
+      "block": true
+     }
+    },
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Password",
+      "type": "password",
+      "name": "password",
+      "placeholder": "New password",
+      "autoComplete": "new-password",
+      "prompt": "Leave blank to keep your current password.",
+      "block": true
+     }
+    },
+    {
+     "type": "wi-switch",
+     "props": {
+      "label": "Email notifications",
+      "name": "emailNotifications",
+      "value": true
+     }
+    },
+    {
+     "type": "wi-checkbox-group",
+     "props": {
+      "label": "Interests",
+      "name": "interests",
+      "direction": "column",
+      "gap": "1",
+      "selectAll": true,
+      "selectAllLabel": "Select all",
+      "prompt": "Choose the topics you want to hear about.",
+      "options": [
+       {
+        "label": "Design",
+        "value": "design"
+       },
+       {
+        "label": "Engineering",
+        "value": "engineering"
+       },
+       {
+        "label": "Marketing",
+        "value": "marketing"
+       },
+       {
+        "label": "Sales",
+        "value": "sales"
+       }
+      ]
+     }
+    },
+    {
+     "type": "wi-flex",
+     "props": {
+      "direction": "row",
+      "gap": "2",
+      "justify": "end",
+      "align": "center",
+      "block": true
+     },
+     "children": [
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Cancel",
+        "type": "minor",
+        "value": "cancel"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Save",
+        "type": "major",
+        "usage": "safe",
+        "value": "save"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "editor-toolbar": {
+   "type": "wi-flex",
+   "props": {
+    "direction": "row",
+    "gap": "2",
+    "align": "center",
+    "justify": "space-between",
+    "block": true
+   },
+   "children": [
+    {
+     "type": "wi-flex",
+     "props": {
+      "direction": "row",
+      "gap": "1",
+      "align": "center",
+      "inline": true
+     },
+     "children": [
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Undo",
+        "icon": "e166",
+        "type": "minor",
+        "size": "small",
+        "value": "undo"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Redo",
+        "icon": "e15a",
+        "type": "minor",
+        "size": "small",
+        "value": "redo"
+       }
+      },
+      {
+       "type": "wi-divider",
+       "props": {
+        "direction": "vertical",
+        "spacing": "0"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Bold",
+        "icon": "e238",
+        "iconOnly": true,
+        "type": "minor",
+        "size": "small",
+        "value": "bold"
+       }
+      },
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Italic",
+        "icon": "e23f",
+        "iconOnly": true,
+        "type": "minor",
+        "size": "small",
+        "value": "italic"
+       }
+      }
+     ]
+    },
+    {
+     "type": "wi-flex",
+     "props": {
+      "direction": "row",
+      "gap": "1",
+      "align": "center",
+      "justify": "end",
+      "inline": true
+     },
+     "children": [
+      {
+       "type": "wi-button",
+       "props": {
+        "label": "Delete",
+        "icon": "e872",
+        "type": "minor",
+        "size": "small",
+        "usage": "danger",
+        "value": "delete"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "newsletter": {
+   "type": "wi-flex",
+   "props": {
+    "direction": "row",
+    "gap": "2",
+    "align": "end",
+    "wrap": "wrap",
+    "inline": true
+   },
+   "children": [
+    {
+     "type": "wi-input",
+     "props": {
+      "label": "Email",
+      "type": "email",
+      "name": "newsletterEmail",
+      "value": "jane.doe@",
+      "placeholder": "you@example.com",
+      "autoComplete": "email",
+      "clearable": true,
+      "error": true,
+      "prompt": "Enter a valid email address",
+      "promptLevel": "danger"
+     }
+    },
+    {
+     "type": "wi-checkbox",
+     "props": {
+      "label": "I agree to the terms",
+      "name": "terms",
+      "required": true
+     }
+    },
+    {
+     "type": "wi-button",
+     "props": {
+      "label": "Subscribe",
+      "type": "major",
+      "usage": "safe",
+      "value": "subscribe"
+     }
+    }
+   ]
+  }
+ },
+ "friction": [
+  "Missing components that the catalog itself refers to: wi-flex says 'Do not use for form field groups with labels and accessibility requirements; use wi-group instead' and 'use wi-grid instead', but neither wi-group nor wi-form nor wi-grid is in the catalog, so account-settings had to be a bare wi-flex column and I had to guess that per-field label/required/prompt grouping is self-contained inside wi-input.",
+  "No select / multi-select / dropdown component anywhere in the catalog. For 'Interests multi-select' I substituted wi-checkbox-group with selectAll:true, which is a checkbox list, not a select; I expected something like wi-select with mode='multiple', searchable, collapsed into one field.",
+  "wi-checkbox-group.selectAll semantics are underspecified: unclear whether the select-all checkbox renders as a leading option row inside the same flex direction (it would look like a fifth interest), whether it auto-shows indeterminate on partial selection (wi-checkbox has an indeterminate prop but nothing wires it to selectAll), and whether selectAll respects the group value=[] initial state.",
+  "Button intent vocabulary does not match the requested wording. wi-button.type is text|minor|major|reset|button|submit and usage is normal|safe|notice|caution|danger|muted, so 'secondary' had to be guessed as type:'minor', 'primary' as type:'major', and 'constructive' as usage:'safe' (there is no 'success'/'constructive'/'primary'/'secondary' token, and it is not documented whether major+safe or major alone is the constructive look).",
+  "wi-switch has no 'checked' prop while wi-checkbox does: 'switch on' can only be expressed as value:true, and the value type union (boolean|string|number) with the note that '' and 'false' mean off makes it easy to get wrong; also unclear whether value:true is treated as an initial state or a controlled prop that must be re-synced from wi-value-change.",
+  "Icons are required as raw Material Symbols code points (schema example 'e88a') and the catalog contains no name-to-codepoint table, so for Undo/Redo/Bold/Italic/Delete I had to supply e166/e15a/e238/e23f/e872 from memory with no way to verify; passing a symbolic name like 'format_bold' is presumably invalid.",
+  "No icon/color state story for the toolbar as a whole: wi-button has no toggle/pressed semantics (state enum is default|inactive|active|running|disabled|error) so Bold/Italic behave as momentary buttons rather than sticky formatting toggles, and I guessed state:'default' plus size:'small' (the enum adds undocumented micro/macro/mini tiers that may be the intended toolbar sizes).",
+  "No spacer, grow, or per-child alignment mechanism on wi-flex (no alignSelf/flex/'push'/'spacer' child prop), so 'Delete at the far right' cannot be expressed as one flat row; I worked around it by nesting two inline wi-flex containers under justify:'space-between'.",
+  "wi-divider vertical is documented as working 'inline inside a flex row' but has no height/thickness/size prop, only a margin spacing token 0-4 \u2014 how it stretches to the toolbar button height, and whether spacing:'0' is needed to avoid double gaps next to gap:'1', is guesswork.",
+  "There is no wi-text/wi-typography/wi-link component, so (a) 'I agree to the terms' cannot link to the terms page \u2014 wi-checkbox.label is a plain string with no slot/HTML support, and (b) the account-settings form cannot have a heading or section titles; only 'text' props on controls were available.",
+  "wi-checkbox lacks error/prompt/promptLevel props that wi-input, wi-switch and wi-checkbox-group all have, so a required 'I agree to the terms' checkbox cannot render its own validation message; the only apparent escape hatches are usage:'danger' on the box itself or wrapping it in a group.",
+  "Form semantics are unresolvable: wi-input's own doc states 'wi-input is not form-associated, so its value is never submitted by an enclosing <form>', yet wi-button.type offers 'submit'/'reset'; there is no wi-form, no submit/validation event and no aggregate error state, so Save/Subscribe were rendered as type:'major' buttons with guessed value:'save'/'subscribe' instead of real submit buttons.",
+  "Layout parity across one form is ambiguous: wi-input has 'block' but wi-checkbox-group and wi-switch do not, and wi-checkbox-group has label/inline/gap/direction/justify/wrap but no block/width prop \u2014 I guessed the group would stretch to match block:true inputs inside the column flex (align:'stretch').",
+  "Password field affordances are underdocumented: the description promises a visibility toggle but there is no prop to enable/disable or label it, no autocomplete strength guidance, and no min-length/strength prompt support beyond the free-text 'prompt' I invented ('Leave blank to keep your current password.').",
+  "Inline signup vertical alignment cannot express 'field with error text + sibling controls': wi-flex.align only accepts start|center|end|stretch|baseline, and an error prompt rendered below the input makes the checkbox and Subscribe button misalign; I picked align:'end' plus wrap:'wrap' as a guess.",
+  "No disabled/dirty-state affordance for action bars: nothing in the catalog expresses 'Save disabled while the form is invalid' or a save-in-progress state other than state:'running' on wi-button, so the Cancel/Save bar has no validation coupling and I guessed plain enabled buttons."
+ ]
+}

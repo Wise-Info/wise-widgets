@@ -1,0 +1,112 @@
+$size-base: 8px;
+
+:root {
+  --size-base: #{$size-base};
+  --border-width-thin: 1px;
+  --border-width-bold: 2px;
+  --border-width-heavy: 3px;
+  --border-width-base: var(--border-width-thin);
+
+  --size-0: 0; // 0px
+  --size-1over8: #{$size-base * 0.125}; // 1px
+  --size-1over5: #{$size-base * 0.2}; // 1.6px
+  --size-1over4: #{$size-base * 0.25}; // 2px
+  --size-1over2: #{$size-base * 0.5}; // 4px
+
+  --size-1: #{$size-base}; // 8px
+
+  --size-3over2: #{$size-base * 1.5}; // 12px
+  --size-7over4: #{$size-base * 1.75}; // 14px
+  --size-7over2: #{$size-base * 3.5}; // 28px
+
+  --size-2: #{$size-base * 2}; // 16px
+  --size-3: #{$size-base * 3}; // 24px
+  --size-4: #{$size-base * 4}; // 32px
+  --size-5: #{$size-base * 5}; // 40px
+  --size-6: #{$size-base * 6}; // 48px
+  --size-7: #{$size-base * 7}; // 56px
+  --size-8: #{$size-base * 8}; // 64px
+  --size-9: #{$size-base * 9}; // 72px
+  --size-10: #{$size-base * 10}; // 80px
+
+  --size-16: #{$size-base * 16}; // 128px
+  --size-20: #{$size-base * 20}; // 160px
+  --size-24: #{$size-base * 24}; // 192px
+  --size-32: #{$size-base * 32}; // 256px
+  --size-40: #{$size-base * 40}; // 320px
+  --size-50: #{$size-base * 50}; // 400px
+  --size-60: #{$size-base * 60}; // 480px
+  --size-64: #{$size-base * 64}; // 512px
+  --size-80: #{$size-base * 80}; // 640px
+  --size-90: #{$size-base * 90}; // 720px
+  --size-96: #{$size-base * 96}; // 768px
+  --size-100: #{$size-base * 100}; // 800px
+  --size-120: #{$size-base * 120}; // 960px
+  --size-150: #{$size-base * 150}; // 1200px
+  --size-200: #{$size-base * 200}; // 1600px
+  --size-240: #{$size-base * 240}; // 1920px
+
+  --size-micro: var(--size-3over2); // 12px
+  --size-mini: var(--size-2); // 16px
+  --size-small: var(--size-3); // 24px
+  --size-middle: var(--size-4); // 32px
+  --size-large: var(--size-5); // 40px
+  --size-extra: var(--size-6); // 48px
+  --size-macro: var(--size-7); // 56px
+
+  --size-xs: var(--size-mini);
+  --size-sm: var(--size-small);
+  --size-md: var(--size-middle);
+  --size-lg: var(--size-large);
+  --size-xl: var(--size-extra);
+
+  // Spacing scale used by layout props (gap / spacing tokens '0'..'4')
+  --gap-0: var(--size-0); // 0px
+  --gap-1: var(--size-1); // 8px
+  --gap-2: var(--size-2); // 16px
+  --gap-3: var(--size-3); // 24px
+  --gap-4: var(--size-4); // 32px
+}
+
+:where(.micro, [size='micro']) {
+  --size: var(--size-micro);
+  --border-width: 0;
+  --font-size: var(--font-size-sm, 12px);
+  --font-weight: var(--font-weight-thin, 100);
+}
+
+:where(.mini, [size='mini']) {
+  --size: var(--size-mini);
+  --border-width: var(--border-width-thin, 1px);
+  --font-size: var(--font-size-sm, 12px);
+  --font-weight: var(--font-weight-extralight, 200);
+}
+
+:where(.small, [size='small']) {
+  --size: var(--size-small);
+  --border-width: var(--border-width-thin, 1px);
+  --font-size: var(--font-size-sm, 12px);
+  --font-weight: var(--font-weight-light, 300);
+}
+
+:where(.middle, [size='middle']) {
+  --size: var(--size-middle);
+  --font-size: var(--font-size-base, 14px);
+}
+
+:where(.large, [size='large']) {
+  --size: var(--size-large);
+  --font-weight: var(--font-weight-medium, 500);
+}
+
+:where(.extra, [size='extra']) {
+  --size: var(--size-extra);
+  --border-width: var(--border-width-bold, 2px);
+  --font-weight: var(--font-weight-semibold, 600);
+}
+
+:where(.macro, [size='macro']) {
+  --size: var(--size-macro);
+  --border-width: var(--border-width-heavy, 3px);
+  --font-weight: var(--font-weight-bold, 700);
+}

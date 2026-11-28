@@ -1,0 +1,87 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+
+    /* Modules */
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": false,
+    "preserveSymlinks": true,
+    "maxNodeModuleJsDepth": 0,
+
+    /* JavaScript Support */
+    "allowJs": true,
+    "checkJs": false,
+
+    /* JSX / React */
+    "jsx": "react-jsx",
+
+    /* Type Checking */
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": false,
+    // "exactOptionalPropertyTypes": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "noFallthroughCasesInSwitch": true,
+
+    /* Linting */
+    "noUncheckedSideEffectImports": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+
+    /* Emit */
+    "noEmit": true,
+    "declaration": true,
+    "declarationDir": "./src/types",
+    "declarationMap": true,
+    "sourceMap": true,
+    "erasableSyntaxOnly": true,
+    "incremental": true,
+
+    /* Interop Constraints */
+    "skipLibCheck": true,
+    "isolatedModules": true,
+
+    /* Projects */
+    "rootDir": ".",
+    "outDir": "./dist",
+    "paths": {
+      "@wise-widgets": ["./src/index.ts"],
+      "@wise-widgets/styles": ["./src/styles/index.scss"],
+      "#components": ["./src/components/index.ts"],
+      "#components/*": ["./src/components/*"],
+      "#core": ["./src/core/index.ts"],
+      "#core/*": ["./src/core/*"],
+      "#docs/*": ["./docs-src/*"],
+      "#src/*": ["./src/*"],
+      "#types": ["./src/types/index.ts"],
+      "#types/*": ["./src/types/*"],
+      "#utils": ["./src/utils/index.ts"],
+      "#stories/utils": ["./stories/utils/index.ts"]
+    },
+    "types": ["node", "vitest/globals", "vite/client"]
+  },
+  "include": [
+    "src/**/*",
+    "docs-src/**/*",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "stories/components"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,49 @@
+@use '@ibm/plex-sans/scss' as PlexSans with (
+  $font-prefix: '/plex-sans'
+);
+
+@use '@ibm/plex-serif/scss' as PlexSerif with (
+  $font-prefix: '/plex-serif'
+);
+
+@use '@ibm/plex-mono/scss' as PlexMono with (
+  $font-prefix: '/plex-mono'
+);
+
+@include PlexSans.all();
+
+@include PlexSerif.all();
+
+@include PlexMono.all();
+
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('./fonts/MaterialSymbolsOutlined.woff2') format('woff2');
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: block;
+}
+
+$font-sans:
+  'IBM Plex Sans', 'SF Pro', 'Roboto', 'Segoe UI', Helvetica, Arial, system-ui, sans-serif;
+
+$font-serif:
+  'IBM Plex Serif', 'New York', 'Noto Serif', 'Times New Roman', Georgia, system-ui-serif, serif;
+
+$font-mono: 'IBM Plex Mono', 'SF Mono', 'Roboto Mono', 'Consolas', Menlo, monospace;
+
+$font-emoji: 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Symbol';
+
+$font-icon: 'Material Symbols Outlined';
+
+:root {
+  --font-sans: #{$font-sans};
+  --font-serif: #{$font-serif};
+  --font-mono: #{$font-mono};
+  --font-emoji: #{$font-emoji};
+  --font-icon: #{$font-icon};
+
+  --font-base: var(--font-sans);
+
+  --text-base: 16px/1 var(--font-base);
+}

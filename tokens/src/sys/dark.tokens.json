@@ -1,0 +1,31 @@
+{
+  "color": {
+    "sys": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.ref.gray.4}"
+      },
+      "surface": {
+        "$value": "{color.ref.gray.10}"
+      },
+      "border": {
+        "$value": "{color.ref.minor.40}"
+      },
+      "border-muted": {
+        "$value": "{color.ref.minor.20}"
+      },
+      "text": {
+        "$value": "{color.ref.gray.90}"
+      },
+      "text-muted": {
+        "$value": "{color.ref.gray.60}"
+      },
+      "disabled": {
+        "$value": "{color.ref.gray.20}"
+      },
+      "major-hover": {
+        "$value": "{color.ref.major.40}"
+      }
+    }
+  }
+}

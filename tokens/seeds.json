@@ -1,0 +1,48 @@
+{
+  "$description": "Color seeds — change a seed here, run `npm run tokens:build`. The ramps in src/ref/colors.tokens.json are generated from these values. Parameters were recovered from the existing colors.scss so the first build is visually identical.",
+  "steps": [4, 10, 20, 30, 40, 50, 60, 70, 80, 90, 96],
+  "hues": {
+    "gray": {
+      "seed": "#DCDCDC",
+      "gamma": 0.5,
+      "dynamicC": true,
+      "role": "neutral"
+    },
+    "major": {
+      "seed": "#8854D0",
+      "gamma": 0.618,
+      "dynamicC": true,
+      "role": "brand"
+    },
+    "minor": {
+      "seed": "#778CA3",
+      "gamma": 0.5,
+      "dynamicC": true,
+      "role": "brand"
+    },
+    "red": {
+      "seed": "#FC5C65",
+      "gamma": 0.5,
+      "dynamicC": true,
+      "role": "feedback"
+    },
+    "yellow": {
+      "seed": "#F7B731",
+      "gamma": 0.5,
+      "dynamicC": true,
+      "role": "feedback"
+    },
+    "blue": {
+      "seed": "#3867D6",
+      "gamma": 0.5,
+      "dynamicC": true,
+      "role": "feedback"
+    },
+    "green": {
+      "seed": "#20BF6B",
+      "gamma": 0.5,
+      "dynamicC": true,
+      "role": "feedback"
+    }
+  }
+}

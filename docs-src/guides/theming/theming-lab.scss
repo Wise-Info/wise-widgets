@@ -1,0 +1,139 @@
+/* docs-only styles for <docs-theming-lab>. Scoped under .theming-lab so it
+   cannot collide with the shell (docs-src/styles/index.scss) or the library.
+   Rendered as a <style> tag inside the element's own (light DOM) markup —
+   see docs-src/README.md on why these docs elements render into light DOM. */
+
+.theming-lab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-3, 24px);
+}
+
+.theming-lab__switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theming-lab__preset-btn {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--docs-text, #161616);
+  background: var(--docs-surface, #fff);
+  border: 1px solid var(--docs-border, #eee);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theming-lab__preset-btn:hover {
+  border-color: color-mix(in oklch, var(--docs-accent, #6b3ea7) 40%, transparent);
+}
+
+.theming-lab__preset-btn.is-active {
+  color: var(--docs-accent-text, #4a2976);
+  background: color-mix(in oklch, var(--docs-accent, #6b3ea7) 14%, transparent);
+  border-color: color-mix(in oklch, var(--docs-accent, #6b3ea7) 40%, transparent);
+}
+
+.theming-lab__blurb {
+  margin: 0;
+  font-size: 13px;
+  color: var(--docs-text-muted, #545454);
+}
+
+.theming-lab__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--size-3, 24px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .theming-lab__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- specimen ------------------------------------------------------- */
+
+.theming-lab__specimen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-3, 24px);
+  padding: var(--size-3, 24px);
+  background: var(--color-background, #fff);
+  border: 1px solid var(--docs-border, #eee);
+  border-radius: var(--docs-radius, 8px);
+  /* Custom properties applied by presets live directly on this element's
+     inline style (set/removed by theming-lab.ts) — nothing else here. */
+}
+
+.theming-lab__section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.theming-lab__section h3,
+.theming-lab__section h4 {
+  margin: 0;
+  font-family: var(--docs-mono, monospace);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted, var(--docs-text-muted, #545454));
+}
+
+.theming-lab__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.theming-lab__row--baseline {
+  align-items: baseline;
+}
+
+/* ---- CSS panel -------------------------------------------------------- */
+
+.theming-lab__css-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: sticky;
+  top: var(--size-2, 16px);
+}
+
+.theming-lab__css-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--docs-text, #161616);
+}
+
+.theming-lab__css-target {
+  font-family: var(--docs-mono, monospace);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--docs-text-muted, #545454);
+}
+
+.theming-lab__css-textarea {
+  width: 100%;
+  min-height: 420px;
+  padding: 12px 14px;
+  font-family: var(--docs-mono, monospace);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--docs-text, #161616);
+  background: var(--docs-surface-sunken, #f8f8f8);
+  border: 1px solid var(--docs-border, #eee);
+  border-radius: var(--docs-radius, 8px);
+  resize: vertical;
+  box-sizing: border-box;
+}

@@ -1,0 +1,15 @@
+{
+  "extends": ["./biome.json"],
+  "linter": {
+    "rules": {
+      "style": {
+        "noExcessiveLinesPerFile": {
+          "level": "error",
+          "options": {
+            "maxLines": 1024
+          }
+        }
+      }
+    }
+  }
+}

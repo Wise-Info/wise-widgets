@@ -1,0 +1,30 @@
+.sb-show-main,
+.sb-show-main .docs-story {
+  background-color: var(--color-background);
+}
+
+.storybook-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.storybook-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.storybook-demo-row--spaced {
+  margin-bottom: 16px;
+}
+
+.storybook-demo-row--center {
+  align-items: center;
+}
+
+.storybook-demo-block {
+  width: 80%;
+}

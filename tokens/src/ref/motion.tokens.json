@@ -1,0 +1,11 @@
+{
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": { "value": 120, "unit": "ms" } },
+    "base": { "$value": { "value": 200, "unit": "ms" } },
+    "slow": {
+      "$value": { "value": 400, "unit": "ms" },
+      "$description": "Large surface transitions"
+    }
+  }
+}

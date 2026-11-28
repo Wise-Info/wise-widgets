@@ -1,0 +1,19 @@
+/*
+ * Shared "prompt" partial: the helper/validation text rendered below a
+ * control (wi-input, wi-checkbox-group, wi-switch). Muted by default;
+ * consumers tint it by setting --wi-prompt-color (usually mapped from their
+ * own component-scoped color variable, in turn driven by :host([error]) /
+ * :host([prompt-level='...'])).
+ */
+
+.wi-prompt {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  margin-top: var(--wi-prompt-spacing, 4px);
+  color: var(--wi-prompt-color, var(--color-text-muted, #999));
+  font-size: var(--wi-prompt-font-size, var(--font-size-sm, 12px));
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

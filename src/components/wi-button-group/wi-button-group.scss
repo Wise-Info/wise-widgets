@@ -1,0 +1,41 @@
+:host {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+:host([full-width]) {
+  width: 100%;
+}
+
+:host([inline]) {
+  display: inline-flex;
+}
+
+:host(:not([inline])) {
+  display: flex;
+}
+
+.wi-button-group {
+  max-width: 100%;
+}
+
+.wi-button-group--disabled {
+  cursor: not-allowed;
+}
+
+.wi-button-group--whole::part(inner) {
+  gap: 0;
+}
+
+.wi-button-group--whole wi-button {
+  --border-radius: 0;
+}
+
+.wi-button-group--whole wi-button:first-of-type {
+  --border-radius: var(--border-radius-base, 4px) 0 0 var(--border-radius-base, 4px);
+}
+
+.wi-button-group--whole wi-button:last-of-type {
+  --border-radius: 0 var(--border-radius-base, 4px) var(--border-radius-base, 4px) 0;
+}
