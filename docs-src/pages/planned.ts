@@ -13,7 +13,6 @@ const SUMMARIES: Record<string, string> = {
     'Visual separator between sections, either horizontal or vertical.',
   'wi-flex':
     'Opinionated flexbox container with tokenized gap, direction, justify, align and wrap props.',
-  'wi-grid': 'Grid container with tokenized columns, rows and gap props.',
   'wi-input':
     'Single-line text input with label, prompt, validation and clear affordances.',
   'wi-checkbox':

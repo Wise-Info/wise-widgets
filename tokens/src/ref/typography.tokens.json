@@ -1,0 +1,23 @@
+{
+  "font-size": {
+    "$type": "dimension",
+    "xs": { "$value": { "value": 11, "unit": "px" } },
+    "sm": { "$value": { "value": 12, "unit": "px" } },
+    "md": { "$value": { "value": 14, "unit": "px" } },
+    "lg": { "$value": { "value": 16, "unit": "px" } },
+    "xl": { "$value": { "value": 20, "unit": "px" } }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "sans": { "$value": ["IBM Plex Sans", "system-ui", "sans-serif"] },
+    "serif": { "$value": ["IBM Plex Serif", "Georgia", "serif"] },
+    "mono": { "$value": ["IBM Plex Mono", "monospace"] }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": { "$value": 400 },
+    "medium": { "$value": 500 },
+    "semibold": { "$value": 600 },
+    "bold": { "$value": 700 }
+  }
+}

@@ -261,6 +261,14 @@
             "name": "*",
             "module": "src/components/wi-textarea"
           }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/components/wi-tag-group"
+          }
         }
       ]
     },
@@ -1915,20 +1923,12 @@
             "name": "*",
             "module": "src/components/wi-tag/wi-tag"
           }
-        },
-        {
-          "kind": "js",
-          "name": "*",
-          "declaration": {
-            "name": "*",
-            "module": "src/components/wi-tag/wi-tag-group"
-          }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/wi-tag/wi-tag-group.ts",
+      "path": "src/components/wi-tag-group/wi-tag-group.ts",
       "declarations": [
         {
           "kind": "class",
@@ -1949,7 +1949,7 @@
           "name": "WiTagGroup",
           "declaration": {
             "name": "WiTagGroup",
-            "module": "src/components/wi-tag/wi-tag-group.ts"
+            "module": "src/components/wi-tag-group/wi-tag-group.ts"
           }
         },
         {
@@ -1957,7 +1957,7 @@
           "name": "wi-tag-group",
           "declaration": {
             "name": "WiTagGroup",
-            "module": "src/components/wi-tag/wi-tag-group.ts"
+            "module": "src/components/wi-tag-group/wi-tag-group.ts"
           }
         }
       ]
@@ -2096,6 +2096,21 @@
           "declaration": {
             "name": "WiTextarea",
             "module": "src/components/wi-textarea/wi-textarea.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/wi-tag-group/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/components/wi-tag-group/wi-tag-group"
           }
         }
       ]

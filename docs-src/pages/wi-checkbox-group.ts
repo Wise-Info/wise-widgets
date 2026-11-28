@@ -28,7 +28,7 @@ export const wiCheckboxGroupPage: DocPage = {
   summary:
     'A multi-choice option set rendered from options, each a wi-checkbox. ' +
     'Use for choosing zero or more values from a known list. Supports ' +
-    'selectAll, button mode, and layout forwarding via wi-group.',
+    'selectAll, button mode, and layout forwarding via wi-group. Manually supplied children manage their own selection.',
   examples: [
     {
       title: 'Options and value',
@@ -44,6 +44,16 @@ export const wiCheckboxGroupPage: DocPage = {
         if (!el) return;
         el.options = OPTIONS;
         el.value = ['email'];
+      },
+      sources: {
+        html: `<wi-checkbox-group id="demo" label="Notifications" name="notifications"></wi-checkbox-group>
+<script type="module">
+  import 'wise-widgets/styles';
+  import 'wise-widgets/wi-checkbox-group';
+  const group = document.querySelector('#demo');
+  group.options = [{ label: 'Email', value: 'email' }, { label: 'SMS', value: 'sms' }, { label: 'Push', value: 'push', icon: 'e88a' }, { label: 'Fax (disabled)', value: 'fax', disabled: true }];
+  group.value = ['email'];
+</script>`,
       },
       json: {
         component: 'wi-checkbox-group',
@@ -224,11 +234,11 @@ export const wiCheckboxGroupPage: DocPage = {
       title: 'Layout props',
       description:
         'Forwarded to the inner <code>wi-group</code>: <code>direction</code>, ' +
-        '<code>gap</code>, <code>justify</code>, <code>wrap</code>, <code>inline</code>.',
+        '<code>gap</code>, <code>justify-content</code>, <code>wrap</code>, <code>inline</code>.',
       html: `
         <div class="docs-col docs-col--stretch">
           <wi-checkbox-group label="Column" name="layout-column" direction="column"></wi-checkbox-group>
-          <wi-checkbox-group label="Space between" name="layout-justify" justify="space-between" style="max-width: 320px;"></wi-checkbox-group>
+          <wi-checkbox-group label="Space between" name="layout-justify" justify-content="space-between" style="max-width: 320px;"></wi-checkbox-group>
         </div>
       `,
       setup(root) {

@@ -24,7 +24,7 @@ export const GroupItems: Story = {
       label="Plan"
       name="plan"
       .value=${'pro'}
-      .items=${options}
+      .options=${options}
       @wi-value-change=${(event: CustomEvent) => console.debug(event.detail)}
     ></wi-radio-group>
   `,
@@ -39,7 +39,7 @@ export const ButtonMode: Story = {
       whole
       .button=${{ shape: 'capsule', size: 'small' }}
       .value=${'monthly'}
-      .items=${[
+      .options=${[
         { label: 'Monthly', value: 'monthly' },
         { label: 'Annual', value: 'annual', icon: 'e8d6' },
       ]}
@@ -51,7 +51,7 @@ export const InvalidInputFallbacks: Story = {
   render: () => html`
     <wi-radio-group
       label="Fallbacks"
-      .items=${[
+      .options=${[
         { label: 'Valid', value: 'valid', size: 'middle' },
         { label: 'Bad size', value: 'bad-size', size: 'huge' },
         null,

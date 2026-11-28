@@ -1,0 +1,17 @@
+# wi-panel
+
+**Status: placeholder (temporary).** `wi-panel` currently render no content and have no component-specific properties or events. This status describes the current implementation and must be updated when functionality is added.
+
+## Registration
+
+```js
+import 'wise-widgets/wi-panel';
+```
+
+[`types.ts`](./types.ts) is the current component interface entry point. Import exported types from the corresponding package entry. Registration does not implement the planned widget behavior.
+
+## Next steps
+
+When this component is implemented, document its actual usage, properties, events, accessibility and limitations here; replace the placeholder guidance in [AGENTS.md](./AGENTS.md).
+
+<!-- component-docs-source: sha256:0670fcc51a657a364a53dd2812220a059eaa84a3a4d1ac9edb2aa4252d303187 -->

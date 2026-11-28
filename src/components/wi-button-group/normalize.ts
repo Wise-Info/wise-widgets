@@ -74,6 +74,9 @@ export function normalizeWiButtonGroupProps(
 ): Required<Omit<WiButtonGroupProps, 'label'>> &
   Pick<WiButtonGroupProps, 'label'> {
   const value = isRecord(input) ? input : {};
+  if (booleanValue(value.whole, false) && value.layout === 'grid') {
+    warnInvalid('whole uses a single unwrapped flex row; layout=grid is ignored.', options);
+  }
   const disabled = booleanValue(value.disabled, WiButtonGroupDefaults.disabled);
   const itemsProps = isRecord(value.itemsProps)
     ? ({ ...value.itemsProps } as WiButtonGroupProps['itemsProps'])
@@ -82,17 +85,18 @@ export function normalizeWiButtonGroupProps(
   return {
     label: optionalString(value.label),
     required: booleanValue(value.required, WiButtonGroupDefaults.required),
+    layout: enumValue(value.layout, WiGroupPropEnum.layout, WiButtonGroupDefaults.layout),
+    columns: enumValue(value.columns, WiGroupPropEnum.columns, WiButtonGroupDefaults.columns),
+    alignItems: enumValue(value.alignItems, WiGroupPropEnum.alignItems, WiButtonGroupDefaults.alignItems),
+    justifyContent: enumValue(value.justifyContent, WiGroupPropEnum.justifyContent, WiButtonGroupDefaults.justifyContent),
+    justifyItems: enumValue(value.justifyItems, WiGroupPropEnum.justifyItems, WiButtonGroupDefaults.justifyItems),
+    fullWidth: booleanValue(value.fullWidth, WiButtonGroupDefaults.fullWidth),
     inline: booleanValue(value.inline, WiButtonGroupDefaults.inline),
     gap: enumValue(value.gap, WiGroupPropEnum.gap, WiButtonGroupDefaults.gap),
     direction: enumValue(
       value.direction,
       WiGroupPropEnum.direction,
       WiButtonGroupDefaults.direction,
-    ),
-    justify: enumValue(
-      value.justify,
-      WiGroupPropEnum.justify,
-      WiButtonGroupDefaults.justify,
     ),
     wrap: enumValue(
       value.wrap,

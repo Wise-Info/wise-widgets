@@ -4,7 +4,7 @@ import { normalizeWiRadioProps, type NormalizeWiRadioOptions } from '../wi-radio
 import type { WiRadioValue } from '../wi-radio';
 import {
   WiRadioGroupDefaults,
-  type WiRadioGroupItem,
+  type WiRadioGroupOption,
   type WiRadioGroupProps,
 } from './types';
 
@@ -47,19 +47,19 @@ function warnInvalid(message: string, options: NormalizeWiRadioOptions) {
   console.warn(`[wi-radio-group] ${message}`);
 }
 
-function normalizeItems(value: unknown, options: NormalizeWiRadioOptions): WiRadioGroupItem[] {
+function normalizeOptions(value: unknown, options: NormalizeWiRadioOptions): WiRadioGroupOption[] {
   if (value === undefined) return [];
   if (!Array.isArray(value)) {
-    warnInvalid('Radio group items must be an array.', options);
+    warnInvalid('Radio group options must be an array.', options);
     return [];
   }
 
   const seen = new Set<WiRadioValue>();
-  const items: WiRadioGroupItem[] = [];
+  const normalizedOptions: WiRadioGroupOption[] = [];
 
   value.forEach((item, index) => {
     if (!isRecord(item)) {
-      warnInvalid(`items[${index}] must be an object.`, options);
+      warnInvalid(`options[${index}] must be an object.`, options);
       return;
     }
 
@@ -75,10 +75,10 @@ function normalizeItems(value: unknown, options: NormalizeWiRadioOptions): WiRad
       seen.add(normalized.value);
     }
 
-    items.push(normalized);
+    normalizedOptions.push(normalized);
   });
 
-  return items;
+  return normalizedOptions;
 }
 
 export function normalizeWiRadioGroupProps(
@@ -87,6 +87,9 @@ export function normalizeWiRadioGroupProps(
 ): Required<Omit<WiRadioGroupProps, 'label' | 'name' | 'value' | 'prompt'>> &
   Pick<WiRadioGroupProps, 'label' | 'name' | 'value' | 'prompt'> {
   const value = isRecord(input) ? input : {};
+  if (booleanValue(value.whole, false) && value.layout === 'grid') {
+    warnInvalid('whole uses a single unwrapped flex row; layout=grid is ignored.', options);
+  }
   const button = value.button;
   const buttonMode =
     typeof button === 'boolean'
@@ -105,15 +108,20 @@ export function normalizeWiRadioGroupProps(
     required: booleanValue(value.required, WiRadioGroupDefaults.required),
     readOnly: booleanValue(value.readOnly, WiRadioGroupDefaults.readOnly),
     disabled: booleanValue(value.disabled, WiRadioGroupDefaults.disabled),
+    layout: enumValue(value.layout, WiGroupPropEnum.layout, WiRadioGroupDefaults.layout),
+    columns: enumValue(value.columns, WiGroupPropEnum.columns, WiRadioGroupDefaults.columns),
+    alignItems: enumValue(value.alignItems, WiGroupPropEnum.alignItems, WiRadioGroupDefaults.alignItems),
+    justifyContent: enumValue(value.justifyContent, WiGroupPropEnum.justifyContent, WiRadioGroupDefaults.justifyContent),
+    justifyItems: enumValue(value.justifyItems, WiGroupPropEnum.justifyItems, WiRadioGroupDefaults.justifyItems),
+    fullWidth: booleanValue(value.fullWidth, WiRadioGroupDefaults.fullWidth),
     inline: booleanValue(value.inline, WiRadioGroupDefaults.inline),
     gap: enumValue(value.gap, WiGroupPropEnum.gap, WiRadioGroupDefaults.gap),
     direction: enumValue(value.direction, WiGroupPropEnum.direction, WiRadioGroupDefaults.direction),
-    justify: enumValue(value.justify, WiGroupPropEnum.justify, WiRadioGroupDefaults.justify),
     wrap: enumValue(value.wrap, WiGroupPropEnum.wrap, WiRadioGroupDefaults.wrap),
-    items: normalizeItems(value.items, options),
-    itemsProps: isRecord(value.itemsProps)
-      ? normalizeWiRadioProps(value.itemsProps, options)
-      : WiRadioGroupDefaults.itemsProps,
+    options: normalizeOptions(value.options, options),
+    optionsProps: isRecord(value.optionsProps)
+      ? normalizeWiRadioProps(value.optionsProps, options)
+      : WiRadioGroupDefaults.optionsProps,
     button: buttonMode,
     whole: booleanValue(value.whole, WiRadioGroupDefaults.whole),
     error: booleanValue(value.error, WiRadioGroupDefaults.error),

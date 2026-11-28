@@ -284,7 +284,7 @@ Each component should have an `AI.md` file:
 ### Code Quality Checklist
 
 - [ ] TypeScript strict mode compatible
-- [ ] ESLint/Biome rules satisfied
+- [ ] Biome rules satisfied
 - [ ] Proper type exports
 - [ ] CSS custom properties used for theming
 - [ ] Accessibility considered

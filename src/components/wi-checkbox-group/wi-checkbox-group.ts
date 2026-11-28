@@ -50,12 +50,16 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
         part="group"
         .label=${props.label}
         .required=${props.required}
+        .layout=${props.whole ? 'flex' : props.layout}
+        .columns=${props.columns}
+        .alignItems=${props.alignItems}
+        .justifyContent=${props.justifyContent}
+        .justifyItems=${props.justifyItems}
+        .fullWidth=${props.fullWidth}
         .inline=${props.inline}
         .gap=${props.gap}
-        .direction=${props.direction}
-        .justify=${props.justify}
-        .wrap=${props.wrap}
-        aria-required=${ifDefined(props.required ? 'true' : undefined)}
+        .direction=${props.whole ? 'row' : props.direction}
+        .wrap=${props.whole ? 'nowrap' : props.wrap}
         aria-invalid=${ifDefined(props.error ? 'true' : undefined)}
         aria-describedby=${ifDefined(props.prompt ? this.promptId : undefined)}
       >
@@ -64,9 +68,8 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
             ? this.renderSelectAll(props, selectAll)
             : null
         }
-        <slot>
-          ${props.options.map((option, index) => this.renderOption(option, index, name, props))}
-        </slot>
+        ${props.options.map((option, index) => this.renderOption(option, index, name, props))}
+        <slot></slot>
       </wi-group>
       ${renderPrompt(props, this.promptId)}
     `;
@@ -88,8 +91,11 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
   }
 
   private selectAllState(props: Props) {
-    const total = props.options.length;
-    const selectedCount = props.options.filter((option) =>
+    const selectable = props.options.filter((option) =>
+      !props.optionsProps.disabled && !props.optionsProps.readOnly && !option.disabled && !option.readOnly,
+    );
+    const total = selectable.length;
+    const selectedCount = selectable.filter((option) =>
       this.isChecked(option, props.value),
     ).length;
     return {
@@ -109,7 +115,7 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
       class="wi-checkbox-group__select-all"
       .label=${props.selectAllLabel}
       .readOnly=${props.readOnly || props.optionsProps.readOnly === true}
-      .disabled=${props.disabled || props.optionsProps.disabled === true}
+      .disabled=${props.disabled || !props.options.some((option) => !props.optionsProps.disabled && !props.optionsProps.readOnly && !option.disabled && !option.readOnly)}
       .indeterminate=${allState.indeterminate}
       .checked=${allState.checked}
       @wi-value-change=${(event: CustomEvent<{ checked: boolean }>) => {
@@ -205,11 +211,10 @@ export class WiCheckboxGroup extends WiElement(wiCheckboxGroupSpec) {
     if (props.disabled || props.readOnly) return;
 
     const isOptionDisabled = (option: Option) =>
-      props.optionsProps.disabled === true || option.disabled === true;
+      props.optionsProps.disabled === true || props.optionsProps.readOnly === true ||
+      option.disabled === true || option.readOnly === true;
 
-    // Disabled options (whether disabled individually or via optionsProps)
-    // can't be toggled by select-all in either direction: keep whatever they
-    // already are instead of dropping or force-checking them.
+    // Disabled and read-only options retain their current selection.
     const next = props.options.reduce<OptionValue[]>((acc, option) => {
       const id = this.identityOf(option);
       if (id === undefined) return acc;

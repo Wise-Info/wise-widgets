@@ -34,11 +34,11 @@ const Template = (args: any) => html`
   <wi-flex
     direction=${ifDefined(args.direction)}
     gap=${ifDefined(args.gap)}
-    align=${ifDefined(args.align)}
-    justify=${ifDefined(args.justify)}
+    align-items=${ifDefined(args.alignItems)}
+    justify-content=${ifDefined(args.justifyContent)}
     wrap=${ifDefined(args.wrap)}
     ?inline=${args.inline}
-    ?block=${args.block}
+    ?full-width=${args.fullWidth}
     style="padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:60px;"
   >
     ${Box1}${Box2}${Box3}
@@ -97,24 +97,24 @@ export const Gap: Story = {
 
 export const Align: Story = {
   render: () => html`
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">align=start</h3>
-    <wi-flex align="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=start</h3>
+    <wi-flex align-items="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
       ${Box1}${box('Tall', '#8854D0')}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">align=center</h3>
-    <wi-flex align="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=center</h3>
+    <wi-flex align-items="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
       ${Box1}${box('Tall', '#8854D0')}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">align=end</h3>
-    <wi-flex align="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=end</h3>
+    <wi-flex align-items="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
       ${Box1}${box('Tall', '#8854D0')}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">align=stretch (default)</h3>
-    <wi-flex align="stretch" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=stretch (default)</h3>
+    <wi-flex align-items="stretch" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
       ${Box1}${box('Stretched', '#8854D0')}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">align=baseline</h3>
-    <wi-flex align="baseline" style="padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=baseline</h3>
+    <wi-flex align-items="baseline" style="padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
       ${Box1}${box('Big Text', '#8854D0')}${Box3}
     </wi-flex>
   `,
@@ -122,28 +122,28 @@ export const Align: Story = {
 
 export const Justify: Story = {
   render: () => html`
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=start (default)</h3>
-    <wi-flex justify="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=start (default)</h3>
+    <wi-flex justify-content="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
       ${Box1}${Box2}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=center</h3>
-    <wi-flex justify="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=center</h3>
+    <wi-flex justify-content="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
       ${Box1}${Box2}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=end</h3>
-    <wi-flex justify="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=end</h3>
+    <wi-flex justify-content="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
       ${Box1}${Box2}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=space-between</h3>
-    <wi-flex justify="space-between" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=space-between</h3>
+    <wi-flex justify-content="space-between" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
       ${Box1}${Box2}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=space-around</h3>
-    <wi-flex justify="space-around" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=space-around</h3>
+    <wi-flex justify-content="space-around" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
       ${Box1}${Box2}${Box3}
     </wi-flex>
-    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=space-evenly</h3>
-    <wi-flex justify="space-evenly" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">
+    <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=space-evenly</h3>
+    <wi-flex justify-content="space-evenly" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">
       ${Box1}${Box2}${Box3}
     </wi-flex>
   `,
@@ -169,15 +169,15 @@ export const Wrap: Story = {
 export const InlineAndBlock: Story = {
   render: () => html`
     <h3 style="margin:0 0 4px; font-size:0.875rem;">inline (inline-flex)</h3>
-    <p>Some text <wi-flex inline gap="1" style="vertical-align:middle; border:1px dashed #ccc; border-radius:4px; padding:4px;">${Box1}${Box2}</wi-flex> more text flowing inline.</p>
-    <h3 style="margin:16px 0 4px; font-size:0.875rem;">block (width: 100%)</h3>
-    <wi-flex block gap="2" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">${Box1}${Box2}${Box3}</wi-flex>
+    <div>Some text <wi-flex inline gap="1" style="vertical-align:middle; border:1px dashed #ccc; border-radius:4px; padding:4px;">${Box1}${Box2}</wi-flex> more text flowing inline.</div>
+    <h3 style="margin:16px 0 4px; font-size:0.875rem;">full-width (width: 100%)</h3>
+    <wi-flex full-width gap="2" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">${Box1}${Box2}${Box3}</wi-flex>
   `,
 };
 
 export const ToolbarComposition: Story = {
   render: () => html`
-    <wi-flex inline align="center" gap="1" style="padding:8px; border:1px solid #ddd; border-radius:6px;">
+    <wi-flex inline align-items="center" gap="1" style="padding:8px; border:1px solid #ddd; border-radius:6px;">
       <wi-button type="minor" size="small">Undo</wi-button>
       <wi-button type="minor" size="small">Redo</wi-button>
       <wi-divider direction="vertical" spacing="0"></wi-divider>
@@ -219,14 +219,14 @@ export const DestructiveTesting: Story = {
           description: 'Invalid align should fall back to stretch',
           render: () =>
             // biome-ignore lint/suspicious/noExplicitAny: destructive test
-            html`<wi-flex .align=${'top' as any}>${Box1}</wi-flex>`,
+            html`<wi-flex .alignItems=${'top' as any}>${Box1}</wi-flex>`,
         },
         {
           name: 'Invalid Justify',
           description: 'Invalid justify should fall back to start',
           render: () =>
             // biome-ignore lint/suspicious/noExplicitAny: destructive test
-            html`<wi-flex .justify=${'left' as any}>${Box1}${Box2}</wi-flex>`,
+            html`<wi-flex .justifyContent=${'left' as any}>${Box1}${Box2}</wi-flex>`,
         },
         {
           name: 'Invalid Wrap',

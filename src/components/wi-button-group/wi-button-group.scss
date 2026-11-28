@@ -4,6 +4,10 @@
   vertical-align: middle;
 }
 
+:host([full-width]) {
+  width: 100%;
+}
+
 :host([inline]) {
   display: inline-flex;
 }
@@ -34,12 +38,4 @@
 
 .wi-button-group--whole wi-button:last-of-type {
   --border-radius: 0 var(--border-radius-base, 4px) var(--border-radius-base, 4px) 0;
-}
-
-:host([direction='column']) .wi-button-group--whole wi-button:first-of-type {
-  --border-radius: var(--border-radius-base, 4px) var(--border-radius-base, 4px) 0 0;
-}
-
-:host([direction='column']) .wi-button-group--whole wi-button:last-of-type {
-  --border-radius: 0 0 var(--border-radius-base, 4px) var(--border-radius-base, 4px);
 }

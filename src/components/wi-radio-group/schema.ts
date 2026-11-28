@@ -17,9 +17,14 @@ export const wiRadioGroupSchema = {
     inline: wiGroupSchema.properties.inline,
     gap: wiGroupSchema.properties.gap,
     direction: wiGroupSchema.properties.direction,
-    justify: wiGroupSchema.properties.justify,
+    layout: wiGroupSchema.properties.layout,
+    columns: wiGroupSchema.properties.columns,
+    alignItems: wiGroupSchema.properties.alignItems,
+    justifyContent: wiGroupSchema.properties.justifyContent,
+    justifyItems: wiGroupSchema.properties.justifyItems,
+    fullWidth: wiGroupSchema.properties.fullWidth,
     wrap: wiGroupSchema.properties.wrap,
-    items: {
+    options: {
       type: 'array',
       description: 'Radio options. Each item must have a stable value or label.',
       items: {
@@ -29,12 +34,12 @@ export const wiRadioGroupSchema = {
           ...wiRadioSchema.properties,
         },
       },
-      default: WiRadioGroupDefaults.items,
+      default: WiRadioGroupDefaults.options,
     },
-    itemsProps: {
+    optionsProps: {
       ...wiRadioSchema,
       description: 'Shared props applied before item-specific props.',
-      default: WiRadioGroupDefaults.itemsProps,
+      default: WiRadioGroupDefaults.optionsProps,
     },
     button: {
       anyOf: [

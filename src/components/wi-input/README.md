@@ -1,8 +1,32 @@
 # wi-input
 
-`wi-input` renders one native `<input>` wrapped in its own `<label>`: a text-entry field with an
+`wi-input` renders one native `<input>` associated with a `<label>`: a text-entry field with an
 optional side/floating label, prefix/suffix adornments, a clear button, and a password visibility
 toggle. Use it for a single line of text, numbers, email, url, tel or search input.
+
+
+## Status and quick start
+
+**Status:** Implemented. Import the component and the shared stylesheet in your application:
+
+```js
+import 'wise-widgets/styles';
+import 'wise-widgets/wi-input';
+```
+
+```html
+<wi-input label="Email" name="email" type="email"></wi-input>
+```
+
+Listen for updates after the markup exists:
+
+```js
+document.querySelector('wi-input').addEventListener('wi-value-change', (event) => {
+  console.log(event.detail.value);
+});
+```
+
+The JSON examples below, where present, illustrate data; they are not executable HTML.
 
 ## When to use
 
@@ -11,7 +35,7 @@ toggle. Use it for a single line of text, numbers, email, url, tel or search inp
 
 ## When NOT to use
 
-- Multi-line text — use `wi-textarea`.
+- Multi-line text — `wi-textarea` is currently a placeholder; use a working multiline control until it is implemented.
 - A fixed set of choices — use `wi-radio-group`/`wi-checkbox-group`/a `<select>`-like component
   instead of free text.
 - A segmented / one-time-code input — not implemented yet (see Limitations).
@@ -77,3 +101,9 @@ Invalid example (falls back to defaults, with issues reported):
 
 `shape` and `size` fall back to `"rounded"`/`"middle"`; `minLength` (10) is greater than
 `maxLength` (5) so it is dropped and only `maxLength` is kept.
+
+## TypeScript interface
+
+[`types.ts`](./types.ts) is the component interface entry point. Import its exported types from the package root or this component’s package entry.
+
+<!-- component-docs-source: sha256:0853fd968e9b33efda4b24b1ae3a1af949aeb147c27c70be0bd69a16294da2da -->

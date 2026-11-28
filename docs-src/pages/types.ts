@@ -32,6 +32,8 @@ export type DocExample = {
   html: string;
   /** Optional post-insert hook, see {@link DocExampleSetup}. */
   setup?: DocExampleSetup;
+  /** Optional copyable framework-specific source; the live demo still uses html. */
+  sources?: Partial<Record<'html' | 'react' | 'vue', string>>;
   /**
    * Optional agent-facing payload. When present a second code tab labelled
    * "Agent JSON" is rendered next to "HTML".
@@ -71,5 +73,4 @@ export type DocCategory = (typeof DOC_CATEGORIES)[number];
 
 /** Planned (not yet implemented) components that still get a sidebar entry. */
 export const PLANNED_COMPONENTS = [
-  { id: 'wi-grid', category: 'Layout' },
 ] as const satisfies readonly { id: string; category: DocCategory }[];

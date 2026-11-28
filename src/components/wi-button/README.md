@@ -4,6 +4,22 @@
 
 Use it for explicit actions, navigation links, icon buttons, and action groups. Do not use it for radio-style single selection; use `wi-radio-group` button mode for that.
 
+
+## Status and quick start
+
+**Status:** Implemented. Import the component and the shared stylesheet in your application:
+
+```js
+import 'wise-widgets/styles';
+import 'wise-widgets/wi-button';
+```
+
+```html
+<wi-button label="Save" type="major"></wi-button>
+```
+
+The JSON examples below, where present, illustrate data; they are not executable HTML.
+
 ## Props
 
 | Prop | Type | Default | Notes |
@@ -56,3 +72,9 @@ Inline event-handler strings are intentionally not parsed. Host apps should list
   ]
 }
 ```
+
+## TypeScript interface
+
+[`types.ts`](./types.ts) is the component interface entry point. Import its exported types from the package root or this component’s package entry.
+
+<!-- component-docs-source: sha256:7841ce3cc39ae05baf1f6416b449a7c78883171143a1824177dd740eb42770d4 -->

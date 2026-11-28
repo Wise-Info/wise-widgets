@@ -133,3 +133,15 @@ scratch `--outDir` when you only want to check that it compiles.
 Check a page at **1280px** (sidebar visible) and **390px** (sidebar collapses to
 a `<select>`): no horizontal overflow, demos visibly different per size/variant,
 event log populating when you interact with a demo.
+
+## Framework example sources
+
+Examples may supply `sources: { html, react, vue }` to add copyable usage
+snippets. Only provide a framework tab after verifying it uses the published
+package exports and reproduces the live demo, including any `setup` behavior.
+The HTML source may include a module script; package and CSS imports in that
+script require a bundler. React and Vue examples use the custom elements
+directly. Configure Vue's compiler `isCustomElement` for the `wi-` prefix.
+
+HTML + Store is planned but deferred until the store integration exists. Agent
+JSON is a separate data example and is not an HTML + Store implementation.

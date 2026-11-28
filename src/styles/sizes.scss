@@ -2,6 +2,10 @@ $size-base: 8px;
 
 :root {
   --size-base: #{$size-base};
+  --border-width-thin: 1px;
+  --border-width-bold: 2px;
+  --border-width-heavy: 3px;
+  --border-width-base: var(--border-width-thin);
 
   --size-0: 0; // 0px
   --size-1over8: #{$size-base * 0.125}; // 1px

@@ -25,7 +25,7 @@ export const wiFlexPage: DocPage = {
       title: 'Default (row, gap 2)',
       description:
         'Default is <code>direction="row"</code>, <code>gap="2"</code>, ' +
-        '<code>align="stretch"</code>, <code>justify="start"</code>, ' +
+        '<code>align-items="stretch"</code>, <code>justify-content="start"</code>, ' +
         '<code>wrap="nowrap"</code>.',
       html: `
         <wi-flex style="padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:60px;">
@@ -90,29 +90,29 @@ export const wiFlexPage: DocPage = {
         'cross-axis alignment of children.',
       html: `
         <div class="docs-col docs-col--stretch">
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">align=start</h3>
-          <wi-flex align="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=start</h3>
+          <wi-flex align-items="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
             ${box('A', 0)}<div style="padding:24px 16px; background:#8854D0; color:#fff; border-radius:4px; font-size:13px; font-weight:500;">Tall</div>${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">align=center</h3>
-          <wi-flex align="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=center</h3>
+          <wi-flex align-items="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
             ${box('A', 0)}<div style="padding:24px 16px; background:#8854D0; color:#fff; border-radius:4px; font-size:13px; font-weight:500;">Tall</div>${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">align=end</h3>
-          <wi-flex align="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=end</h3>
+          <wi-flex align-items="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
             ${box('A', 0)}<div style="padding:24px 16px; background:#8854D0; color:#fff; border-radius:4px; font-size:13px; font-weight:500;">Tall</div>${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">align=stretch (default)</h3>
-          <wi-flex align="stretch" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=stretch (default)</h3>
+          <wi-flex align-items="stretch" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
             ${box('A', 0)}<div style="padding:12px 16px; background:#8854D0; color:#fff; border-radius:4px; font-size:13px; font-weight:500;">Stretch</div>${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">align=baseline</h3>
-          <wi-flex align="baseline" style="padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">align-items=baseline</h3>
+          <wi-flex align-items="baseline" style="padding:8px; border:1px dashed #ccc; border-radius:4px; min-height:80px;">
             ${box('A', 0)}<div style="padding:12px 16px; background:#8854D0; color:#fff; border-radius:4px; font-size:20px; font-weight:500;">Big</div>${box('C', 2)}
           </wi-flex>
         </div>
       `,
-      json: { component: 'wi-flex', align: 'center' },
+      json: { component: 'wi-flex', alignItems: 'center' },
     },
     {
       title: 'Justify',
@@ -121,33 +121,33 @@ export const wiFlexPage: DocPage = {
         '<code>space-between</code>, <code>space-around</code>, <code>space-evenly</code>.',
       html: `
         <div class="docs-col docs-col--stretch">
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=start (default)</h3>
-          <wi-flex justify="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=start (default)</h3>
+          <wi-flex justify-content="start" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
             ${box('A', 0)}${box('B', 1)}${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=center</h3>
-          <wi-flex justify="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=center</h3>
+          <wi-flex justify-content="center" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
             ${box('A', 0)}${box('B', 1)}${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=end</h3>
-          <wi-flex justify="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=end</h3>
+          <wi-flex justify-content="end" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
             ${box('A', 0)}${box('B', 1)}${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=space-between</h3>
-          <wi-flex justify="space-between" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=space-between</h3>
+          <wi-flex justify-content="space-between" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
             ${box('A', 0)}${box('B', 1)}${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=space-around</h3>
-          <wi-flex justify="space-around" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=space-around</h3>
+          <wi-flex justify-content="space-around" style="margin-bottom:8px; padding:8px; border:1px dashed #ccc; border-radius:4px;">
             ${box('A', 0)}${box('B', 1)}${box('C', 2)}
           </wi-flex>
-          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify=space-evenly</h3>
-          <wi-flex justify="space-evenly" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">
+          <h3 style="margin:0 0 4px; font-size:0.875rem;">justify-content=space-evenly</h3>
+          <wi-flex justify-content="space-evenly" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">
             ${box('A', 0)}${box('B', 1)}${box('C', 2)}
           </wi-flex>
         </div>
       `,
-      json: { component: 'wi-flex', justify: 'space-between' },
+      json: { component: 'wi-flex', justifyContent: 'space-between' },
     },
     {
       title: 'Wrap',
@@ -172,36 +172,36 @@ export const wiFlexPage: DocPage = {
       json: { component: 'wi-flex', wrap: 'wrap' },
     },
     {
-      title: 'Inline and block',
+      title: 'Inline and full width',
       description:
         '<code>inline</code> uses <code>inline-flex</code> so the container ' +
-        'flows in text. <code>block</code> sets <code>width: 100%</code>.',
+        'flows in text. <code>full-width</code> sets <code>width: 100%</code>.',
       html: `
         <div class="docs-col docs-col--stretch">
           <h3 style="margin:0 0 4px; font-size:0.875rem;">inline (inline-flex)</h3>
-          <p>
+          <div>
             Some text
             <wi-flex inline gap="1" style="vertical-align:middle; border:1px dashed #ccc; border-radius:4px; padding:4px;">
               ${box('A', 0)}${box('B', 1)}
             </wi-flex>
             more text flowing inline.
-          </p>
-          <h3 style="margin:16px 0 4px; font-size:0.875rem;">block (width: 100%)</h3>
-          <wi-flex block gap="2" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">
+          </div>
+          <h3 style="margin:16px 0 4px; font-size:0.875rem;">full-width (width: 100%)</h3>
+          <wi-flex full-width gap="2" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">
             ${box('A', 0)}${box('B', 1)}${box('C', 2)}
           </wi-flex>
         </div>
       `,
-      json: { component: 'wi-flex', inline: true, block: false },
+      json: { component: 'wi-flex', inline: true, fullWidth: false },
     },
     {
       title: 'Toolbar composition',
       description:
         'Combine <code>wi-flex</code> with <code>wi-button</code> and ' +
         '<code>wi-divider</code> for a toolbar: <code>inline</code>, ' +
-        '<code>align="center"</code>, <code>gap="1"</code>.',
+        '<code>align-items="center"</code>, <code>gap="1"</code>.',
       html: `
-        <wi-flex inline align="center" gap="1" style="padding:8px; border:1px solid var(--color-gray-80); border-radius:6px;">
+        <wi-flex inline align-items="center" gap="1" style="padding:8px; border:1px solid var(--color-gray-80); border-radius:6px;">
           <wi-button type="minor" size="small">Undo</wi-button>
           <wi-button type="minor" size="small">Redo</wi-button>
           <wi-divider direction="vertical" spacing="0"></wi-divider>
@@ -214,7 +214,7 @@ export const wiFlexPage: DocPage = {
       json: {
         component: 'wi-flex',
         inline: true,
-        align: 'center',
+        alignItems: 'center',
         gap: '1',
         _children: [
           { component: 'wi-button', label: 'Undo', type: 'minor', size: 'small' },
@@ -228,7 +228,7 @@ export const wiFlexPage: DocPage = {
       description:
         'Invalid enum values fall back to defaults: <code>direction</code> → ' +
         '<code>row</code>, <code>gap</code> → <code>2</code>, ' +
-        '<code>align</code> → <code>stretch</code>.',
+        '<code>align-items</code> → <code>stretch</code>.',
       html: `
         <wi-flex id="fallback-flex" style="padding:8px; border:1px dashed #ccc; border-radius:4px;">
           ${box('A', 0)}${box('B', 1)}

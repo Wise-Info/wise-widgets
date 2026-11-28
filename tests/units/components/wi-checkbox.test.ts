@@ -240,7 +240,7 @@ describe('wi-checkbox-group', () => {
     expect(group.value).toEqual(['a', 'b']);
   });
 
-  test('does not push required onto every option; the group carries aria-required instead (P0 #3)', async () => {
+  test('does not push group required onto every option', async () => {
     const group = document.createElement(
       'wi-checkbox-group',
     ) as WiCheckboxGroup;
@@ -259,7 +259,8 @@ describe('wi-checkbox-group', () => {
     expect(checkboxes?.[1]?.required).not.toBe(true);
 
     const wiGroup = group.shadowRoot?.querySelector('wi-group');
-    expect(wiGroup?.getAttribute('aria-required')).toBe('true');
+    expect(wiGroup?.required).toBe(true);
+    expect(wiGroup?.hasAttribute('aria-required')).toBe(false);
   });
 
   test('lays the prompt out below the group, not beside it (P0 #4)', async () => {

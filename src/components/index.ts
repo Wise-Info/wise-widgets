@@ -30,4 +30,5 @@ export * from './wi-switch';
 export * from './wi-table';
 export * from './wi-tabs';
 export * from './wi-tag';
+export * from './wi-tag-group';
 export * from './wi-textarea';

@@ -22,6 +22,12 @@ export class WiButtonGroup extends LitElement implements WiButtonGroupProps {
   @property({ type: String }) label?: string;
   @property({ type: Boolean, reflect: true }) required: boolean =
     WiButtonGroupDefaults.required;
+  @property({ type: String, reflect: true }) layout: NonNullable<WiButtonGroupProps['layout']> = WiButtonGroupDefaults.layout;
+  @property({ type: String, reflect: true }) columns: NonNullable<WiButtonGroupProps['columns']> = WiButtonGroupDefaults.columns;
+  @property({ type: String, reflect: true, attribute: 'align-items' }) alignItems: NonNullable<WiButtonGroupProps['alignItems']> = WiButtonGroupDefaults.alignItems;
+  @property({ type: String, reflect: true, attribute: 'justify-content' }) justifyContent: NonNullable<WiButtonGroupProps['justifyContent']> = WiButtonGroupDefaults.justifyContent;
+  @property({ type: String, reflect: true, attribute: 'justify-items' }) justifyItems: NonNullable<WiButtonGroupProps['justifyItems']> = WiButtonGroupDefaults.justifyItems;
+  @property({ type: Boolean, reflect: true, attribute: 'full-width' }) fullWidth = WiButtonGroupDefaults.fullWidth;
   @property({ type: Boolean, reflect: true }) inline: boolean =
     WiButtonGroupDefaults.inline;
   @property({ type: String, reflect: true }) gap: NonNullable<
@@ -30,9 +36,6 @@ export class WiButtonGroup extends LitElement implements WiButtonGroupProps {
   @property({ type: String, reflect: true }) direction: NonNullable<
     WiButtonGroupProps['direction']
   > = WiButtonGroupDefaults.direction;
-  @property({ type: String, reflect: true }) justify: NonNullable<
-    WiButtonGroupProps['justify']
-  > = WiButtonGroupDefaults.justify;
   @property({ type: String, reflect: true }) wrap: NonNullable<
     WiButtonGroupProps['wrap']
   > = WiButtonGroupDefaults.wrap;
@@ -48,10 +51,15 @@ export class WiButtonGroup extends LitElement implements WiButtonGroupProps {
       {
         label: this.label,
         required: this.required,
+        layout: this.layout,
+        columns: this.columns,
+        alignItems: this.alignItems,
+        justifyContent: this.justifyContent,
+        justifyItems: this.justifyItems,
+        fullWidth: this.fullWidth,
         inline: this.inline,
         gap: this.gap,
         direction: this.direction,
-        justify: this.justify,
         wrap: this.wrap,
         items: this.items,
         itemsProps: this.itemsProps,
@@ -72,14 +80,19 @@ export class WiButtonGroup extends LitElement implements WiButtonGroupProps {
         class=${groupClasses}
         .label=${props.label}
         .required=${props.required}
+        .layout=${props.whole ? 'flex' : props.layout}
+        .columns=${props.columns}
+        .alignItems=${props.alignItems}
+        .justifyContent=${props.justifyContent}
+        .justifyItems=${props.justifyItems}
+        .fullWidth=${props.fullWidth}
         .inline=${props.inline}
         .gap=${props.gap}
-        .direction=${props.direction}
-        .justify=${props.justify}
-        .wrap=${props.wrap}
+        .direction=${props.whole ? 'row' : props.direction}
+        .wrap=${props.whole ? 'nowrap' : props.wrap}
         part="group"
       >
-        <slot>${props.items.map((item, index) => this.renderItem(item, index, props))}</slot>
+        ${props.items.map((item, index) => this.renderItem(item, index, props))}<slot></slot>
       </wi-group>
     `;
   }

@@ -45,21 +45,24 @@ const preview: Preview = {
 
     options: {
       storySort: {
+        includeNames: true,
         order: [
           'Components',
           [
             'General',
-            ['Overview', 'wi-icon', 'wi-button', 'wi-button-group'],
+            ['Overview', 'wi-icon', ['Docs', 'README', 'AGENTS', '*'], 'wi-button', ['Docs', 'README', 'AGENTS', '*'], 'wi-button-group', ['Docs', 'README', 'AGENTS', '*'], '*', ['Docs', 'README', 'AGENTS', '*']],
             'Layout',
-            ['Overview', 'wi-group'],
+            ['Overview', 'wi-group', ['Docs', 'README', 'AGENTS', '*'], '*', ['Docs', 'README', 'AGENTS', '*']],
             'Navigation',
-            ['Overview'],
+            ['Overview', '*', ['Docs', 'README', 'AGENTS', '*']],
             'Data Input',
-            ['Overview', 'wi-radio', 'wi-radio-group'],
+            ['Overview', 'wi-radio', ['Docs', 'README', 'AGENTS', '*'], 'wi-radio-group', ['Docs', 'README', 'AGENTS', '*'], '*', ['Docs', 'README', 'AGENTS', '*']],
             'Data Display',
-            ['Overview'],
+            ['Overview', '*', ['Docs', 'README', 'AGENTS', '*']],
             'Feedback',
-            ['Overview'],
+            ['Overview', '*', ['Docs', 'README', 'AGENTS', '*']],
+            '*',
+            ['*', ['Docs', 'README', 'AGENTS', '*']],
           ],
         ],
       },

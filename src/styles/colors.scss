@@ -118,6 +118,8 @@ $color-green: $green-50;
 
 @mixin light {
   color-scheme: light;
+  --color-border: var(--color-minor-60);
+  --color-border-muted: var(--color-minor-80);
 
   --color-white: #{$color-white};
   --color-whitest: #{$color-whitest};
@@ -235,6 +237,8 @@ $color-green: $green-50;
 
 @mixin dark {
   color-scheme: dark;
+  --color-border: var(--color-minor-60);
+  --color-border-muted: var(--color-minor-80);
 
   --color-white: #{$color-black};
   --color-whitest: #{$color-blackest};

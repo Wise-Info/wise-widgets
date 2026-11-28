@@ -28,111 +28,218 @@
       "import": "./dist/wise-widgets.js"
     },
     "./styles": "./dist/wise-widgets.css",
-    "./wi-aside": "./dist/components/wi-aside/wi-aside.js",
-    "./wi-breadcrumb": "./dist/components/wi-breadcrumb/wi-breadcrumb.js",
-    "./wi-button": "./dist/components/wi-button/wi-button.js",
-    "./wi-button-group": "./dist/components/wi-button-group/wi-button-group.js",
-    "./wi-card": "./dist/components/wi-card/wi-card.js",
-    "./wi-checkbox": "./dist/components/wi-checkbox/wi-checkbox.js",
-    "./wi-checkbox-group": "./dist/components/wi-checkbox-group/wi-checkbox-group.js",
-    "./wi-code": "./dist/components/wi-code/wi-code.js",
-    "./wi-column": "./dist/components/wi-column/wi-column.js",
-    "./wi-dialog": "./dist/components/wi-dialog/wi-dialog.js",
-    "./wi-divider": "./dist/components/wi-divider/wi-divider.js",
-    "./wi-flex": "./dist/components/wi-flex/wi-flex.js",
-    "./wi-grid": "./dist/components/wi-grid/wi-grid.js",
-    "./wi-group": "./dist/components/wi-group/wi-group.js",
-    "./wi-header": "./dist/components/wi-header/wi-header.js",
-    "./wi-heading": "./dist/components/wi-heading/wi-heading.js",
-    "./wi-icon": "./dist/components/wi-icon/wi-icon.js",
-    "./wi-input": "./dist/components/wi-input/wi-input.js",
-    "./wi-key-value": "./dist/components/wi-key-value/wi-key-value.js",
-    "./wi-list": "./dist/components/wi-list/wi-list.js",
-    "./wi-modal": "./dist/components/wi-modal/wi-modal.js",
-    "./wi-notification": "./dist/components/wi-notification/wi-notification.js",
-    "./wi-pagination": "./dist/components/wi-pagination/wi-pagination.js",
-    "./wi-panel": "./dist/components/wi-panel/wi-panel.js",
-    "./wi-paragraph": "./dist/components/wi-paragraph/wi-paragraph.js",
-    "./wi-radio": "./dist/components/wi-radio/wi-radio.js",
-    "./wi-radio-group": "./dist/components/wi-radio-group/wi-radio-group.js",
-    "./wi-router": "./dist/components/wi-router/wi-router.js",
-    "./wi-switch": "./dist/components/wi-switch/wi-switch.js",
-    "./wi-table": "./dist/components/wi-table/wi-table.js",
-    "./wi-tabs": "./dist/components/wi-tabs/wi-tabs.js",
-    "./wi-tag": "./dist/components/wi-tag/wi-tag.js",
-    "./wi-tag-group": "./dist/components/wi-tag/wi-tag-group.js",
-    "./wi-textarea": "./dist/components/wi-textarea/wi-textarea.js"
+    "./wi-aside": {
+      "types": "./dist/components/wi-aside/index.d.ts",
+      "import": "./dist/components/wi-aside/wi-aside.js"
+    },
+    "./wi-breadcrumb": {
+      "types": "./dist/components/wi-breadcrumb/index.d.ts",
+      "import": "./dist/components/wi-breadcrumb/wi-breadcrumb.js"
+    },
+    "./wi-button": {
+      "types": "./dist/components/wi-button/index.d.ts",
+      "import": "./dist/components/wi-button/wi-button.js"
+    },
+    "./wi-button-group": {
+      "types": "./dist/components/wi-button-group/index.d.ts",
+      "import": "./dist/components/wi-button-group/wi-button-group.js"
+    },
+    "./wi-card": {
+      "types": "./dist/components/wi-card/index.d.ts",
+      "import": "./dist/components/wi-card/wi-card.js"
+    },
+    "./wi-checkbox": {
+      "types": "./dist/components/wi-checkbox/index.d.ts",
+      "import": "./dist/components/wi-checkbox/wi-checkbox.js"
+    },
+    "./wi-checkbox-group": {
+      "types": "./dist/components/wi-checkbox-group/index.d.ts",
+      "import": "./dist/components/wi-checkbox-group/wi-checkbox-group.js"
+    },
+    "./wi-code": {
+      "types": "./dist/components/wi-code/index.d.ts",
+      "import": "./dist/components/wi-code/wi-code.js"
+    },
+    "./wi-column": {
+      "types": "./dist/components/wi-column/index.d.ts",
+      "import": "./dist/components/wi-column/wi-column.js"
+    },
+    "./wi-dialog": {
+      "types": "./dist/components/wi-dialog/index.d.ts",
+      "import": "./dist/components/wi-dialog/wi-dialog.js"
+    },
+    "./wi-divider": {
+      "types": "./dist/components/wi-divider/index.d.ts",
+      "import": "./dist/components/wi-divider/wi-divider.js"
+    },
+    "./wi-flex": {
+      "types": "./dist/components/wi-flex/index.d.ts",
+      "import": "./dist/components/wi-flex/wi-flex.js"
+    },
+    "./wi-grid": {
+      "types": "./dist/components/wi-grid/index.d.ts",
+      "import": "./dist/components/wi-grid/wi-grid.js"
+    },
+    "./wi-group": {
+      "types": "./dist/components/wi-group/index.d.ts",
+      "import": "./dist/components/wi-group/wi-group.js"
+    },
+    "./wi-header": {
+      "types": "./dist/components/wi-header/index.d.ts",
+      "import": "./dist/components/wi-header/wi-header.js"
+    },
+    "./wi-heading": {
+      "types": "./dist/components/wi-heading/index.d.ts",
+      "import": "./dist/components/wi-heading/wi-heading.js"
+    },
+    "./wi-icon": {
+      "types": "./dist/components/wi-icon/index.d.ts",
+      "import": "./dist/components/wi-icon/wi-icon.js"
+    },
+    "./wi-input": {
+      "types": "./dist/components/wi-input/index.d.ts",
+      "import": "./dist/components/wi-input/wi-input.js"
+    },
+    "./wi-key-value": {
+      "types": "./dist/components/wi-key-value/index.d.ts",
+      "import": "./dist/components/wi-key-value/wi-key-value.js"
+    },
+    "./wi-list": {
+      "types": "./dist/components/wi-list/index.d.ts",
+      "import": "./dist/components/wi-list/wi-list.js"
+    },
+    "./wi-modal": {
+      "types": "./dist/components/wi-modal/index.d.ts",
+      "import": "./dist/components/wi-modal/wi-modal.js"
+    },
+    "./wi-notification": {
+      "types": "./dist/components/wi-notification/index.d.ts",
+      "import": "./dist/components/wi-notification/wi-notification.js"
+    },
+    "./wi-pagination": {
+      "types": "./dist/components/wi-pagination/index.d.ts",
+      "import": "./dist/components/wi-pagination/wi-pagination.js"
+    },
+    "./wi-panel": {
+      "types": "./dist/components/wi-panel/index.d.ts",
+      "import": "./dist/components/wi-panel/wi-panel.js"
+    },
+    "./wi-paragraph": {
+      "types": "./dist/components/wi-paragraph/index.d.ts",
+      "import": "./dist/components/wi-paragraph/wi-paragraph.js"
+    },
+    "./wi-radio": {
+      "types": "./dist/components/wi-radio/index.d.ts",
+      "import": "./dist/components/wi-radio/wi-radio.js"
+    },
+    "./wi-radio-group": {
+      "types": "./dist/components/wi-radio-group/index.d.ts",
+      "import": "./dist/components/wi-radio-group/wi-radio-group.js"
+    },
+    "./wi-router": {
+      "types": "./dist/components/wi-router/index.d.ts",
+      "import": "./dist/components/wi-router/wi-router.js"
+    },
+    "./wi-switch": {
+      "types": "./dist/components/wi-switch/index.d.ts",
+      "import": "./dist/components/wi-switch/wi-switch.js"
+    },
+    "./wi-table": {
+      "types": "./dist/components/wi-table/index.d.ts",
+      "import": "./dist/components/wi-table/wi-table.js"
+    },
+    "./wi-tabs": {
+      "types": "./dist/components/wi-tabs/index.d.ts",
+      "import": "./dist/components/wi-tabs/wi-tabs.js"
+    },
+    "./wi-tag": {
+      "types": "./dist/components/wi-tag/index.d.ts",
+      "import": "./dist/components/wi-tag/wi-tag.js"
+    },
+    "./wi-tag-group": {
+      "types": "./dist/components/wi-tag-group/index.d.ts",
+      "import": "./dist/components/wi-tag-group/wi-tag-group.js"
+    },
+    "./wi-textarea": {
+      "types": "./dist/components/wi-textarea/index.d.ts",
+      "import": "./dist/components/wi-textarea/wi-textarea.js"
+    }
   },
   "files": [
     "dist",
     "custom-elements.json"
   ],
   "scripts": {
-    "dev": "vite --config vite.config.docs.ts",
-    "storybook": "storybook dev -p 4400",
-    "build": "tsc && vite build --config vite.config.ts && vite build --config vite.config.modules.ts",
+    "dev": "vite --config vite.config.docs.ts --host 0.0.0.0",
+    "storybook": "storybook dev -p 4400 --host 0.0.0.0",
+    "dev:super": "concurrently --kill-others --names docs,storybook --prefix-colors cyan,magenta \"npm run dev\" \"npm run storybook\"",
+    "build": "npm run check:component-docs && tsc && vite build --config vite.config.ts && vite build --config vite.config.modules.ts && tsc -p tsconfig.build-types.json && node scripts/build-component-artifacts.mjs",
     "build:docs": "tsc && vite build --config vite.config.docs.ts",
     "build:storybook": "storybook build",
     "mcp:browser": "playwright-mcp --headless",
     "typecheck": "tsc --noEmit --skipLibCheck --project tsconfig.json",
+    "preBiome": "biome lint --config-path=biome.hard.json --only=lint/style/noExcessiveLinesPerFile .",
     "biome": "biome check --write .",
-    "eslint": "eslint . --fix",
-    "prettier": "prettier --write \"**/*.{html,scss,yaml,yml,md}\"",
     "lit-analyzer": "lit-analyzer \"src/**/*.ts\"",
-    "check:all": "npm run typecheck && npm run biome && npm run prettier && npm run lit-analyzer",
+    "check:all": "npm run typecheck && npm run biome && npm run lit-analyzer",
     "test": "vitest",
-    "test:storybook": "test-storybook"
+    "test:storybook": "test-storybook",
+    "tokens:build": "node tokens/scripts/build-tokens.mjs",
+    "prestorybook": "node scripts/generate-storybook-component-docs.mjs",
+    "prebuild:storybook": "node scripts/generate-storybook-component-docs.mjs",
+    "check:component-docs": "node scripts/component-docs.mjs check"
   },
   "dependencies": {
-    "@ibm/plex-mono": "^1.1.0",
+    "@ibm/plex-mono": "^2.5.0",
     "@ibm/plex-sans": "^1.1.0",
     "@ibm/plex-serif": "^2.0.0",
-    "colorjs.io": "^0.6.1",
-    "lit": "^3.3.2",
+    "colorjs.io": "^0.7.1",
+    "lit": "^3.3.3",
     "normalize.css": "^8.0.1",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.6",
-    "@chromatic-com/storybook": "^5.2.1",
+    "@biomejs/biome": "^2.6.9",
+    "@chromatic-com/storybook": "^5.6.0",
     "@custom-elements-manifest/analyzer": "^0.11.0",
-    "@eslint/css": "^0.14.1",
-    "@eslint/js": "^10.0.1",
-    "@eslint/json": "^1.0.1",
-    "@eslint/markdown": "^7.5.1",
-    "@playwright/mcp": "^0.0.73",
-    "@storybook/addon-a11y": "^10.4.0",
-    "@storybook/addon-docs": "^10.4.0",
-    "@storybook/addon-mcp": "^0.6.0",
-    "@storybook/addon-vitest": "^10.4.0",
-    "@storybook/test-runner": "^0.24.4",
-    "@storybook/web-components-vite": "^10.4.0",
-    "@testing-library/dom": "^10.4.1",
-    "@tsconfig/bun": "^1.0.10",
+    "@playwright/mcp": "^0.0.86",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-docs": "^10.6.9",
+    "@storybook/addon-mcp": "^10.6.9",
+    "@storybook/addon-vitest": "^10.6.9",
+    "@storybook/test-runner": "^0.26.1",
+    "@storybook/web-components-vite": "^10.6.9",
+    "@testing-library/dom": "^10.4.2",
+    "@tsconfig/bun": "^1.0.12",
     "@types/jest": "^30.0.0",
-    "@types/jest-image-snapshot": "^6.4.1",
-    "@types/node": "^25.3.4",
-    "@types/react": "^19.2.14",
-    "@vitest/browser-playwright": "4.0.18",
-    "@vitest/coverage-v8": "4.0.18",
-    "eslint": "^10.0.2",
-    "eslint-plugin-lit": "^2.2.1",
-    "eslint-plugin-storybook": "^10.4.0",
-    "eslint-plugin-wc": "^3.1.0",
-    "globals": "^17.4.0",
-    "jest-image-snapshot": "^6.5.1",
-    "jiti": "^2.6.1",
+    "@types/jest-image-snapshot": "^6.4.2",
+    "@types/node": "^26.6.11",
+    "@types/prismjs": "^1.26.6",
+    "@types/react": "^19.3.3",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "concurrently": "^10.0.7",
+    "jest-image-snapshot": "^6.5.2",
+    "jiti": "^2.7.0",
     "lit-analyzer": "^2.0.3",
-    "playwright": "^1.58.2",
-    "prettier": "^3.8.1",
-    "rollup": "^4.59.0",
-    "sass-embedded": "^1.97.3",
-    "storybook": "^10.4.0",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.56.1",
-    "vite": "^7.3.1",
-    "vitest": "^4.0.18",
+    "playwright": "^1.65.1",
+    "prismjs": "^1.30.0",
+    "rollup": "^4.68.9",
+    "sass-embedded": "^1.108.2",
+    "storybook": "^10.6.9",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
     "web-component-analyzer": "^2.0.0"
   },
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "peerDependencies": {
+    "prismjs": "^1.30.0"
+  },
+  "peerDependenciesMeta": {
+    "prismjs": {
+      "optional": true
+    }
+  }
 }

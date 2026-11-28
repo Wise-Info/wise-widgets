@@ -66,6 +66,32 @@ describe('wi-divider', () => {
     expect(root).toBeTruthy();
   });
 
+  test('uses theme border widths for both orientations', async () => {
+    const el = document.createElement('wi-divider');
+    el.thickness = 'heavy';
+    el.style.setProperty('--border-width-heavy', '5px');
+    document.body.append(el);
+    await el.updateComplete;
+    const line = el.shadowRoot!.querySelector<HTMLElement>('.wi-divider__line')!;
+    expect(getComputedStyle(line).borderTopWidth).toBe('5px');
+    el.direction = 'vertical';
+    await el.updateComplete;
+    expect(getComputedStyle(line).borderLeftWidth).toBe('5px');
+  });
+
+  test('normal and muted use their respective inherited border colors', async () => {
+    const el = document.createElement('wi-divider');
+    el.style.setProperty('--color-border', 'rgb(1, 2, 3)');
+    el.style.setProperty('--color-border-muted', 'rgb(4, 5, 6)');
+    document.body.append(el);
+    await el.updateComplete;
+    const line = el.shadowRoot!.querySelector<HTMLElement>('.wi-divider__line')!;
+    expect(getComputedStyle(line).borderTopColor).toBe('rgb(1, 2, 3)');
+    el.usage = 'muted';
+    await el.updateComplete;
+    expect(getComputedStyle(line).borderTopColor).toBe('rgb(4, 5, 6)');
+  });
+
   test('applies spacing via reflected attribute', async () => {
     const el = document.createElement('wi-divider') as WiDivider;
     el.spacing = '3';
@@ -81,6 +107,17 @@ describe('wi-divider', () => {
     expect(result.issues).toHaveLength(1);
     expect(result.issues[0].prop).toBe('direction');
     expect(result.issues[0].expected).toContain('horizontal');
+  });
+
+  test('invalid direction still renders a visible horizontal line', async () => {
+    const el = document.createElement('wi-divider');
+    el.setAttribute('direction', 'diagonal');
+    document.body.append(el);
+    await el.updateComplete;
+
+    const line = el.shadowRoot?.querySelector<HTMLElement>('.wi-divider__line');
+    expect(line).toBeTruthy();
+    expect(getComputedStyle(line!).borderTopStyle).toBe('solid');
   });
 
   test('invalid spacing falls back to default', () => {

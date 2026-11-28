@@ -9,6 +9,10 @@
   vertical-align: middle;
 }
 
+:host([full-width]) {
+  width: 100%;
+}
+
 :host([inline]) {
   display: inline-flex;
 }
@@ -45,10 +49,6 @@
 .wi-checkbox-group--disabled,
 .wi-checkbox-group--readonly {
   cursor: not-allowed;
-}
-
-.wi-checkbox-group--button::part(inner) {
-  align-items: center;
 }
 
 .wi-checkbox-group--whole::part(inner) {

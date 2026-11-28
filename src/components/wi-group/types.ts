@@ -1,17 +1,9 @@
-import { CommonGapEnums } from '#types';
+import { WiLayoutValues } from '../layout/types';
 
 export const WiGroupPropEnum = {
-  gap: CommonGapEnums,
-  direction: ['row', 'row-reverse', 'column', 'column-reverse'] as const,
-  justify: [
-    'start',
-    'end',
-    'center',
-    'space-between',
-    'space-around',
-    'space-evenly',
-  ] as const,
-  wrap: ['nowrap', 'wrap', 'wrap-reverse'] as const,
+  ...WiLayoutValues,
+  alignItems: WiLayoutValues.align,
+  justifyContent: WiLayoutValues.justify,
   itemKind: ['text', 'icon', 'button', 'radio'] as const,
 } as const;
 
@@ -35,21 +27,31 @@ export type WiGroupItem =
 
 export interface WiGroupProps {
   label?: string;
+  layout?: (typeof WiLayoutValues.layout)[number];
+  columns?: (typeof WiLayoutValues.columns)[number];
   required?: boolean;
   inline?: boolean;
   gap?: WiGroupGap;
   direction?: WiGroupDirection;
-  justify?: WiGroupJustify;
+  alignItems?: (typeof WiLayoutValues.align)[number];
+  justifyContent?: WiGroupJustify;
+  justifyItems?: (typeof WiLayoutValues.justifyItems)[number];
+  fullWidth?: boolean;
   wrap?: WiGroupWrap;
   items?: WiGroupItem[];
 }
 
 export const WiGroupDefaults = {
+  layout: 'flex',
+  columns: '1',
   required: false,
   inline: false,
-  gap: '1',
+  gap: '2',
   direction: 'row',
-  justify: 'start',
-  wrap: 'wrap',
+  alignItems: 'stretch',
+  justifyContent: 'start',
+  justifyItems: 'stretch',
+  fullWidth: false,
+  wrap: 'nowrap',
   items: [],
 } as const satisfies Required<Omit<WiGroupProps, 'label'>>;

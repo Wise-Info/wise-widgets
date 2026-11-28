@@ -1,6 +1,7 @@
 import { html, LitElement } from 'lit';
 import { customElement, property, query } from 'lit/decorators.js';
 
+import logoUrl from '../../.storybook/public/logo.svg';
 import { pagesByCategory } from '../pages/index.js';
 
 /**
@@ -39,19 +40,12 @@ export class DocsNav extends LitElement {
           class="docs-brand"
           href="#/colors"
           aria-label="Wise Widgets — home">
-          <svg
-            class="docs-brand__mark"
-            viewBox="0 0 64 64"
-            aria-hidden="true"
-            focusable="false">
-            <path
-              fill="currentColor"
-              d="M31 4l-6 16a8 8 0 0 1-5 5l-16 6a1.4 1.1 0 0 0 0 2l16 6a8 8 0 0 1 5 5l6 16a1.1 1.4 0 0 0 2 0l6-16a8 8 0 0 1 5-5l16-6a1.4 1.1 0 0 0 0-2l-16-6a8 8 0 0 1-5-5l-6-16a1.1 1.4 0 0 0-2 0z" />
-          </svg>
-          <span class="docs-brand__text">
-            <span class="docs-brand__title">Wise Widgets</span>
-            <span class="docs-brand__subtitle">Component showcase</span>
-          </span>
+          <img
+            class="docs-brand__logo"
+            src=${logoUrl}
+            alt=""
+            width="200"
+            height="32" />
         </a>
 
         <select

@@ -45,3 +45,18 @@ describe('wi-group', () => {
     expect(getComputedStyle(outer).gap).not.toBe('0px');
   });
 });
+
+test('required group exposes a description associated with its semantic group', async () => {
+  const group = document.createElement('wi-group');
+  group.label = 'Choices';
+  group.required = true;
+  document.body.append(group);
+  await group.updateComplete;
+  const semantic = group.shadowRoot!.querySelector('[role="group"]')!;
+  const descriptionId = semantic.getAttribute('aria-describedby');
+  expect(descriptionId).toBeTruthy();
+  expect(group.shadowRoot!.getElementById(descriptionId!)?.textContent?.trim()).toBe('Required');
+  group.required = false;
+  await group.updateComplete;
+  expect(semantic.hasAttribute('aria-describedby')).toBe(false);
+});

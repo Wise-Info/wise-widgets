@@ -1,6 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
 import { customElement, property, query, state } from 'lit/decorators.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+import '../../src/components/wi-code/wi-code.js';
 
 import type { DocExample } from '../pages/types.js';
 import { formatEventDetail, WI_EVENT_TYPES } from './wi-events.js';
@@ -8,14 +9,6 @@ import { formatEventDetail, WI_EVENT_TYPES } from './wi-events.js';
 type LogEntry = { time: string; type: string; detail: string };
 
 const MAX_LOG_ENTRIES = 8;
-
-/** Instance counter for unique tab/tabpanel ids (ARIA references). */
-let instanceCount = 0;
-
-function nextUid(): string {
-  instanceCount += 1;
-  return `docs-example-${instanceCount}`;
-}
 
 /**
  * Strips the shared leading indentation of a template literal so the snippet in
@@ -56,17 +49,12 @@ export class DocsExample extends LitElement {
 
   @query('.docs-demo__canvas') private canvas?: HTMLElement;
 
-  @state() private tab: 'html' | 'json' = 'html';
+  @state() private tab: 'html' | 'react' | 'vue' | 'json' = 'html';
   @state() private logs: LogEntry[] = [];
-  @state() private copied = false;
-
-  /** Unique id prefix so ARIA tab/tabpanel references never collide. */
-  private readonly uid = nextUid();
 
   /** The example currently mounted in the demo box. */
   private mountedExample?: DocExample;
   private attached?: { canvas: HTMLElement; types: readonly string[] };
-  private copyTimer?: ReturnType<typeof setTimeout>;
 
   /** Normalized markup: single source for both the demo and the code tab. */
   private get source(): string {
@@ -120,7 +108,6 @@ export class DocsExample extends LitElement {
 
   override disconnectedCallback(): void {
     this.detachLog();
-    if (this.copyTimer !== undefined) clearTimeout(this.copyTimer);
     super.disconnectedCallback();
   }
 
@@ -143,31 +130,18 @@ export class DocsExample extends LitElement {
     this.attached = undefined;
   }
 
-  private selectTab(tab: 'html' | 'json'): void {
+  private selectTab(tab: 'html' | 'react' | 'vue' | 'json'): void {
     this.tab = tab;
-    this.copied = false;
-  }
-
-  private async copySource(): Promise<void> {
-    const text = this.tab === 'json' ? this.jsonSource : this.source;
-    try {
-      await navigator.clipboard.writeText(text);
-      this.copied = true;
-    } catch {
-      this.copied = false;
-      return;
-    }
-    if (this.copyTimer !== undefined) clearTimeout(this.copyTimer);
-    this.copyTimer = setTimeout(() => {
-      if (this.isConnected) this.copied = false;
-    }, 1200);
   }
 
   override render() {
     const example = this.example;
     if (!example) return nothing;
 
-    const showJson = this.tab === 'json' && this.hasJson;
+    const source = this.tab === 'json' ? this.jsonSource : this.tab === 'html'
+      ? dedent(example.sources?.html ?? this.source)
+      : dedent(example.sources?.[this.tab] ?? '');
+    const language = this.tab === 'json' ? 'json' : this.tab === 'react' ? 'jsx' : 'html';
 
     return html`
       <section class="docs-example">
@@ -191,54 +165,40 @@ export class DocsExample extends LitElement {
           <div class="docs-demo__canvas">${unsafeHTML(this.source)}</div>
         </div>
 
-        <div class="docs-code">
-          <div class="docs-code__tabs">
-            <div
-              class="docs-code__tablist"
-              role="tablist"
-              aria-label="Example source">
-              <button
-                type="button"
-                role="tab"
-                id="${this.uid}-tab-html"
-                class="docs-code__tab"
-                aria-selected=${this.tab === 'html'}
-                aria-controls="${this.uid}-panel"
-                @click=${() => this.selectTab('html')}>
-                HTML
-              </button>
-              ${
-                this.hasJson
-                  ? html`<button
-                    type="button"
-                    role="tab"
-                    id="${this.uid}-tab-json"
-                    class="docs-code__tab"
-                    aria-selected=${this.tab === 'json'}
-                    aria-controls="${this.uid}-panel"
-                    @click=${() => this.selectTab('json')}>
-                    Agent JSON
-                  </button>`
-                  : nothing
-              }
-            </div>
+        <wi-code
+          class="docs-code"
+          .code=${source}
+          .showLanguage=${false}
+          language=${language}>
+          <div
+            slot="actions"
+            class="docs-code__languages"
+            role="group"
+            aria-label="Example source">
             <button
               type="button"
-              class="docs-code__copy"
-              @click=${() => {
-                void this.copySource();
-              }}>
-              ${this.copied ? 'Copied' : 'Copy'}
+              class="docs-code__tab"
+              aria-pressed=${this.tab === 'html'}
+              @click=${() => this.selectTab('html')}>
+              HTML
             </button>
+            ${(['react', 'vue'] as const).map((tab) => example.sources?.[tab]
+              ? html`<button type="button" class="docs-code__tab"
+                  aria-pressed=${this.tab === tab} @click=${() => this.selectTab(tab)}>${tab === 'react' ? 'React' : 'Vue'}</button>`
+              : nothing)}
+            ${
+              this.hasJson
+                ? html`<button
+                  type="button"
+                  class="docs-code__tab"
+                  aria-pressed=${this.tab === 'json'}
+                  @click=${() => this.selectTab('json')}>
+                  Agent JSON
+                </button>`
+                : nothing
+            }
           </div>
-          <pre
-            class="docs-code__pre"
-            id="${this.uid}-panel"
-            role="tabpanel"
-            aria-labelledby="${this.uid}-tab-${this.tab}"
-            ><code>${showJson ? this.jsonSource : this.source}</code></pre
-          >
-        </div>
+        </wi-code>
 
         ${this.renderLog()}
       </section>

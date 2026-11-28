@@ -13,7 +13,9 @@ export const wiDividerPage: DocPage = {
   status: 'stable',
   summary:
     'A visual separator line with an optional label. Use to divide content ' +
-    'sections or items. For flex-based spacing, use wi-flex or wi-group instead.',
+    'sections or items. For flex-based spacing, use wi-flex or wi-group instead. ' +
+    'Examples use package imports with a bundler. In Vue, configure the template ' +
+    'compiler to treat tags starting with wi- as custom elements.',
   examples: [
     {
       title: 'Horizontal (default)',
@@ -51,7 +53,7 @@ export const wiDividerPage: DocPage = {
       description:
         '<code>lineStyle</code>: <code>solid</code>, <code>dashed</code>, <code>dotted</code>.',
       html: `
-        <div class="docs-col">
+        <div class="docs-col docs-col--stretch">
           <wi-divider line-style="solid"></wi-divider>
           <wi-divider line-style="dashed"></wi-divider>
           <wi-divider line-style="dotted"></wi-divider>
@@ -60,12 +62,26 @@ export const wiDividerPage: DocPage = {
       json: { component: 'wi-divider', lineStyle: 'dashed' },
     },
     {
+      title: 'Line thickness',
+      description:
+        '<code>thickness</code>: <code>thin</code> (default), <code>bold</code>, ' +
+        '<code>heavy</code>. The widths follow the global border tokens.',
+      html: `
+        <div class="docs-col docs-col--stretch">
+          <wi-divider thickness="thin" label="thin"></wi-divider>
+          <wi-divider thickness="bold" label="bold"></wi-divider>
+          <wi-divider thickness="heavy" label="heavy"></wi-divider>
+        </div>
+      `,
+      json: { component: 'wi-divider', thickness: 'bold' },
+    },
+    {
       title: 'Label positions',
       description:
         '<code>labelPosition</code>: <code>start</code>, <code>center</code> (default), ' +
         '<code>end</code>. Only applies when <code>label</code> is non-empty.',
       html: `
-        <div class="docs-col">
+        <div class="docs-col docs-col--stretch">
           <wi-divider label="Start" label-position="start"></wi-divider>
           <wi-divider label="Center" label-position="center"></wi-divider>
           <wi-divider label="End" label-position="end"></wi-divider>
@@ -79,7 +95,7 @@ export const wiDividerPage: DocPage = {
         '<code>spacing</code>: <code>0</code>–<code>4</code>, controls the vertical ' +
         'margin around the line.',
       html: `
-        <div class="docs-col">
+        <div class="docs-col docs-col--stretch">
           <p>spacing=0</p>
           <wi-divider spacing="0"></wi-divider>
           <p>spacing=1</p>
@@ -100,7 +116,7 @@ export const wiDividerPage: DocPage = {
         '<code>usage</code>: <code>normal</code>, <code>muted</code>, <code>safe</code>, ' +
         '<code>notice</code>, <code>caution</code>, <code>danger</code>. Changes the line color.',
       html: `
-        <div class="docs-col">
+        <div class="docs-col docs-col--stretch">
           <wi-divider usage="normal" label="normal"></wi-divider>
           <wi-divider usage="muted" label="muted"></wi-divider>
           <wi-divider usage="safe" label="safe"></wi-divider>
@@ -161,3 +177,29 @@ export const wiDividerPage: DocPage = {
 };
 
 export default wiDividerPage;
+// These examples use attributes only, except for the final fallback demo. Keep
+// framework snippets derived from the same markup as the live preview.
+function dividerSources(markup: string, invalid: boolean) {
+  const html = markup.trim().replace(/^ {8}/gm, '')
+    .replace(/class="docs-col docs-col--stretch"/g, 'style="display: flex; flex-direction: column; align-items: stretch; gap: 16px;"');
+  const imports = `import 'wise-widgets/styles';\nimport 'wise-widgets/wi-divider';${html.includes('<wi-button') ? "\nimport 'wise-widgets/wi-button';" : ''}`;
+  const setup = `const divider = document.getElementById('fallback-divider');\n  divider.direction = 'diagonal';\n  divider.spacing = '999';`;
+  const jsx = html.replace(/style="([^"]*)"/g, (_match, styles: string) => {
+    const properties = styles.split(';').map((part) => part.trim()).filter(Boolean).map((part) => {
+      const colon = part.indexOf(':');
+      const key = part.slice(0, colon).trim().replace(/-([a-z])/g, (_: string, letter: string) => letter.toUpperCase());
+      return `${key}: ${JSON.stringify(part.slice(colon + 1).trim())}`;
+    });
+    return `style={{ ${properties.join(', ')} }}`;
+  });
+  const htmlCode = `${html}\n\n<script type="module">\n  // Requires a bundler that resolves package imports and CSS.\n  ${imports.replace(/\n/g, '\n  ')}${invalid ? `\n  ${setup}` : ''}\n</script>`;
+  const reactSetup = invalid ? `\n  useEffect(() => {\n    ${setup.replace(/\n/g, '\n    ')}\n  }, []);\n` : '';
+  const react = `${invalid ? "import { useEffect } from 'react';\n" : ''}${imports}\n\nexport default function Example() {${reactSetup}\n  return (\n    <>\n${jsx.split('\n').map((line) => `      ${line}`).join('\n')}\n    </>\n  );\n}`;
+  const vueSetup = invalid ? `\nonMounted(() => {\n  ${setup}\n});` : '';
+  const vue = `<script setup>\n${invalid ? "import { onMounted } from 'vue';\n" : ''}${imports}${vueSetup}\n</script>\n\n<template>\n${html.split('\n').map((line) => `  ${line}`).join('\n')}\n</template>`;
+  return { html: htmlCode, react, vue };
+}
+
+for (const example of wiDividerPage.examples) {
+  example.sources = dividerSources(example.html, example.title === 'Invalid input fallbacks');
+}

@@ -11,7 +11,12 @@ export const wiButtonGroupSchema = {
     inline: wiGroupSchema.properties.inline,
     gap: wiGroupSchema.properties.gap,
     direction: wiGroupSchema.properties.direction,
-    justify: wiGroupSchema.properties.justify,
+    layout: wiGroupSchema.properties.layout,
+    columns: wiGroupSchema.properties.columns,
+    alignItems: wiGroupSchema.properties.alignItems,
+    justifyContent: wiGroupSchema.properties.justifyContent,
+    justifyItems: wiGroupSchema.properties.justifyItems,
+    fullWidth: wiGroupSchema.properties.fullWidth,
     wrap: wiGroupSchema.properties.wrap,
     items: {
       type: 'array',

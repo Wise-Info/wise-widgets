@@ -15,7 +15,7 @@ const PLAN_ITEMS = [
 /**
  * Data Input → wi-radio-group.
  *
- * Derived from src/components/wi-radio-group/README.md. `items`, `itemsProps`,
+ * Derived from src/components/wi-radio-group/README.md. `options`, `optionsProps`,
  * `value` and `button` are property-only, so those demos use `setup` and show
  * the payload in the "Agent JSON" tab.
  */
@@ -25,13 +25,13 @@ export const wiRadioGroupPage: DocPage = {
   category: 'Data Input',
   status: 'stable',
   summary:
-    'A single-choice option set rendered from items. The group owns the ' +
+    'A single-choice option set rendered from options. The group owns the ' +
     'selection (its value prop), which is what makes the options mutually ' +
-    'exclusive — standalone wi-radio elements cannot do that across shadow ' +
-    'boundaries. Set button to render the set as a segmented control.',
+    'exclusive for generated options. Manually supplied children manage their own selection. ' +
+    'Set button to render the generated options as a segmented control.',
   examples: [
     {
-      title: 'items and value',
+      title: 'options and value',
       description:
         'Select an option: the group updates <code>value</code> and dispatches ' +
         '<code>wi-value-change</code> with <code>{ name, value, label }</code>. ' +
@@ -42,21 +42,31 @@ export const wiRadioGroupPage: DocPage = {
       setup(root) {
         const el = group(root);
         if (!el) return;
-        el.items = PLAN_ITEMS;
+        el.options = PLAN_ITEMS;
         el.value = 'pro';
+      },
+      sources: {
+        html: `<wi-radio-group id="demo" label="Plan" name="plan"></wi-radio-group>
+<script type="module">
+  import 'wise-widgets/styles';
+  import 'wise-widgets/wi-radio-group';
+  const group = document.querySelector('#demo');
+  group.options = [{ label: 'Basic', value: 'basic' }, { label: 'Pro', value: 'pro' }, { label: 'Enterprise', value: 'enterprise' }];
+  group.value = 'pro';
+</script>`,
       },
       json: {
         component: 'wi-radio-group',
         label: 'Plan',
         name: 'plan',
         value: 'pro',
-        items: PLAN_ITEMS,
+        options: PLAN_ITEMS,
       },
     },
     {
-      title: 'itemsProps (shared defaults)',
+      title: 'optionsProps (shared defaults)',
       description:
-        '<code>itemsProps</code> is a <code>Partial&lt;WiRadioProps&gt;</code> ' +
+        '<code>optionsProps</code> is a <code>Partial&lt;WiRadioProps&gt;</code> ' +
         'applied to every option before its own props — handy for a shared ' +
         '<code>size</code> or <code>usage</code>.',
       html: `
@@ -65,8 +75,8 @@ export const wiRadioGroupPage: DocPage = {
       setup(root) {
         const el = group(root);
         if (!el) return;
-        el.itemsProps = { size: 'large', usage: 'notice' };
-        el.items = [
+        el.optionsProps = { size: 'large', usage: 'notice' };
+        el.options = [
           { label: 'Low', value: 'low' },
           { label: 'Normal', value: 'normal', usage: 'normal' },
           { label: 'High', value: 'high', usage: 'caution' },
@@ -79,8 +89,8 @@ export const wiRadioGroupPage: DocPage = {
         label: 'Priority',
         name: 'priority',
         gap: '3',
-        itemsProps: { size: 'large', usage: 'notice' },
-        items: [
+        optionsProps: { size: 'large', usage: 'notice' },
+        options: [
           { label: 'Low', value: 'low' },
           { label: 'Normal', value: 'normal', usage: 'normal' },
           { label: 'High', value: 'high', usage: 'caution' },
@@ -107,7 +117,7 @@ export const wiRadioGroupPage: DocPage = {
         const view = root.querySelector<RadioGroup>('[name="view"]');
         if (view) {
           view.button = true;
-          view.items = [
+          view.options = [
             { label: 'Day', value: 'day' },
             { label: 'Week', value: 'week' },
             { label: 'Month', value: 'month' },
@@ -118,7 +128,7 @@ export const wiRadioGroupPage: DocPage = {
         const billing = root.querySelector<RadioGroup>('[name="billing"]');
         if (billing) {
           billing.button = { shape: 'capsule', size: 'small' };
-          billing.items = [
+          billing.options = [
             { label: 'Monthly', value: 'monthly' },
             { label: 'Annual', value: 'annual', icon: 'e838' },
           ];
@@ -128,7 +138,7 @@ export const wiRadioGroupPage: DocPage = {
         const range = root.querySelector<RadioGroup>('[name="range"]');
         if (range) {
           range.button = { shape: 'rectangle', size: 'mini' };
-          range.items = [
+          range.options = [
             { label: '1D', value: '1d' },
             { label: '1W', value: '1w' },
             { label: '1M', value: '1m' },
@@ -144,7 +154,7 @@ export const wiRadioGroupPage: DocPage = {
         value: 'monthly',
         whole: true,
         button: { shape: 'capsule', size: 'small' },
-        items: [
+        options: [
           { label: 'Monthly', value: 'monthly' },
           { label: 'Annual', value: 'annual', icon: 'e838' },
         ],
@@ -154,12 +164,12 @@ export const wiRadioGroupPage: DocPage = {
       title: 'Layout props',
       description:
         'Forwarded to the inner <code>wi-group</code>: <code>gap</code> (0–4), ' +
-        '<code>direction</code>, <code>justify</code>, <code>wrap</code> and ' +
+        '<code>direction</code>, <code>justify-content</code>, <code>wrap</code> and ' +
         '<code>inline</code>.',
       html: `
         <div class="docs-col docs-col--stretch">
           <wi-radio-group label="Column" name="layout-column" direction="column" gap="1"></wi-radio-group>
-          <wi-radio-group label="Space between" name="layout-justify" justify="space-between" gap="1"></wi-radio-group>
+          <wi-radio-group label="Space between" name="layout-justify" justify-content="space-between" gap="1"></wi-radio-group>
           <wi-radio-group label="No wrap" name="layout-wrap" wrap="nowrap" gap="1" style="max-width: 240px;"></wi-radio-group>
         </div>
       `,
@@ -172,7 +182,7 @@ export const wiRadioGroupPage: DocPage = {
         for (const name of ['layout-column', 'layout-justify', 'layout-wrap']) {
           const el = root.querySelector<RadioGroup>(`[name="${name}"]`);
           if (!el) continue;
-          el.items = items;
+          el.options = items;
           el.value = 'beta';
         }
       },
@@ -199,7 +209,7 @@ export const wiRadioGroupPage: DocPage = {
         ] as const) {
           const el = root.querySelector<RadioGroup>(`[name="${name}"]`);
           if (!el) continue;
-          el.items = PLAN_ITEMS;
+          el.options = PLAN_ITEMS;
           if (value !== undefined) el.value = value;
         }
       },
@@ -210,7 +220,7 @@ export const wiRadioGroupPage: DocPage = {
         required: true,
         readOnly: false,
         disabled: false,
-        items: PLAN_ITEMS,
+        options: PLAN_ITEMS,
       },
     },
     {
@@ -226,12 +236,12 @@ export const wiRadioGroupPage: DocPage = {
       `,
       setup(root) {
         const plain = root.querySelector<RadioGroup>('[name="error-plain"]');
-        if (plain) plain.items = PLAN_ITEMS;
+        if (plain) plain.options = PLAN_ITEMS;
 
         const flagged = root.querySelector<RadioGroup>('[name="error-flag"]');
         if (flagged) {
-          flagged.items = PLAN_ITEMS;
-          flagged.itemsProps = { usage: 'danger' };
+          flagged.options = PLAN_ITEMS;
+          flagged.optionsProps = { usage: 'danger' };
         }
       },
     },
@@ -267,14 +277,14 @@ export const wiRadioGroupPage: DocPage = {
 
         const radios = root.querySelector<RadioGroup>('[name="icons"]');
         if (radios) {
-          radios.items = items;
+          radios.options = items;
           radios.value = 'reviewed';
         }
 
         const buttons = root.querySelector<RadioGroup>('[name="icons-button"]');
         if (buttons) {
           buttons.button = { size: 'small' };
-          buttons.items = items;
+          buttons.options = items;
           buttons.value = 'reviewed';
         }
       },
@@ -283,7 +293,7 @@ export const wiRadioGroupPage: DocPage = {
         label: 'Quality',
         name: 'quality',
         value: 'reviewed',
-        items: [
+        options: [
           { label: 'Draft', value: 'draft', icon: 'e3c9' },
           { label: 'Reviewed', value: 'reviewed', icon: 'e8b6' },
           {
@@ -314,7 +324,7 @@ export const wiRadioGroupPage: DocPage = {
       setup(root) {
         const el = group(root);
         if (!el) return;
-        el.items = [
+        el.options = [
           { label: 'Valid', value: 'valid', size: 'middle' },
           // biome-ignore lint/suspicious/noExplicitAny: deliberate invalid input
           { label: 'Bad size', value: 'bad-size', size: 'huge' } as any,
@@ -325,7 +335,7 @@ export const wiRadioGroupPage: DocPage = {
       json: {
         note: 'Invalid: size is not one of mini|small|middle|large|extra, and null is not an item.',
         component: 'wi-radio-group',
-        items: [{ label: 'Bad size', value: 'bad-size', size: 'huge' }, null],
+        options: [{ label: 'Bad size', value: 'bad-size', size: 'huge' }, null],
       },
     },
   ],

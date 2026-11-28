@@ -14,7 +14,12 @@ const meta: Meta = {
     inline: { control: 'boolean' },
     gap: { control: 'inline-radio', options: WiGroupPropEnum.gap },
     direction: { control: 'inline-radio', options: WiGroupPropEnum.direction },
-    justify: { control: 'inline-radio', options: WiGroupPropEnum.justify },
+    alignItems: { control: 'inline-radio', options: WiGroupPropEnum.alignItems },
+    justifyContent: { control: 'inline-radio', options: WiGroupPropEnum.justifyContent },
+    justifyItems: { control: 'inline-radio', options: WiGroupPropEnum.justifyItems },
+    layout: { control: 'inline-radio', options: WiGroupPropEnum.layout },
+    columns: { control: 'select', options: WiGroupPropEnum.columns },
+    fullWidth: { control: 'boolean' },
     wrap: { control: 'inline-radio', options: WiGroupPropEnum.wrap },
   },
 };
@@ -30,7 +35,12 @@ const Template = (args: any) => html`
     ?inline=${args.inline}
     gap=${args.gap}
     direction=${args.direction}
-    justify=${args.justify}
+    align-items=${args.alignItems}
+    justify-content=${args.justifyContent}
+    justify-items=${args.justifyItems}
+    layout=${args.layout}
+    columns=${args.columns}
+    ?full-width=${args.fullWidth}
     wrap=${args.wrap}
     .items=${[
       { kind: 'text', label: 'Text' },
@@ -45,17 +55,30 @@ export const Default: Story = {
     label: 'Tools',
     gap: '2',
     direction: 'row',
-    justify: 'start',
-    wrap: 'wrap',
+    alignItems: 'stretch',
+    justifyContent: 'start',
+    justifyItems: 'stretch',
+    layout: 'flex',
+    columns: '1',
+    wrap: 'nowrap',
   },
   render: Template,
 };
 
-export const SlotEscapeHatch: Story = {
+export const Children: Story = {
   render: () => html`
     <wi-group label="Manual" gap="2">
       <button type="button">Native</button>
       <a href="https://example.com">Link</a>
+    </wi-group>
+  `,
+};
+
+export const GridLayout: Story = {
+  render: () => html`
+    <wi-group label="Related items" layout="grid" columns="2" gap="1" style="width: 100%">
+      <span>First item</span><span>Second item</span>
+      <span>Third item</span><span>Fourth item</span>
     </wi-group>
   `,
 };

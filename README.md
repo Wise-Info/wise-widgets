@@ -4,6 +4,8 @@
 
 ## Overview
 
+项目目标与产品设计方向参见 [Wise Widgets 产品愿景与设计方向](docs/wise-widgets-vision.zh-CN.md)。
+
 **wise-widgets** is a Web Components UI library built with [Lit Element](https://lit.dev/). It provides a set of reusable, customizable UI components with the `wi-` prefix.
 
 ## Installation
@@ -214,3 +216,9 @@ You can also launch it manually from the repository root:
 ```bash
 npm run mcp:browser
 ```
+
+## Local development
+
+Run `npm run dev:all` to start the docs development server and Storybook together. Both listen on all network interfaces, so other devices on the LAN can access the addresses printed in the terminal. Run `npm run dev` or `npm run storybook` to start either one separately.
+
+`npm run biome` checks the 1024-line file limit, then formats and checks the project. Files over 512 lines, function bodies over 256 lines, and cognitive complexity over 16 produce warnings; files over 1024 lines produce errors. Biome checks only the file types it supports and excludes generated `docs`. Lit Analyzer remains available through `npm run check:all`.

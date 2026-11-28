@@ -1,20 +1,20 @@
 import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
-import { plexFontsPlugin } from './scripts/vite-plex-fonts';
+import { plexFontsPlugin } from './scripts/vite-plex-fonts.ts';
 
 export default defineConfig({
   plugins: [plexFontsPlugin()],
   publicDir: false,
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: resolve(import.meta.dirname, 'src/index.ts'),
       name: 'WiseWidgets',
       formats: ['es'],
       fileName: 'wise-widgets',
     },
     rollupOptions: {
-      external: [],
+      external: (id) => id === 'prismjs' || id.startsWith('prismjs/'),
     },
     cssCodeSplit: false,
     outDir: 'dist',

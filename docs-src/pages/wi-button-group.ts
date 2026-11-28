@@ -22,8 +22,8 @@ export const wiButtonGroupPage: DocPage = {
   status: 'stable',
   summary:
     'A row (or column) of wi-buttons rendered from an items array. Prefer items ' +
-    'over hand-authored children for generated UI; the slot is an escape hatch. ' +
-    'Layout props (gap, direction, justify, wrap) come from wi-group.',
+    'for generated UI, or provide children for manually composed content. ' +
+    'Layout props (gap, direction, justify-content, wrap) come from wi-group.',
   examples: [
     {
       title: 'items (data-driven, preferred)',
@@ -49,6 +49,15 @@ export const wiButtonGroupPage: DocPage = {
           },
           { label: 'Delete', value: 'delete', usage: 'danger', icon: 'e872' },
         ];
+      },
+      sources: {
+        html: `<wi-button-group id="demo"></wi-button-group>
+<script type="module">
+  import 'wise-widgets/styles';
+  import 'wise-widgets/wi-button-group';
+  const group = document.querySelector('#demo');
+  group.items = [{ label: 'Back', icon: 'e5c4' }, { label: 'Save', value: 'save', type: 'major', usage: 'safe', icon: 'e161' }, { label: 'Delete', value: 'delete', usage: 'danger', icon: 'e872' }];
+</script>`,
       },
       json: {
         component: 'wi-button-group',
@@ -170,7 +179,7 @@ export const wiButtonGroupPage: DocPage = {
       title: 'direction, justify and wrap',
       description:
         'Layout props are forwarded to the inner <code>wi-group</code>: ' +
-        '<code>direction</code>, <code>justify</code>, <code>wrap</code> and ' +
+        '<code>direction</code>, <code>justify-content</code>, <code>wrap</code> and ' +
         '<code>gap</code> (0–4 → 0/8/16/24/32px).',
       html: `
         <div class="docs-col docs-col--stretch">
@@ -179,12 +188,12 @@ export const wiButtonGroupPage: DocPage = {
             <wi-button type="minor" label="Stacked 2"></wi-button>
             <wi-button type="major" label="Stacked 3"></wi-button>
           </wi-button-group>
-          <wi-button-group justify="space-between" gap="1" class="docs-full">
+          <wi-button-group justify-content="space-between" gap="1" class="docs-full">
             <wi-button type="text" label="Left"></wi-button>
             <wi-button type="text" label="Middle"></wi-button>
             <wi-button type="text" label="Right"></wi-button>
           </wi-button-group>
-          <wi-button-group justify="center" gap="2" wrap="nowrap" style="max-width: 260px;">
+          <wi-button-group justify-content="center" gap="2" wrap="nowrap" style="max-width: 260px;">
             <wi-button size="small" type="minor" label="nowrap"></wi-button>
             <wi-button size="small" type="minor" label="keeps"></wi-button>
             <wi-button size="small" type="minor" label="one line"></wi-button>
@@ -214,13 +223,11 @@ export const wiButtonGroupPage: DocPage = {
       },
     },
     {
-      title: 'Slot escape hatch',
+      title: 'Children',
       description:
-        'Hand-authored children are projected into the group when ' +
-        '<code>items</code> is empty — useful in templates, and the reason the ' +
-        'demos above can stay pure HTML.',
+        'Hand-authored children follow any generated items. Shared item properties and disabled cascading apply to generated items, not to manually supplied children.',
       html: `
-        <wi-button-group gap="2" justify="end">
+        <wi-button-group gap="2" justify-content="end">
           <wi-button type="text" label="Docs"></wi-button>
           <wi-button type="minor" icon="e872" usage="danger" label="Remove"></wi-button>
           <wi-button type="major" usage="safe" icon="e5ca" label="Publish"></wi-button>
@@ -233,7 +240,7 @@ export const wiButtonGroupPage: DocPage = {
         'A realistic toolbar: item props override the shared ' +
         '<code>itemsProps</code>, so one primary action can stand out.',
       html: `
-        <wi-button-group id="toolbar" label="Toolbar" gap="2" justify="space-between"></wi-button-group>
+        <wi-button-group id="toolbar" label="Toolbar" gap="2" justify-content="space-between"></wi-button-group>
       `,
       setup(root) {
         const el = group(root);
@@ -256,7 +263,7 @@ export const wiButtonGroupPage: DocPage = {
         component: 'wi-button-group',
         label: 'Toolbar',
         gap: '2',
-        justify: 'space-between',
+        justifyContent: 'space-between',
         itemsProps: { type: 'minor', size: 'small' },
         items: [
           { label: 'Refresh', icon: 'e5d5' },

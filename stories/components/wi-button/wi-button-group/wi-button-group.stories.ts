@@ -60,7 +60,7 @@ const meta: Meta = {
         type: { summary: WiGroupPropEnum.direction.join(' | ') },
       },
     },
-    justify: {
+    justifyContent: {
       control: 'inline-radio',
       options: WiGroupPropEnum.justify,
       description: 'Main-axis alignment.',
@@ -138,7 +138,7 @@ const Template = (args: any) => html`
     ?inline=${args.inline}
     gap=${ifDefined(args.gap)}
     direction=${ifDefined(args.direction)}
-    justify=${ifDefined(args.justify)}
+    justify-content=${ifDefined(args.justifyContent)}
     wrap=${ifDefined(args.wrap)}
     .items=${args.items}
     .itemsProps=${args.itemsProps}
@@ -152,8 +152,8 @@ export const Default: Story = {
     label: 'Actions',
     gap: '2',
     direction: 'row',
-    justify: 'start',
-    wrap: 'wrap',
+    justifyContent: 'start',
+    wrap: 'nowrap',
     itemsProps: {
       size: 'small',
       type: 'minor',
@@ -168,7 +168,7 @@ export const Default: Story = {
   label="Actions"
   gap="2"
   direction="row"
-  justify="start"
+  justify-content="start"
   wrap="wrap"
   .itemsProps={{ size: 'small', type: 'minor' }}
   .items={[

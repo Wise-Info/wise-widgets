@@ -2,7 +2,23 @@
 
 `wi-switch` is a binary toggle backed by a native checkbox input carrying `role="switch"` and `aria-checked`. Toggling takes effect immediately.
 
-Use it for on/off settings ("Enable notifications") or a choice between exactly two labeled options (`options` mode, e.g. "Monthly / Yearly"). Do **not** use it for three or more choices (use `wi-radio-group`) or for agree-to-terms confirmation inside a submitted form (use `wi-checkbox`).
+Use it for on/off settings ("Enable notifications") or a choice between exactly two labeled options (`options` mode, e.g. "Monthly / Yearly"). Do **not** use it for three or more choices (use `wi-radio-group`) or for agreement to terms (consider `wi-checkbox`; like the switch, it does not currently participate in native form submission).
+
+
+## Status and quick start
+
+**Status:** Implemented. Import the component and the shared stylesheet in your application:
+
+```js
+import 'wise-widgets/styles';
+import 'wise-widgets/wi-switch';
+```
+
+```html
+<wi-switch label="Enable notifications" name="notifications"></wi-switch>
+```
+
+The JSON examples below, where present, illustrate data; they are not executable HTML.
 
 ## Two modes
 
@@ -72,3 +88,14 @@ Invalid input (fails closed — the prop falls back to its default and a structu
 ## Styling
 
 State and variants are styled through reflected host attributes (`usage`, `size`, `disabled`, `readonly`, `error`, `label-position`, `prompt-level`, `required`) and `--wi-switch-*` custom properties that fall back through `var(--override, var(--token, fallback))`. Shadow parts: `switch`, `input`, `track`, `thumb`, `label`, `prompt`. See `spec.ts` (`cssVars`, `cssParts`) for the authoritative list.
+
+## TypeScript interface
+
+[`types.ts`](./types.ts) is the component interface entry point. Import its exported types from the package root or this component’s package entry.
+
+
+## Native forms
+
+This custom element is not form-associated. Read its value or selection explicitly; an enclosing form does not automatically submit it or expose native constraint validation for the host.
+
+<!-- component-docs-source: sha256:a2bcbf27da68dd7a4b6ceee0b14baf1ba15fc97777e79aad540bec95851858eb -->

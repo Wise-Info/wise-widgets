@@ -10,7 +10,7 @@ import type { WiRadioProps, WiRadioValue } from '../wi-radio';
 import { normalizeWiRadioGroupProps } from './normalize';
 import type {
   WiRadioGroupButton,
-  WiRadioGroupItem,
+  WiRadioGroupOption,
   WiRadioGroupProps,
 } from './types';
 import { WiRadioGroupDefaults } from './types';
@@ -33,6 +33,12 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
   readOnly: boolean = WiRadioGroupDefaults.readOnly;
   @property({ type: Boolean, reflect: true }) disabled: boolean =
     WiRadioGroupDefaults.disabled;
+  @property({ type: String, reflect: true }) layout: NonNullable<WiRadioGroupProps['layout']> = WiRadioGroupDefaults.layout;
+  @property({ type: String, reflect: true }) columns: NonNullable<WiRadioGroupProps['columns']> = WiRadioGroupDefaults.columns;
+  @property({ type: String, reflect: true, attribute: 'align-items' }) alignItems: NonNullable<WiRadioGroupProps['alignItems']> = WiRadioGroupDefaults.alignItems;
+  @property({ type: String, reflect: true, attribute: 'justify-content' }) justifyContent: NonNullable<WiRadioGroupProps['justifyContent']> = WiRadioGroupDefaults.justifyContent;
+  @property({ type: String, reflect: true, attribute: 'justify-items' }) justifyItems: NonNullable<WiRadioGroupProps['justifyItems']> = WiRadioGroupDefaults.justifyItems;
+  @property({ type: Boolean, reflect: true, attribute: 'full-width' }) fullWidth = WiRadioGroupDefaults.fullWidth;
   @property({ type: Boolean, reflect: true }) inline: boolean =
     WiRadioGroupDefaults.inline;
   @property({ type: String, reflect: true }) gap: NonNullable<
@@ -41,14 +47,11 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
   @property({ type: String, reflect: true }) direction: NonNullable<
     WiRadioGroupProps['direction']
   > = WiRadioGroupDefaults.direction;
-  @property({ type: String, reflect: true }) justify: NonNullable<
-    WiRadioGroupProps['justify']
-  > = WiRadioGroupDefaults.justify;
   @property({ type: String, reflect: true }) wrap: NonNullable<
     WiRadioGroupProps['wrap']
   > = WiRadioGroupDefaults.wrap;
-  @property({ attribute: false }) items: WiRadioGroupItem[] = [];
-  @property({ attribute: false }) itemsProps: Partial<WiRadioProps> = {};
+  @property({ attribute: false }) options: WiRadioGroupOption[] = [];
+  @property({ attribute: false }) optionsProps: Partial<WiRadioProps> = {};
   @property({ attribute: false }) button: WiRadioGroupButton =
     WiRadioGroupDefaults.button;
   @property({ type: Boolean, reflect: true }) whole: boolean =
@@ -68,13 +71,18 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
         required: this.required,
         readOnly: this.readOnly,
         disabled: this.disabled,
+        layout: this.layout,
+        columns: this.columns,
+        alignItems: this.alignItems,
+        justifyContent: this.justifyContent,
+        justifyItems: this.justifyItems,
+        fullWidth: this.fullWidth,
         inline: this.inline,
         gap: this.gap,
         direction: this.direction,
-        justify: this.justify,
         wrap: this.wrap,
-        items: this.items,
-        itemsProps: this.itemsProps,
+        options: this.options,
+        optionsProps: this.optionsProps,
         button: this.button,
         whole: this.whole,
         error: this.error,
@@ -98,16 +106,21 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
         class=${classes}
         .label=${props.label}
         .required=${props.required}
+        .layout=${props.whole ? 'flex' : props.layout}
+        .columns=${props.columns}
+        .alignItems=${props.alignItems}
+        .justifyContent=${props.justifyContent}
+        .justifyItems=${props.justifyItems}
+        .fullWidth=${props.fullWidth}
         .inline=${props.inline}
         .gap=${props.gap}
-        .direction=${props.direction}
-        .justify=${props.justify}
-        .wrap=${props.wrap}
+        .direction=${props.whole ? 'row' : props.direction}
+        .wrap=${props.whole ? 'nowrap' : props.wrap}
         role="radiogroup"
         aria-label=${ifDefined(props.label)}
         aria-required=${ifDefined(props.required ? 'true' : undefined)}
       >
-        <slot>${props.items.map((item, index) => this.renderItem(item, index, name, props))}</slot>
+        ${props.options.map((item, index) => this.renderItem(item, index, name, props))}<slot></slot>
       </wi-group>
       ${
         props.prompt
@@ -118,19 +131,19 @@ export class WiRadioGroup extends LitElement implements WiRadioGroupProps {
   }
 
   private renderItem(
-    item: WiRadioGroupItem,
+    item: WiRadioGroupOption,
     index: number,
     name: string,
     group: ReturnType<typeof normalizeWiRadioGroupProps>,
   ) {
     const merged = {
-      ...group.itemsProps,
+      ...group.optionsProps,
       ...item,
       name,
       // Group `required` is surfaced via aria-required on the group itself
       // (see render()), not pushed onto every item.
-      readOnly: group.readOnly || group.itemsProps.readOnly || item.readOnly,
-      disabled: group.disabled || group.itemsProps.disabled || item.disabled,
+      readOnly: group.readOnly || group.optionsProps.readOnly || item.readOnly,
+      disabled: group.disabled || group.optionsProps.disabled || item.disabled,
     };
     const optionValue = merged.value ?? merged.label ?? index;
     const checked =

@@ -13,8 +13,10 @@ import { wiButtonPage } from './wi-button.js';
 import { wiButtonGroupPage } from './wi-button-group.js';
 import { wiCheckboxGroupPage } from './wi-checkbox-group.js';
 import { wiCheckboxPage } from './wi-checkbox.js';
+import { wiCodePage } from './wi-code.js';
 import { wiDividerPage } from './wi-divider.js';
 import { wiFlexPage } from './wi-flex.js';
+import { wiGridPage } from './wi-grid.js';
 import { wiGroupPage } from './wi-group.js';
 import { wiIconPage } from './wi-icon.js';
 import { wiInputPage } from './wi-input.js';
@@ -36,6 +38,7 @@ export const docPages: DocPage[] = [
   themingPage,
   wiDividerPage,
   wiFlexPage,
+  wiGridPage,
   wiGroupPage,
   wiButtonPage,
   wiButtonGroupPage,
@@ -46,6 +49,7 @@ export const docPages: DocPage[] = [
   wiCheckboxGroupPage,
   wiInputPage,
   wiSwitchPage,
+  wiCodePage,
 ];
 
 function sortByCategory(list: DocPage[]): DocPage[] {

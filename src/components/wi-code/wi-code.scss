@@ -1,0 +1,22 @@
+:host { display: block; --code-background: #f7f7f9; --code-text: #282c34; --code-border: #ddd; --code-muted: #737986; --code-keyword: #a626a4; --code-string: #398248; --code-number: #986801; --code-function: #4078a8; }
+:host([theme='dark']) { --code-background: #282c34; --code-text: #abb2bf; --code-border: #454b57; --code-muted: #9299a7; --code-keyword: #c678dd; --code-string: #98c379; --code-number: #d19a66; --code-function: #61afef; }
+@media (prefers-color-scheme: dark) { :host(:not([theme='light']):not([theme='dark'])) { --code-background: #282c34; --code-text: #abb2bf; --code-border: #454b57; --code-muted: #9299a7; --code-keyword: #c678dd; --code-string: #98c379; --code-number: #d19a66; --code-function: #61afef; } }
+.code { background: var(--code-background); color: var(--code-text); border-radius: 6px; overflow: hidden; }
+.bordered { border: 1px solid var(--code-border); }
+.header { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--code-border); font: 12px system-ui, sans-serif; }
+.title { font-weight: 600; }
+.language { color: var(--code-muted); }
+.header button { margin-left: auto; cursor: pointer; color: inherit; background: transparent; border: 1px solid var(--code-border); border-radius: 4px; padding: 3px 8px; }
+.body { overflow: auto; font: 13px/1.6 monospace; }
+pre { margin: 0; padding: 12px; min-width: 0; tab-size: 2; white-space: pre; counter-reset: code-line; }
+.code-line { display: block; position: relative; min-height: 1.6em; }
+.numbered .code-line { padding-left: calc(var(--line-digits) * 1ch + 20px); counter-increment: code-line; }
+.numbered .code-line::before { content: counter(code-line); position: absolute; left: 0; width: calc(var(--line-digits) * 1ch); text-align: right; color: var(--code-muted); user-select: none; }
+.line-break { display: none; }
+.wrap pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.description { padding: 8px 12px; border-top: 1px solid var(--code-border); font: 12px system-ui, sans-serif; }
+.token.comment, .token.prolog, .token.doctype { color: var(--code-muted); }
+.token.keyword, .token.atrule, .token.selector { color: var(--code-keyword); }
+.token.string, .token.attr-value { color: var(--code-string); }
+.token.number, .token.boolean, .token.constant { color: var(--code-number); }
+.token.function, .token.tag, .token.property { color: var(--code-function); }

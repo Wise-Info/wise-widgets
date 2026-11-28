@@ -8,6 +8,22 @@ This release intentionally supports the font-icon path only. SVG sprite support
 and icon-name maps can be added later without changing the core accessibility
 model.
 
+
+## Status and quick start
+
+**Status:** Implemented. Import the component and the shared stylesheet in your application:
+
+```js
+import 'wise-widgets/styles';
+import 'wise-widgets/wi-icon';
+```
+
+```html
+<wi-icon icon="e88a" label="Home" decorative="false"></wi-icon>
+```
+
+The JSON examples below, where present, illustrate data; they are not executable HTML.
+
 ## Usage
 
 ```html
@@ -142,3 +158,5 @@ Invalid example:
 Use a host-approved icon map in a future layer if agents need semantic names
 such as `"home"` or `"close"`. The current component contract accepts only the
 resolved code point.
+
+<!-- component-docs-source: sha256:ae62afdbb7bfb03705cc745be2d01c57841c48838bec4b8f3f04f328764bdaaa -->

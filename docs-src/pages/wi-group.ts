@@ -14,19 +14,14 @@ export const wiGroupPage: DocPage = {
   category: 'Layout',
   status: 'stable',
   summary:
-    'A constrained layout primitive for related controls: it owns the label and ' +
-    'the flex props (gap, direction, justify, wrap) and can render a small items ' +
-    'array. Prefer the specialized collections — wi-button-group, ' +
-    'wi-radio-group — when every child is the same component type.',
+    'A semantic group for related content, with an optional label and shared Flex or Grid layout. ' +
+    'Use wi-flex or wi-grid for layout alone, and specialized groups for selection.',
   examples: [
     {
       title: 'items (mixed kinds)',
       description:
-        '<code>items</code> accepts four kinds: <code>text</code> (a span), ' +
-        '<code>icon</code>, <code>button</code> and <code>radio</code>. It is a ' +
-        'property (<code>attribute: false</code>), hence the <code>setup</code> ' +
-        'hook. Click the radio or the button to see events bubble out of the ' +
-        'group.',
+        '<code>items</code> is a JavaScript property; assign it after registration. ' +
+        'Supported kinds are text, icon, button and radio. Generated items precede children when both are present.',
       html: `
         <wi-group label="Tools" gap="2"></wi-group>
       `,
@@ -39,6 +34,51 @@ export const wiGroupPage: DocPage = {
           { kind: 'button', props: { label: 'Open', type: 'minor' } },
           { kind: 'radio', props: { label: 'Enabled', value: 'enabled' } },
         ];
+      },
+      sources: {
+        html: `<wi-group id="tools" label="Tools"></wi-group>
+<script type="module">
+  import 'wise-widgets/styles';
+  import 'wise-widgets/wi-group';
+  const group = document.querySelector('#tools');
+  group.items = [
+    { kind: 'text', label: 'Status' },
+    { kind: 'icon', props: { icon: 'e88a' } },
+    { kind: 'button', props: { label: 'Open', type: 'minor' } },
+    { kind: 'radio', props: { label: 'Enabled', value: 'enabled' } },
+  ];
+</script>`,
+        react: `import { useEffect, useRef } from 'react';
+import 'wise-widgets/styles';
+import 'wise-widgets/wi-group';
+
+export function Tools() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current) ref.current.items = [
+      { kind: 'text', label: 'Status' },
+      { kind: 'icon', props: { icon: 'e88a' } },
+      { kind: 'button', props: { label: 'Open', type: 'minor' } },
+      { kind: 'radio', props: { label: 'Enabled', value: 'enabled' } },
+    ];
+  }, []);
+  return <wi-group ref={ref} label="Tools" />;
+}`,
+        vue: `<script setup>
+import { ref, onMounted } from 'vue';
+import 'wise-widgets/styles';
+import 'wise-widgets/wi-group';
+const group = ref(null);
+onMounted(() => {
+  group.value.items = [
+    { kind: 'text', label: 'Status' },
+    { kind: 'icon', props: { icon: 'e88a' } },
+    { kind: 'button', props: { label: 'Open', type: 'minor' } },
+    { kind: 'radio', props: { label: 'Enabled', value: 'enabled' } },
+  ];
+});
+</script>
+<template><wi-group ref="group" label="Tools" /></template>`,
       },
       json: {
         component: 'wi-group',
@@ -53,11 +93,28 @@ export const wiGroupPage: DocPage = {
       },
     },
     {
+      title: 'Items and children together',
+      description: 'Generated items are followed by slotted children; whitespace does not hide items.',
+      html: `<wi-group id="mixed-group" label="Tools"><span>Manual item</span></wi-group>`,
+      setup(root) {
+        const group = root.querySelector<Group>('#mixed-group');
+        if (group) group.items = [{ kind: 'text', label: 'Generated item' }];
+      },
+      sources: {
+        html: `<wi-group id="mixed-group" label="Tools"><span>Manual item</span></wi-group>
+<script type="module">
+  import 'wise-widgets/styles';
+  import 'wise-widgets/wi-group';
+  document.querySelector('#mixed-group').items = [{ kind: 'text', label: 'Generated item' }];
+</script>`,
+      },
+    },
+    {
       title: 'label, required and inline',
       description:
         '<code>label</code> renders a caption and becomes the ' +
         '<code>aria-label</code> of the inner <code>role="group"</code> div; ' +
-        '<code>required</code> flags it; <code>inline</code> makes the host ' +
+        '<code>required</code> displays a required indicator, but does not enable native form validation; <code>inline</code> makes the host ' +
         'inline-flex so the group can sit inside a sentence.',
       html: `
         <div class="docs-col">
@@ -83,10 +140,10 @@ export const wiGroupPage: DocPage = {
       },
     },
     {
-      title: 'gap',
+      title: 'Gap tokens',
       description:
         '<code>0 | 1 | 2 | 3 | 4</code> → 0 / 8 / 16 / 24 / 32px, resolved ' +
-        'through <code>--wi-group-gap</code> (default <code>1</code>).',
+        'through project spacing tokens (default <code>2</code>). These numbers are not pixels or Tailwind spacing values.',
       html: `
         <div class="docs-col docs-col--stretch">
           <wi-group gap="0">
@@ -144,34 +201,34 @@ export const wiGroupPage: DocPage = {
       `,
     },
     {
-      title: 'justify',
+      title: 'justify-content',
       description:
         '<code>start | end | center | space-between | space-around | ' +
         'space-evenly</code> along the main axis (needs room to work in, so the ' +
         'groups below are stretched).',
       html: `
         <div class="docs-col docs-col--stretch">
-          <wi-group justify="start" gap="1">
+          <wi-group justify-content="start" gap="1">
             <wi-button size="small" type="minor" label="start"></wi-button>
             <wi-button size="small" type="minor" label="a"></wi-button>
           </wi-group>
-          <wi-group justify="end" gap="1">
+          <wi-group justify-content="end" gap="1">
             <wi-button size="small" type="minor" label="end"></wi-button>
             <wi-button size="small" type="minor" label="a"></wi-button>
           </wi-group>
-          <wi-group justify="center" gap="1">
+          <wi-group justify-content="center" gap="1">
             <wi-button size="small" type="minor" label="center"></wi-button>
             <wi-button size="small" type="minor" label="a"></wi-button>
           </wi-group>
-          <wi-group justify="space-between" gap="1">
+          <wi-group justify-content="space-between" gap="1">
             <wi-button size="small" type="minor" label="between"></wi-button>
             <wi-button size="small" type="minor" label="a"></wi-button>
           </wi-group>
-          <wi-group justify="space-around" gap="1">
+          <wi-group justify-content="space-around" gap="1">
             <wi-button size="small" type="minor" label="around"></wi-button>
             <wi-button size="small" type="minor" label="a"></wi-button>
           </wi-group>
-          <wi-group justify="space-evenly" gap="1">
+          <wi-group justify-content="space-evenly" gap="1">
             <wi-button size="small" type="minor" label="evenly"></wi-button>
             <wi-button size="small" type="minor" label="a"></wi-button>
           </wi-group>
@@ -181,7 +238,7 @@ export const wiGroupPage: DocPage = {
     {
       title: 'wrap',
       description:
-        '<code>nowrap | wrap | wrap-reverse</code> (default <code>wrap</code>). ' +
+        '<code>nowrap | wrap | wrap-reverse</code> (default <code>nowrap</code>). ' +
         'The groups are constrained to 220px so the behaviour is visible.',
       html: `
         <div class="docs-row docs-row--wide" style="align-items: flex-start;">
@@ -204,9 +261,9 @@ export const wiGroupPage: DocPage = {
       `,
     },
     {
-      title: 'Slot escape hatch',
+      title: 'Children',
       description:
-        'Slots are supported for human-authored markup — any element works, ' +
+        'Use children for composed markup — any element works, ' +
         'including native ones. This is the path the other demos use, and it ' +
         'keeps the snippet copy-pasteable.',
       html: `
@@ -218,6 +275,16 @@ export const wiGroupPage: DocPage = {
           <span>plain text</span>
         </wi-group>
       `,
+    },
+    {
+      title: 'Grid layout',
+      description: 'Arrange related children in equal-width columns with <code>layout="grid"</code>.',
+      html: `
+        <wi-group label="Features" layout="grid" columns="2" gap="2" style="width:100%">
+          <span>Search</span><span>Filter</span><span>Export</span><span>Share</span>
+        </wi-group>
+      `,
+      json: { component: 'wi-group', label: 'Features', layout: 'grid', columns: '2', gap: '2' },
     },
     {
       title: 'Events from grouped controls',

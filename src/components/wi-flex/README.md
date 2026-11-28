@@ -1,46 +1,38 @@
 # wi-flex
 
-A slot-based flex container. Use for arranging children with consistent spacing. Children are placed in the **light DOM** (plain HTML slot); the host element itself applies all flex styles.
+A layout-only Flex container. Its children are flex items; use `wi-group` for semantically related content.
 
-## When to use
+## Status and quick start
 
-- Laying out items in rows or columns with token-constrained gaps
-- Building toolbars, button bars, and inline layouts
-- Any simple flex arrangement where children are slotted directly
+Implemented. Import the component and shared stylesheet:
 
-## When NOT to use
-
-- For complex grid layouts — use `wi-grid` instead
-- For form field groups with labels and accessibility — use `wi-group`
-- When you need arbitrary CSS — this component constrains flex properties to design tokens
-
-## Usage (agent JSON)
-
-```json
-{ "wi-flex": { "direction": "row", "gap": "2", "align": "center", "justify": "start", "wrap": "nowrap", "inline": false, "block": false } }
+```js
+import 'wise-widgets/styles';
+import 'wise-widgets/wi-flex';
 ```
 
-### Toolbar composition example
-
-```json
-{
-  "wi-flex": {
-    "inline": true,
-    "align": "center",
-    "gap": "1",
-    "_children": [
-      { "wi-button": { "label": "Undo", "type": "minor", "size": "small" } },
-      { "wi-divider": { "direction": "vertical" } },
-      { "wi-button": { "label": "Save", "type": "major", "size": "small" } }
-    ]
-  }
-}
+```html
+<wi-flex gap="2" align-items="center"><span>One</span><span>Two</span></wi-flex>
 ```
 
-## Invalid input example
+## Properties
 
-```json
-{ "wi-flex": { "direction": "diagonal", "gap": "xs", "align": "top" } }
-```
+| HTML attribute | JavaScript property | Meaning | Default |
+| --- | --- | --- | --- |
+| `gap` | `gap` | Project spacing token string `0`–`4` | `2` |
+| `align-items` | `alignItems` | `start`, `center`, `end`, `stretch`, `baseline` | `stretch` |
+| `justify-content` | `justifyContent` | `start`, `center`, `end`, `space-between`, `space-around`, `space-evenly` | `start` |
+| `inline` | `inline` | Use inline layout | `false` |
+| `full-width` | `fullWidth` | Set host width to 100% | `false` |
+| `direction` | `direction` | `row`, `row-reverse`, `column`, `column-reverse` | `row` |
+| `wrap` | `wrap` | `nowrap`, `wrap`, `wrap-reverse` | `nowrap` |
 
-All invalid values fall back to their defaults (`"row"`, `"2"`, `"stretch"`) with warning issues.
+`gap` refers to the project's `--gap-N` tokens, not pixels or Tailwind's numbered scale. `align-items` aligns items on the Flex cross axis or Grid block axis. `justify-content` distributes Flex items or Grid tracks; it does not align individual items within Grid cells. Boolean HTML attributes are true when present.
+
+The default slot accepts children. The host itself is the layout container; it does not add group or form semantics. The `--wi-flex-gap` CSS variable controls spacing.
+
+## TypeScript interface
+
+[`types.ts`](./types.ts) is the component interface entry point. Import its types from the package root or corresponding component entry.
+
+<!-- component-docs-source: sha256:16e0fcee0c70d55851f3b7dca947e40daf240ef43a90c220602f77ddf31c0645 -->

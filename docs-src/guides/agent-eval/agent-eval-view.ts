@@ -1,5 +1,6 @@
 import { html, LitElement, unsafeCSS } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
+import '#components/wi-code';
 import qwenData from '../../pages/agent-eval/qwen3.8-flash.json';
 import deepseekData from '../../pages/agent-eval/deepseek-v4.1-flash.json';
 import agentEvalStyles from './agent-eval-view.scss?inline';
@@ -198,7 +199,13 @@ export class AgentEvalView extends LitElement {
 
           <div class="agent-eval__code-section">
             <h3>JSON</h3>
-            <pre class="agent-eval__json"><code>${this._renderJson()}</code></pre>
+            <wi-code
+              class="agent-eval__json"
+              language="json"
+              max-height="400px"
+              aria-label="Generated UI JSON"
+              .code=${this._renderJson()}
+            ></wi-code>
           </div>
         </div>
 

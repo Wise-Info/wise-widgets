@@ -1,13 +1,7 @@
 import { defineWi, prop, type WiPropsInput, z } from '#core';
-import { WiGroupPropEnum } from '../wi-group/types';
+import { WiLayoutValues } from '../layout/types';
 
-export const WI_FLEX_ALIGN_ITEMS = [
-  'start',
-  'center',
-  'end',
-  'stretch',
-  'baseline',
-] as const;
+export const WI_FLEX_ALIGN_ITEMS = WiLayoutValues.align;
 
 export const wiFlexSpec = defineWi('wi-flex', {
   description:
@@ -15,24 +9,24 @@ export const wiFlexSpec = defineWi('wi-flex', {
     'Do not use for complex grid layouts; use wi-grid instead. ' +
     'Do not use for form field groups with labels and accessibility requirements; use wi-group instead.',
   props: {
-    direction: prop(z.enum(WiGroupPropEnum.direction), {
+    direction: prop(z.enum(WiLayoutValues.direction), {
       default: 'row',
       description:
         'Flex direction: row, row-reverse, column or column-reverse.',
     }),
-    gap: prop(z.enum(WiGroupPropEnum.gap), {
+    gap: prop(z.enum(WiLayoutValues.gap), {
       default: '2',
       description: 'Gap between children, using --gap-N tokens.',
     }),
-    align: prop(z.enum(WI_FLEX_ALIGN_ITEMS), {
+    alignItems: prop(z.enum(WI_FLEX_ALIGN_ITEMS), {
       default: 'stretch',
       description: 'Align items along the cross axis.',
     }),
-    justify: prop(z.enum(WiGroupPropEnum.justify), {
+    justifyContent: prop(z.enum(WiLayoutValues.justify), {
       default: 'start',
       description: 'Justify items along the main axis.',
     }),
-    wrap: prop(z.enum(WiGroupPropEnum.wrap), {
+    wrap: prop(z.enum(WiLayoutValues.wrap), {
       default: 'nowrap',
       description: 'Wrap behavior when items overflow.',
     }),
@@ -41,7 +35,7 @@ export const wiFlexSpec = defineWi('wi-flex', {
       description:
         'Use inline-flex instead of flex so the container behaves as an inline element.',
     }),
-    block: prop(z.boolean(), {
+    fullWidth: prop(z.boolean(), {
       default: false,
       description: 'Take the full width of the parent (width: 100%).',
     }),
@@ -64,14 +58,14 @@ export const wiFlexSpec = defineWi('wi-flex', {
     },
     '--wi-flex-align': {
       description: 'Align-items override.',
-      syntax: 'flex-start | center | flex-end | stretch | baseline',
-      default: 'from align prop',
+      syntax: 'start | center | end | stretch | baseline',
+      default: 'from align-items prop',
     },
     '--wi-flex-justify': {
       description: 'Justify-content override.',
       syntax:
-        'flex-start | center | flex-end | space-between | space-around | space-evenly',
-      default: 'from justify prop',
+        'start | center | end | space-between | space-around | space-evenly',
+      default: 'from justify-content prop',
     },
   },
   derive(props, _report) {

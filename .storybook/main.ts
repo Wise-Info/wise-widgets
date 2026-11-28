@@ -1,11 +1,13 @@
+import { globSync } from 'node:fs';
 import type { StorybookConfig } from '@storybook/web-components-vite';
 import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
   stories: [
-    '../stories/**/*.mdx',
+    ...(globSync('stories/**/*.mdx').length ? ['../stories/**/*.mdx'] : []),
     '../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)',
   ],
+
   addons: [
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
@@ -13,11 +15,14 @@ const config: StorybookConfig = {
     '@chromatic-com/storybook',
     '@storybook/addon-mcp',
   ],
+
   framework: '@storybook/web-components-vite',
+
   staticDirs: [
     './public',
     { from: '../node_modules/@ibm', to: '/' },
   ],
+
   viteFinal: (config) =>
     mergeConfig(config, {
       optimizeDeps: {
@@ -34,5 +39,9 @@ const config: StorybookConfig = {
         ],
       },
     }),
+
+  features: {
+    experimentalReview: true
+  }
 };
 export default config;

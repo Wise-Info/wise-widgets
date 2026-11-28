@@ -64,11 +64,16 @@ export function normalizeWiGroupProps(
 
   return {
     label: optionalString(value.label),
+    layout: enumValue(value.layout, WiGroupPropEnum.layout, WiGroupDefaults.layout),
+    columns: enumValue(value.columns, WiGroupPropEnum.columns, WiGroupDefaults.columns),
     required: booleanValue(value.required, WiGroupDefaults.required),
     inline: booleanValue(value.inline, WiGroupDefaults.inline),
     gap: enumValue(value.gap, WiGroupPropEnum.gap, WiGroupDefaults.gap),
     direction: enumValue(value.direction, WiGroupPropEnum.direction, WiGroupDefaults.direction),
-    justify: enumValue(value.justify, WiGroupPropEnum.justify, WiGroupDefaults.justify),
+    alignItems: enumValue(value.alignItems, WiGroupPropEnum.align, WiGroupDefaults.alignItems),
+    justifyContent: enumValue(value.justifyContent, WiGroupPropEnum.justify, WiGroupDefaults.justifyContent),
+    justifyItems: enumValue(value.justifyItems, WiGroupPropEnum.justifyItems, WiGroupDefaults.justifyItems),
+    fullWidth: booleanValue(value.fullWidth, WiGroupDefaults.fullWidth),
     wrap: enumValue(value.wrap, WiGroupPropEnum.wrap, WiGroupDefaults.wrap),
     items: rawItems
       .map((item) => normalizeItem(item, options))

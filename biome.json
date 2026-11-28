@@ -11,13 +11,35 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "a11y": "off",
       "suspicious": {
         "noConsole": {
           "level": "warn",
           "options": {
             "allow": ["info", "debug", "warn", "error"]
+          }
+        }
+      },
+      "complexity": {
+        "noExcessiveLinesPerFunction": {
+          "level": "warn",
+          "options": {
+            "maxLines": 256
+          }
+        },
+        "noExcessiveCognitiveComplexity": {
+          "level": "warn",
+          "options": {
+            "maxAllowedComplexity": 16
+          }
+        }
+      },
+      "style": {
+        "noExcessiveLinesPerFile": {
+          "level": "warn",
+          "options": {
+            "maxLines": 512
           }
         }
       }
@@ -34,7 +56,9 @@
     }
   },
   "json": {
-    "parser": { "allowComments": true }
+    "parser": {
+      "allowComments": true
+    }
   },
   "css": {
     "formatter": {

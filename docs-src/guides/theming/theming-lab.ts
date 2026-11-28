@@ -207,7 +207,7 @@ export class DocsThemingLab extends LitElement {
       '#theming-lab-rg',
     );
     if (radioGroup) {
-      radioGroup.items = [
+      radioGroup.options = [
         { label: 'Free', value: 'free' },
         { label: 'Pro', value: 'pro' },
         { label: 'Enterprise', value: 'enterprise', disabled: true },

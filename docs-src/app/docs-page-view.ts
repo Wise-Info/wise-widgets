@@ -1,5 +1,5 @@
 import { html, LitElement, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, state } from 'lit/decorators.js';
 import { repeat } from 'lit/directives/repeat.js';
 
 import { navigablePages } from '../pages/index.js';
@@ -15,12 +15,68 @@ export class DocsPageView extends LitElement {
   }
 
   @property({ attribute: false }) page?: DocPage;
+  @state() private activeExample = 0;
+  @state() private tocOpen = false;
+  @state() private sections: { title: string; element: HTMLElement }[] = [];
+  private observer?: MutationObserver;
+
+  private readonly collectSections = (): void => {
+    const sections = Array.from(this.querySelectorAll<HTMLElement>('.docs-example__title')).map((heading) => {
+      const title = heading.cloneNode(true) as HTMLElement;
+      title.querySelector('.docs-example__index')?.remove();
+      return { title: title.textContent?.trim() ?? '', element: heading };
+    });
+    if (sections.length === this.sections.length && sections.every((section, index) =>
+      section.element === this.sections[index].element && section.title === this.sections[index].title)) return;
+    this.sections = sections;
+    this.updateActiveExample();
+  };
+
+  private readonly updateActiveExample = (): void => {
+    let active = 0;
+    this.sections.forEach((section, index) => {
+      if (section.element.getBoundingClientRect().top <= 120) active = index;
+    });
+    this.activeExample = active;
+  };
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    window.addEventListener('scroll', this.updateActiveExample, { passive: true });
+  }
+
+  override disconnectedCallback(): void {
+    window.removeEventListener('scroll', this.updateActiveExample);
+    this.observer?.disconnect();
+    this.observer = undefined;
+    super.disconnectedCallback();
+  }
+
+  override updated(): void {
+    if (!this.observer) {
+      const article = this.querySelector('.docs-page');
+      if (!article) return;
+      this.observer = new MutationObserver(this.collectSections);
+      this.observer.observe(article, { childList: true, subtree: true, characterData: true });
+      this.collectSections();
+    }
+  }
+
+  private goToExample(index: number): void {
+    this.sections[index]?.element.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+    this.activeExample = index;
+    this.tocOpen = false;
+  }
 
   override render() {
     const page = this.page;
     if (!page) return nothing;
 
     return html`
+      <div class="docs-page-layout">
       <article class="docs-page">
         <header class="docs-page__header">
           <div class="docs-page__eyebrow">${page.category}</div>
@@ -59,6 +115,22 @@ export class DocsPageView extends LitElement {
 
         ${this.renderPager(page)}
       </article>
+      ${this.sections.length > 1 ? html`
+        <nav class="docs-toc" aria-label="On this page">
+          <div class="docs-toc__heading">On this page</div>
+          <button class="docs-toc__toggle" type="button"
+            aria-expanded=${this.tocOpen ? 'true' : 'false'}
+            aria-controls="docs-toc-list"
+            @click=${() => { this.tocOpen = !this.tocOpen; }}>On this page ${this.tocOpen ? '×' : '☰'}</button>
+          <ul id="docs-toc-list" class="docs-toc__list" data-open=${this.tocOpen}>
+            ${this.sections.map((section, index) => html`
+              <li><button class="docs-toc__link" type="button"
+                aria-current=${index === this.activeExample ? 'location' : 'false'}
+                @click=${() => this.goToExample(index)}>${section.title}</button></li>
+            `)}
+          </ul>
+        </nav>` : nothing}
+      </div>
     `;
   }
 

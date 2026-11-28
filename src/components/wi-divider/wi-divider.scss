@@ -1,5 +1,6 @@
 :host {
-  --wi-divider-color: var(--divider-color, var(--color-minor-80, #D6DDE4));
+  --wi-divider-color: var(--divider-color, var(--color-border, var(--color-minor-60, #A7B6C5)));
+  --wi-divider-thickness: var(--divider-width, var(--border-width-thin, 1px));
   --wi-divider-label-color: var(--label-color, var(--color-minor, #778CA3));
   --wi-divider-label-font-size: var(--label-font-size, var(--font-size-sm, 12px));
 
@@ -33,6 +34,10 @@
 
 /* ─── Usage ───────────────────────────────────────────────────────────────── */
 
+:host([usage='muted']) {
+  --wi-divider-color: var(--divider-color, var(--color-border-muted, var(--color-minor-80, #D6DDE4)));
+}
+
 :host([usage='safe']) {
   --wi-divider-color: var(--divider-color, var(--color-safe, #20BF6B));
 }
@@ -47,6 +52,14 @@
 
 :host([usage='danger']) {
   --wi-divider-color: var(--divider-color, var(--color-danger, #FC5C65));
+}
+
+:host([thickness='bold']) {
+  --wi-divider-thickness: var(--divider-width, var(--border-width-bold, 2px));
+}
+
+:host([thickness='heavy']) {
+  --wi-divider-thickness: var(--divider-width, var(--border-width-heavy, 3px));
 }
 
 /* ─── Direction ───────────────────────────────────────────────────────────── */
@@ -66,7 +79,7 @@
   box-sizing: border-box;
 }
 
-:host([direction='horizontal']) .wi-divider {
+:host(:not([direction='vertical'])) .wi-divider {
   margin: var(--wi-divider-spacing, 16px) 0;
   width: 100%;
 }
@@ -87,12 +100,12 @@
   border: none;
 }
 
-:host([direction='horizontal']) .wi-divider__line {
-  border-top: 1px var(--line-style, solid) var(--wi-divider-color);
+:host(:not([direction='vertical'])) .wi-divider__line {
+  border-top: var(--wi-divider-thickness) var(--line-style, solid) var(--wi-divider-color);
 }
 
 :host([direction='vertical']) .wi-divider__line {
-  border-left: 1px var(--line-style, solid) var(--wi-divider-color);
+  border-left: var(--wi-divider-thickness) var(--line-style, solid) var(--wi-divider-color);
   min-height: 0.5em;
   width: 0;
 }

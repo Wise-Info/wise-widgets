@@ -141,11 +141,11 @@ describe('normalizeWiRadioProps', () => {
 });
 
 describe('wi-radio-group', () => {
-  test('renders data items and emits group value change', async () => {
+  test('renders data options and emits group value change', async () => {
     const group = document.createElement('wi-radio-group') as WiRadioGroup;
     group.name = 'plan';
     group.value = 'basic';
-    group.items = [
+    group.options = [
       { label: 'Basic', value: 'basic' },
       { label: 'Pro', value: 'pro' },
     ];
@@ -178,7 +178,7 @@ describe('wi-radio-group', () => {
   test('does not push required onto every item; the group carries aria-required instead (P0 #3)', async () => {
     const group = document.createElement('wi-radio-group') as WiRadioGroup;
     group.required = true;
-    group.items = [
+    group.options = [
       { label: 'A', value: 'a' },
       { label: 'B', value: 'b' },
     ];
@@ -196,7 +196,7 @@ describe('wi-radio-group', () => {
 
   test('lays the prompt out below the group, not beside it (P0 #4)', async () => {
     const group = document.createElement('wi-radio-group') as WiRadioGroup;
-    group.items = [{ label: 'A', value: 'a' }];
+    group.options = [{ label: 'A', value: 'a' }];
     group.prompt = 'Helper text';
 
     document.body.append(group);
@@ -205,10 +205,10 @@ describe('wi-radio-group', () => {
     expect(getComputedStyle(group).flexDirection).toBe('column');
   });
 
-  test('renders button mode as wi-button items', async () => {
+  test('renders button mode as wi-button options', async () => {
     const group = document.createElement('wi-radio-group') as WiRadioGroup;
     group.button = { shape: 'capsule', size: 'small' };
-    group.items = [{ label: 'A', value: 'a' }];
+    group.options = [{ label: 'A', value: 'a' }];
 
     document.body.append(group);
     await group.updateComplete;
@@ -220,13 +220,13 @@ describe('wi-radio-group', () => {
     expect(
       normalizeWiRadioGroupProps(
         {
-          items: [{ label: 'A' }, { label: 'A' }],
+          options: [{ label: 'A' }, { label: 'A' }],
           button: { shape: 'capsule' },
         },
         { warn: false },
-      ).items,
+      ).options,
     ).toHaveLength(2);
     expect(wiRadioSchema.additionalProperties).toBe(false);
-    expect(wiRadioGroupSchema.properties.items.type).toBe('array');
+    expect(wiRadioGroupSchema.properties.options.type).toBe('array');
   });
 });

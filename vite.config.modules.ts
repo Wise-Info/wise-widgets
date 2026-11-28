@@ -53,7 +53,7 @@ export default defineConfig({
       formats: ['es'],
     },
     rollupOptions: {
-      external: ['lit', 'lit/decorators.js', 'lit/directives/ref.js'],
+      external: (id) => id === 'lit' || id.startsWith('lit/') || id === 'prismjs' || id.startsWith('prismjs/'),
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',

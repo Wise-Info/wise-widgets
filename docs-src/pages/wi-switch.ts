@@ -202,7 +202,7 @@ export const wiSwitchPage: DocPage = {
           <wi-switch label="Experimental UI" name="prefs-experimental" readonly prompt="Managed by your administrator"></wi-switch>
           <wi-input id="prefs-name" label="Display name" name="prefs-name" value="Ada"></wi-input>
           <wi-checkbox-group id="prefs-features" label="Beta features" name="prefs-features"></wi-checkbox-group>
-          <wi-flex justify="end" gap="1">
+          <wi-flex justify-content="end" gap="1">
             <wi-button type="minor" label="Cancel"></wi-button>
             <wi-button type="major" usage="safe" label="Save"></wi-button>
           </wi-flex>

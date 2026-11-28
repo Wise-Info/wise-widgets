@@ -24,9 +24,9 @@ describe('wi-flex', () => {
     // Default gap reflects
     expect(el.getAttribute('gap')).toBe('2');
     // Default align reflects
-    expect(el.getAttribute('align')).toBe('stretch');
+    expect(el.getAttribute('align-items')).toBe('stretch');
     // Default justify reflects
-    expect(el.getAttribute('justify')).toBe('start');
+    expect(el.getAttribute('justify-content')).toBe('start');
     // Default wrap reflects
     expect(el.getAttribute('wrap')).toBe('nowrap');
     // Slot content is in light DOM
@@ -60,11 +60,11 @@ describe('wi-flex', () => {
 
   test('block=true sets width: 100%', async () => {
     const el = document.createElement('wi-flex') as WiFlex;
-    el.block = true;
+    el.fullWidth = true;
     document.body.append(el);
     await el.updateComplete;
 
-    expect(el.hasAttribute('block')).toBe(true);
+    expect(el.hasAttribute('full-width')).toBe(true);
   });
 
   test('gap token maps to correct CSS gap', async () => {
@@ -81,22 +81,22 @@ describe('wi-flex', () => {
 
   test('align=center applies cross-axis centering', async () => {
     const el = document.createElement('wi-flex') as WiFlex;
-    el.align = 'center';
+    el.alignItems = 'center';
     document.body.append(el);
     await el.updateComplete;
 
-    expect(el.getAttribute('align')).toBe('center');
+    expect(el.getAttribute('align-items')).toBe('center');
     const style = getComputedStyle(el);
     expect(style.alignItems).toBe('center');
   });
 
   test('justify=space-between applies main-axis distribution', async () => {
     const el = document.createElement('wi-flex') as WiFlex;
-    el.justify = 'space-between';
+    el.justifyContent = 'space-between';
     document.body.append(el);
     await el.updateComplete;
 
-    expect(el.getAttribute('justify')).toBe('space-between');
+    expect(el.getAttribute('justify-content')).toBe('space-between');
     const style = getComputedStyle(el);
     expect(style.justifyContent).toBe('space-between');
   });
@@ -127,15 +127,15 @@ describe('wi-flex', () => {
   });
 
   test('invalid align falls back to default (stretch)', () => {
-    const result = wiFlexSpec.resolve({ align: 'top' });
-    expect(result.props.align).toBe('stretch');
-    expect(result.issues[0].prop).toBe('align');
+    const result = wiFlexSpec.resolve({ alignItems: 'top' });
+    expect(result.props.alignItems).toBe('stretch');
+    expect(result.issues[0].prop).toBe('alignItems');
   });
 
   test('invalid justify falls back to default (start)', () => {
-    const result = wiFlexSpec.resolve({ justify: 'left' });
-    expect(result.props.justify).toBe('start');
-    expect(result.issues[0].prop).toBe('justify');
+    const result = wiFlexSpec.resolve({ justifyContent: 'left' });
+    expect(result.props.justifyContent).toBe('start');
+    expect(result.issues[0].prop).toBe('justifyContent');
   });
 
   test('invalid wrap falls back to default (nowrap)', () => {

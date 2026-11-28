@@ -1,0 +1,11 @@
+{
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "thin": { "$value": { "value": 1, "unit": "px" } },
+      "bold": { "$value": { "value": 2, "unit": "px" } },
+      "heavy": { "$value": { "value": 3, "unit": "px" } },
+      "base": { "$value": "{border.width.thin}" }
+    }
+  }
+}

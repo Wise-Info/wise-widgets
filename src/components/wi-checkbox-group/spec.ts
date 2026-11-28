@@ -45,7 +45,7 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
     required: prop(z.boolean(), {
       default: false,
       description:
-        'Marks every option required and shows the required indicator on the label.',
+        'Marks the group as required for labeling and accessibility; native form validation is not yet implemented.',
     }),
     readOnly: prop(z.boolean(), {
       default: false,
@@ -58,6 +58,12 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
       description:
         "Disables every option (OR-ed with each option's own disabled).",
     }),
+    layout: prop(z.enum(WiGroupPropEnum.layout), { default: 'flex', description: 'Layout mode.' }),
+    columns: prop(z.enum(WiGroupPropEnum.columns), { default: '1', description: 'Number of equal-width grid columns.' }),
+    alignItems: prop(z.enum(WiGroupPropEnum.alignItems), { default: 'stretch', attribute: 'align-items', description: 'CSS align-items.' }),
+    justifyContent: prop(z.enum(WiGroupPropEnum.justifyContent), { default: 'start', attribute: 'justify-content', description: 'CSS justify-content.' }),
+    justifyItems: prop(z.enum(WiGroupPropEnum.justifyItems), { default: 'stretch', attribute: 'justify-items', description: 'Grid item inline-axis alignment.' }),
+    fullWidth: prop(z.boolean(), { default: false, attribute: 'full-width', description: 'Set width to 100%.' }),
     inline: prop(z.boolean(), {
       default: false,
       description: 'Render the group inline instead of as a block.',
@@ -70,12 +76,8 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
       default: 'row',
       description: 'Layout direction.',
     }),
-    justify: prop(z.enum(WiGroupPropEnum.justify), {
-      default: 'start',
-      description: 'Justify content along the main axis.',
-    }),
     wrap: prop(z.enum(WiGroupPropEnum.wrap), {
-      default: 'wrap',
+      default: 'nowrap',
       description: 'Wrap behaviour.',
     }),
     button: prop(z.union([z.boolean(), buttonMode]), {
@@ -91,8 +93,7 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
     selectAll: prop(z.boolean(), {
       default: false,
       description:
-        'Show a leading "select all" checkbox. Checking it selects every non-disabled option; ' +
-        'unchecking it clears the value.',
+        'Show a leading select-all checkbox for editable options. Disabled and read-only values retain their selection.',
     }),
     selectAllLabel: prop(z.string(), {
       default: 'Select All',
@@ -108,7 +109,7 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
   },
   slots: {
     default:
-      'Option content. Overrides the generated options list; the group still renders select-all when enabled.',
+      'Additional unmanaged content after generated options. Children do not participate in group selection or select-all.',
   },
   cssParts: {
     group: 'The wi-group wrapper.',
@@ -125,6 +126,9 @@ export const wiCheckboxGroupSpec = defineWi('wi-checkbox-group', {
     },
   },
   derive(props, report) {
+    if (props.whole && props.layout === 'grid') {
+      report({ prop: 'layout', received: props.layout, expected: 'flex when whole is enabled', hint: 'whole uses a single unwrapped flex row; grid is ignored.' });
+    }
     if (props.options.length === 0) {
       report({
         prop: 'options',

@@ -4,6 +4,7 @@ import { CommonGapEnums, CommonUsageEnums } from '#types';
 export const WI_DIVIDER_DIRECTIONS = ['horizontal', 'vertical'] as const;
 export const WI_DIVIDER_LABEL_POSITIONS = ['start', 'center', 'end'] as const;
 export const WI_DIVIDER_LINE_STYLES = ['solid', 'dashed', 'dotted'] as const;
+export const WI_DIVIDER_THICKNESSES = ['thin', 'bold', 'heavy'] as const;
 /** Numeric gap token scale, shared with wi-group/wi-flex (`--gap-N`). */
 export const WI_DIVIDER_SPACINGS = CommonGapEnums;
 
@@ -31,6 +32,10 @@ export const wiDividerSpec = defineWi('wi-divider', {
       default: 'solid',
       description: 'Stroke style of the divider line.',
     }),
+    thickness: prop(z.enum(WI_DIVIDER_THICKNESSES), {
+      default: 'thin',
+      description: 'Line thickness from the global border width tokens.',
+    }),
     spacing: prop(z.enum(WI_DIVIDER_SPACINGS), {
       default: '2',
       description: 'Margin around the divider line, using --gap-N tokens.',
@@ -43,6 +48,11 @@ export const wiDividerSpec = defineWi('wi-divider', {
   events: {},
   cssParts: { root: 'The inner separator element.' },
   cssVars: {
+    '--divider-width': {
+      description: 'Override the line thickness selected by the thickness prop.',
+      syntax: '<length>',
+      default: 'global border width token',
+    },
     '--wi-divider-color': {
       description: 'Line color.',
       syntax: '<color>',

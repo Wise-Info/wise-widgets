@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite';
 
-import packageJson from './package.json';
-import { plexFontsPlugin } from './scripts/vite-plex-fonts';
+import packageJson from './package.json' with { type: 'json' };
+import { plexFontsPlugin } from './scripts/vite-plex-fonts.ts';
 
 console.info(`Building ${packageJson.name} v${packageJson.version}`);
 
@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
       emptyOutDir: true,
       sourcemap: true,
       rollupOptions: {
-        input: { docs: './docs-src/index.html' },
+        input: { docs: new URL('./docs-src/index.html', import.meta.url).pathname },
       },
     },
 

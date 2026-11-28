@@ -25,6 +25,8 @@ export class WiGroup extends LitElement implements WiGroupProps {
   `;
 
   @property({ type: String }) label?: string;
+  @property({ type: String, reflect: true }) layout: NonNullable<WiGroupProps['layout']> = WiGroupDefaults.layout;
+  @property({ type: String, reflect: true }) columns: NonNullable<WiGroupProps['columns']> = WiGroupDefaults.columns;
   @property({ type: Boolean, reflect: true }) required: boolean =
     WiGroupDefaults.required;
   @property({ type: Boolean, reflect: true }) inline: boolean =
@@ -32,8 +34,10 @@ export class WiGroup extends LitElement implements WiGroupProps {
   @property({ type: String, reflect: true }) gap: WiGroupGap = WiGroupDefaults.gap;
   @property({ type: String, reflect: true }) direction: WiGroupDirection =
     WiGroupDefaults.direction;
-  @property({ type: String, reflect: true }) justify: WiGroupJustify =
-    WiGroupDefaults.justify;
+  @property({ type: String, reflect: true, attribute: 'align-items' }) alignItems: NonNullable<WiGroupProps['alignItems']> = WiGroupDefaults.alignItems;
+  @property({ type: String, reflect: true, attribute: 'justify-content' }) justifyContent: WiGroupJustify = WiGroupDefaults.justifyContent;
+  @property({ type: String, reflect: true, attribute: 'justify-items' }) justifyItems: NonNullable<WiGroupProps['justifyItems']> = WiGroupDefaults.justifyItems;
+  @property({ type: Boolean, reflect: true, attribute: 'full-width' }) fullWidth = WiGroupDefaults.fullWidth;
   @property({ type: String, reflect: true }) wrap: WiGroupWrap = WiGroupDefaults.wrap;
   @property({ attribute: false }) items: WiGroupItem[] = [];
 
@@ -41,11 +45,16 @@ export class WiGroup extends LitElement implements WiGroupProps {
     const props = normalizeWiGroupProps(
       {
         label: this.label,
+        layout: this.layout,
+        columns: this.columns,
         required: this.required,
         inline: this.inline,
         gap: this.gap,
         direction: this.direction,
-        justify: this.justify,
+        alignItems: this.alignItems,
+        justifyContent: this.justifyContent,
+        justifyItems: this.justifyItems,
+        fullWidth: this.fullWidth,
         wrap: this.wrap,
         items: this.items,
       },
@@ -61,12 +70,14 @@ export class WiGroup extends LitElement implements WiGroupProps {
         })}
         role="group"
         aria-label=${ifDefined(props.label)}
+        aria-describedby=${ifDefined(props.required ? 'wi-group-required' : undefined)}
       >
+        ${props.required ? html`<span id="wi-group-required" class="wi-group__sr-only">Required</span>` : null}
         ${props.label
           ? html`<span part="label" class="wi-group__label">${props.label}</span>`
           : null}
         <div part="inner" class="wi-group__inner">
-          <slot>${this.renderItems(props.items)}</slot>
+          ${this.renderItems(props.items)}<slot></slot>
         </div>
       </div>
     `;
