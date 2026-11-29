@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  min-inline-size: 0;
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-1, 0.5rem);
+    margin: 0;
+  }
+
+  dt,
+  dd {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dl.horizontal {
+    flex-direction: row;
+    align-items: baseline;
+
+    dt {
+      flex-shrink: 0;
+      max-inline-size: 50%;
+    }
+  }
+
+  slot[hidden] {
+    display: none;
+  }
+}

@@ -1,3 +1,2 @@
-export * from './wi-key-value';
-
 export type * from './types';
+export * from './wi-key-value';

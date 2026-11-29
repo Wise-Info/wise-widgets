@@ -1,2 +1,1 @@
-/** No component-specific properties are implemented yet. */
-export type WiKeyValueProps = Record<string, never>;
+export type { WiKeyValueProps } from './spec';

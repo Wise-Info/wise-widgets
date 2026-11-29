@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--gap-2, 1rem);
+  border: var(--border-width-base, 1px) solid var(--color-border, currentColor);
+  border-radius: var(--radius-md, var(--size-1, 0.5rem));
+  background-color: var(--color-surface, var(--color-whitest, Canvas));
+  overflow-wrap: anywhere;
+}
+
+:host([hidden]),
+:host slot[hidden] {
+  display: none;
+}
+
+:host slot {
+  display: block;
+}
+
+:host slot[name="header"] {
+  margin-block-end: var(--gap-1, 0.5rem);
+}
+
+:host slot[name="footer"] {
+  margin-block-start: var(--gap-1, 0.5rem);
+}

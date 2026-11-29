@@ -664,7 +664,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "A surface for grouping related content.",
           "name": "WiCard",
           "members": [],
           "superclass": {
@@ -672,7 +672,21 @@
             "package": "lit"
           },
           "tagName": "wi-card",
-          "customElement": true
+          "customElement": true,
+          "slots": [
+            {
+              "description": "Main card content.",
+              "name": ""
+            },
+            {
+              "description": "Optional heading or introductory content.",
+              "name": "header"
+            },
+            {
+              "description": "Optional actions or supporting content.",
+              "name": "footer"
+            }
+          ]
         }
       ],
       "exports": [
@@ -1276,15 +1290,79 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "Displays a single name and its associated value.",
           "name": "WiKeyValue",
-          "members": [],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "attribute": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible name for the value. Supply a meaningful label.",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "attribute": "value",
+              "type": {
+                "text": "string | number | null"
+              },
+              "description": "Text or a finite number. HTML attributes remain strings. Missing, null, and empty values display an em dash."
+            },
+            {
+              "kind": "field",
+              "name": "direction",
+              "attribute": "direction",
+              "type": {
+                "text": "\"vertical\" | \"horizontal\""
+              },
+              "description": "Layout direction for the label and value.",
+              "default": "\"vertical\""
+            }
+          ],
           "superclass": {
             "name": "LitElement",
             "package": "lit"
           },
           "tagName": "wi-key-value",
-          "customElement": true
+          "customElement": true,
+          "slots": [
+            {
+              "name": "",
+              "description": "Rich value content. Overrides the value property."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Visible name for the value. Supply a meaningful label.",
+              "default": "\"\""
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string | number | null"
+              },
+              "description": "Text or a finite number. HTML attributes remain strings. Missing, null, and empty values display an em dash."
+            },
+            {
+              "name": "direction",
+              "fieldName": "direction",
+              "type": {
+                "text": "\"vertical\" | \"horizontal\""
+              },
+              "description": "Layout direction for the label and value.",
+              "default": "\"vertical\""
+            }
+          ]
         }
       ],
       "exports": [

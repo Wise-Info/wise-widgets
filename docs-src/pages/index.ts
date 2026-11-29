@@ -11,6 +11,7 @@ import { plannedPages } from './planned.js';
 import { DOC_CATEGORIES, type DocCategory, type DocPage } from './types.js';
 import { wiButtonPage } from './wi-button.js';
 import { wiButtonGroupPage } from './wi-button-group.js';
+import { wiCardPage } from './wi-card.js';
 import { wiCheckboxGroupPage } from './wi-checkbox-group.js';
 import { wiCheckboxPage } from './wi-checkbox.js';
 import { wiCodePage } from './wi-code.js';
@@ -20,6 +21,7 @@ import { wiGridPage } from './wi-grid.js';
 import { wiGroupPage } from './wi-group.js';
 import { wiIconPage } from './wi-icon.js';
 import { wiInputPage } from './wi-input.js';
+import { wiKeyValuePage } from './wi-key-value.js';
 import { wiRadioPage } from './wi-radio.js';
 import { wiRadioGroupPage } from './wi-radio-group.js';
 import { wiSwitchPage } from './wi-switch.js';
@@ -50,6 +52,8 @@ export const docPages: DocPage[] = [
   wiInputPage,
   wiSwitchPage,
   wiCodePage,
+  wiCardPage,
+  wiKeyValuePage,
 ];
 
 function sortByCategory(list: DocPage[]): DocPage[] {

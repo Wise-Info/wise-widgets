@@ -1,11 +1,12 @@
 # wi-key-value — agent guide
 
-## Current status
+Use `wi-key-value` for one named display value. Import `wise-widgets/styles` and `wise-widgets/wi-key-value`.
 
-`wi-key-value` are temporary placeholders: the current elements render no content and expose no component-specific properties or events. For a task needing their planned behavior, inspect the current implementation and requirements; do not assume that registration provides functionality. Reassess this status when the widget is updated.
+- Supply a visible `label`. Pass plain text as the `value` attribute. To retain a numeric type, set the `value` property. HTML `value="007"` preserves the leading zeroes, and a JavaScript value of `0` renders as `0`. Missing, null and empty values render as an em dash.
+- Put a link, another element, or non-whitespace text in the default slot to override the plain value. Give interactive children their own accessible names.
+- Arrange multiple items with an ordinary container or an existing layout component. Each item already renders a complete native description pair.
+- Pass only the text suitable for display. Apply data formatting and masking before rendering.
 
-## Reference and verification
+Read [README.md](./README.md) for examples and [types.ts](./types.ts) for the public interface. For behavior changes, run `npm test -- --run tests/units/components/wi-key-value.test.ts` and review both documents before updating their source fingerprints.
 
-See [README.md](./README.md) for package registration and [types.ts](./types.ts) for the current interface. After implementing functionality, replace this status and document the real API and usage in both files. Verify the rendered behavior and refresh the documentation fingerprint after reviewing both documents.
-
-<!-- component-docs-source: sha256:6614cfe7ca243239c958fb5ddbf20825b92f36e58449d38c684976e894d178b4 -->
+<!-- component-docs-source: sha256:d3bc3a31a725b8424d3a1517e43665c548ff5b0aa432bd6511cd945fe8ae418a -->
